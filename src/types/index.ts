@@ -1,0 +1,43 @@
+import type { LucideIcon } from 'lucide-react';
+
+export interface Athlete {
+  id: string;
+  name: string;
+  sport: string;
+  profilePictureUrl: string;
+  location: string;
+  keyStats: {
+    label: string;
+    value: string | number;
+  }[];
+  bio?: string;
+  achievements?: string[];
+  recruitmentInfo?: string;
+  skills?: string[];
+}
+
+export interface NewsItem {
+  id: string;
+  title: string;
+  imageUrl: string;
+  snippet: string;
+  source: string;
+  date: string;
+  url: string;
+  aiHint?: string;
+}
+
+export interface CalendarEvent {
+  id: string;
+  title: string;
+  date: Date;
+  description?: string;
+  type: 'practice' | 'game' | 'meeting' | 'reminder';
+}
+
+export interface NavLink {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  isActive?: (pathname: string) => boolean;
+}
