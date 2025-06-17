@@ -68,7 +68,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <SidebarMenu>
                   {navLinks.map((link) => (
                     <SidebarMenuItem key={link.href}>
-                      <Link href={link.href} legacyBehavior passHref>
+                      <Link href={link.href}>
                         <SidebarMenuButton
                           asChild={false} // Render as button for proper ARIA
                           isActive={link.isActive ? link.isActive(pathname) : pathname === link.href}
