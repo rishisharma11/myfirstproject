@@ -77,7 +77,7 @@ body {
     --accent: 272 70% 75%; /* Lighter electric purple */
     --accent-foreground: 0 0% 10%; /* Dark for contrast */
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 70% 55%; /* Brighter red for dark mode */
     --destructive-foreground: 0 0% 98%;
 
     --border: 240 3.7% 15.9%;
