@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 
 export interface Athlete {
@@ -40,4 +41,13 @@ export interface NavLink {
   label: string;
   icon: LucideIcon;
   isActive?: (pathname: string) => boolean;
+}
+
+export interface FitnessActivity {
+  id: string;
+  date: Date;
+  type: string;
+  duration: number; // in minutes
+  calories: number;
+  notes?: string;
 }

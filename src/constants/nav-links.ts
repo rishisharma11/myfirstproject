@@ -1,5 +1,6 @@
+
 import type { NavLink } from '@/types';
-import { LayoutDashboard, Users, Newspaper, CalendarDays, Target, Briefcase } from 'lucide-react';
+import { LayoutDashboard, Users, Newspaper, CalendarDays, Target, Briefcase, HeartPulse } from 'lucide-react';
 
 export const navLinks: NavLink[] = [
   {
@@ -29,7 +30,13 @@ export const navLinks: NavLink[] = [
   {
     href: '/recruitment',
     label: 'Recruitment',
-    icon: Briefcase, // or Target
+    icon: Briefcase, 
     isActive: (pathname) => pathname === '/recruitment',
+  },
+  {
+    href: '/fitness-tracking',
+    label: 'Fitness Tracking',
+    icon: HeartPulse,
+    isActive: (pathname) => pathname === '/fitness-tracking',
   },
 ];

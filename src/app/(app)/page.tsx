@@ -1,7 +1,8 @@
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Users, Newspaper, CalendarDays, Target, BarChart3, Briefcase } from "lucide-react";
+import { Users, Newspaper, CalendarDays, Target, BarChart3, Briefcase, HeartPulse } from "lucide-react";
 import Image from "next/image";
 
 export default function DashboardPage() {
@@ -68,6 +69,21 @@ export default function DashboardPage() {
             <CardContent>
               <Button asChild variant="link" className="p-0 text-primary">
                 <Link href="/schedule">Open Schedule</Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+           <Card className="hover:shadow-xl transition-shadow duration-300">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 font-headline text-xl">
+                <HeartPulse className="w-6 h-6 text-accent" />
+                Fitness Tracking
+              </CardTitle>
+              <CardDescription>Log and monitor your daily activities.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild variant="link" className="p-0 text-primary">
+                <Link href="/fitness-tracking">Go to Fitness</Link>
               </Button>
             </CardContent>
           </Card>
