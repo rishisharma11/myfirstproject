@@ -62,3 +62,15 @@ export interface Product {
   rating?: number;
   reviewCount?: number;
 }
+
+export interface Trial {
+  id: string;
+  title: string;
+  organization: string;
+  sport: string;
+  location: string;
+  date: Date;
+  description: string;
+  url: string;
+  type: 'Club' | 'Association' | 'Academy';
+}
