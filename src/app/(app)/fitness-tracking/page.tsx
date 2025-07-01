@@ -1,13 +1,13 @@
 
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BarChart, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle } from "lucide-react"; // Changed Calendar to CalendarIcon
+import { BarChart as BarChartIcon, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle } from "lucide-react";
 import { format } from 'date-fns';
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
@@ -15,15 +15,34 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { FitnessActivity } from '@/types';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
 
 
 const mockActivities: FitnessActivity[] = [
   { id: "1", date: new Date(2024, 6, 28), type: "Running", duration: 30, calories: 300, notes: "Morning run in the park" },
   { id: "2", date: new Date(2024, 6, 27), type: "Weight Training", duration: 60, calories: 400, notes: "Full body workout" },
   { id: "3", date: new Date(2024, 6, 26), type: "Yoga", duration: 45, calories: 150, notes: "Evening relaxation yoga" },
+  { id: "4", date: new Date(2024, 6, 26), type: "Walking", duration: 30, calories: 100, notes: "Lunch break walk" },
+  { id: "5", date: new Date(2024, 6, 25), type: "Cycling", duration: 75, calories: 500, notes: "Long bike ride" },
+  { id: "6", date: new Date(2024, 6, 24), type: "HIIT", duration: 20, calories: 250, notes: "Quick HIIT session" },
+  { id: "7", date: new Date(2024, 6, 23), type: "Swimming", duration: 50, calories: 350, notes: "Laps in the pool" },
+  { id: "8", date: new Date(2024, 6, 22), type: "Running", duration: 35, calories: 320, notes: "Trail run" },
 ];
 
 const activityTypes = ["Running", "Cycling", "Weight Training", "Swimming", "Walking", "Yoga", "HIIT", "Other"];
+
+const chartConfig = {
+  duration: {
+    label: "Duration (min)",
+    color: "hsl(var(--chart-1))",
+  },
+} satisfies ChartConfig;
 
 export default function FitnessTrackingPage() {
   const { toast } = useToast();
@@ -38,11 +57,33 @@ export default function FitnessTrackingPage() {
   const [isLogging, setIsLogging] = useState(false);
 
   useEffect(() => {
-    // Initialize dates on client to avoid hydration mismatch
-    const today = new Date();
+    // Initialize dates on client to avoid hydration mismatch, using a fixed date to match mock data
+    const today = new Date(2024, 6, 28);
     setCurrentDate(today);
     setDisplayDate(today);
   }, []);
+
+  const chartData = useMemo(() => {
+    if (!displayDate) return [];
+    
+    const last7Days = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(displayDate);
+      d.setDate(d.getDate() - i);
+      return d;
+    }).reverse();
+
+    return last7Days.map(date => {
+      const dailyActivities = activities.filter(
+        activity => format(activity.date, "yyyy-MM-dd") === format(date, "yyyy-MM-dd")
+      );
+      const totalDuration = dailyActivities.reduce((sum, activity) => sum + activity.duration, 0);
+      return {
+        date: format(date, "MMM d"),
+        duration: totalDuration,
+      };
+    });
+    
+  }, [activities, displayDate]);
 
 
   const handleLogActivity = (e: React.FormEvent) => {
@@ -256,10 +297,45 @@ export default function FitnessTrackingPage() {
         </Card>
       </div>
 
+       <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline text-2xl flex items-center">
+            <BarChartIcon className="w-7 h-7 mr-2 text-accent" /> Weekly Performance
+          </CardTitle>
+          <CardDescription>Total activity duration for the last 7 days.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ChartContainer config={chartConfig} className="h-[250px] w-full">
+            <BarChart accessibilityLayer data={chartData} margin={{ top: 20 }}>
+              <CartesianGrid vertical={false} />
+              <XAxis
+                dataKey="date"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={8}
+                tickFormatter={(value) => value.slice(0, 6)}
+              />
+              <YAxis
+                stroke="#888888"
+                fontSize={12}
+                tickLine={false}
+                axisLine={false}
+                tickFormatter={(value) => `${value} min`}
+              />
+              <ChartTooltip
+                cursor={false}
+                content={<ChartTooltipContent indicator="dot" />}
+              />
+              <Bar dataKey="duration" fill="var(--color-duration)" radius={8} />
+            </BarChart>
+          </ChartContainer>
+        </CardContent>
+      </Card>
+
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-2xl flex items-center">
-            <BarChart className="w-7 h-7 mr-2 text-accent" /> Activity History
+            <BarChartIcon className="w-7 h-7 mr-2 text-accent" /> Activity History
           </CardTitle>
           <CardDescription>Overview of all your logged activities.</CardDescription>
         </CardHeader>
