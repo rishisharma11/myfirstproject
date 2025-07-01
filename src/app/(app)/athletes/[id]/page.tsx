@@ -44,10 +44,6 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
       };
       const result = await athleteProfileSummary(input);
       setSummary(result);
-      toast({
-        title: "AI Summary Generated",
-        description: "Athlete profile summary and score created successfully.",
-      });
     } catch (error) {
       console.error("Error generating summary:", error);
       toast({
@@ -211,3 +207,4 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
       </Tabs>
     </div>
   );
+}
