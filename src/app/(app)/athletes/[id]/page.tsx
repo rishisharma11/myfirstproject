@@ -10,8 +10,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart3, Briefcase, CalendarClock, FileText, Info, Loader2, MapPin, Medal, ShieldCheck, Sparkles, UserCircle, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { useToast } from "@/hooks/use-toast";;
+import { useToast } from "@/hooks/use-toast";
 import { AthleteStatsGraph } from "@/components/athletes/athlete-stats-graph";
+import { Progress } from "@/components/ui/progress";
+import { Label } from "@/components/ui/label";
 
 // Mock data for a single athlete
 const mockAthletes: Athlete[] = [
@@ -46,7 +48,7 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
       setSummary(result);
       toast({
         title: "AI Summary Generated",
-        description: "Athlete profile summary created successfully.",
+        description: "Athlete profile summary and score created successfully.",
       });
     } catch (error) {
       console.error("Error generating summary:", error);
@@ -115,6 +117,16 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
               </CardHeader>
               <CardContent>
                 <p className="text-foreground/90 whitespace-pre-wrap">{summary.summary}</p>
+                {typeof summary.profileScore === 'number' && (
+                  <div className="mt-4 pt-4 border-t border-primary/20">
+                    <Label className="text-sm font-medium text-primary/80">AI Profile Score</Label>
+                    <div className="flex items-center gap-3 mt-1">
+                      <Progress value={summary.profileScore} className="h-2.5" />
+                      <span className="text-xl font-bold text-primary">{summary.profileScore}</span>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-1">Based on achievements, skills, and overall profile strength.</p>
+                  </div>
+                )}
               </CardContent>
             </Card>
           )}
@@ -196,7 +208,7 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Recruitment Information</CardTitle>
-            </CardHeader>
+            </Header>
             <CardContent className="text-foreground/90">
               <p>{athlete.recruitmentInfo || "No recruitment information available."}</p>
             </CardContent>
