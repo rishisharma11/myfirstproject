@@ -24,7 +24,7 @@ export default function StorePage() {
   return (
     <div className="space-y-12">
       <section className="text-center">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold mb-2 text-primary">TrackStar Store</h1>
+        <h1 className="font-headline text-4xl md:text-5xl font-bold mb-2 text-primary">SpotIn Store</h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
           Gear up for greatness. Find top-quality apparel and equipment to elevate your performance.
         </p>

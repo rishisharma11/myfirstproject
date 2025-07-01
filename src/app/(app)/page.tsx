@@ -10,7 +10,7 @@ export default function DashboardPage() {
     <div className="space-y-8">
       <section className="bg-card p-8 rounded-lg shadow-lg text-center">
         <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
-          Welcome to TrackStar Athlete Hub!
+          Welcome to SpotIn Athlete Hub!
         </h1>
         <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
           Your all-in-one platform for sports management, performance tracking, and recruitment. Unleash your potential and connect with opportunities.

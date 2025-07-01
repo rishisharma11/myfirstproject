@@ -12,7 +12,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'TrackStar Athlete Hub',
+  title: 'SpotIn Athlete Hub',
   description: 'Sports management, tracking, and recruitment for athletes.',
 };
 

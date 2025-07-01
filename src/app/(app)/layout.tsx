@@ -29,9 +29,9 @@ function AppHeader() {
       <div className="container flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center">
           {isMobile && <SidebarTrigger className="mr-2" />}
-           <Link href="/" className="flex items-center gap-2 mr-6" aria-label="TrackStar Athlete Hub Home">
+           <Link href="/" className="flex items-center gap-2 mr-6" aria-label="SpotIn Athlete Hub Home">
             <Trophy className="h-7 w-7 text-primary" />
-            <span className="font-headline text-xl font-semibold text-primary">TrackStar</span>
+            <span className="font-headline text-xl font-semibold text-primary">SpotIn</span>
           </Link>
         </div>
         <div className="flex items-center gap-4">
@@ -56,10 +56,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             className="border-r"
           >
             <SidebarHeader className="p-4 justify-center items-center hidden md:flex">
-               <Link href="/" className="flex items-center gap-2" aria-label="TrackStar Athlete Hub Home">
+               <Link href="/" className="flex items-center gap-2" aria-label="SpotIn Athlete Hub Home">
                 <Trophy className="h-8 w-8 text-sidebar-primary group-data-[collapsible=icon]:h-7 group-data-[collapsible=icon]:w-7 transition-all" />
                 <span className="font-headline text-2xl font-semibold text-sidebar-primary group-data-[collapsible=icon]:hidden">
-                  TrackStar
+                  SpotIn
                 </span>
               </Link>
             </SidebarHeader>
