@@ -1,17 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import type { Athlete, AthleteProfileSummaryInput } from "@/types";
-import { athleteProfileSummary, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
+import type { Athlete } from "@/types";
+import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, CalendarClock, FileText, Info, Loader2, MapPin, Medal, ShieldCheck, Sparkles, UserCircle, Zap } from "lucide-react";
+import { BarChart3, Briefcase, Info, Loader2, MapPin, Medal, Sparkles, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { AthleteStatsGraph } from "@/components/athletes/athlete-stats-graph";
 import { Progress } from "@/components/ui/progress";
 import { Label } from "@/components/ui/label";
 
@@ -180,10 +178,6 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
                 <p className="text-muted-foreground">No key statistics available.</p>
               )}
             </CardContent>
-            <CardFooter className="pt-6">
-              <h3 className="font-headline text-xl mb-4">Performance Graph (Mock Data)</h3>
-              <AthleteStatsGraph data={athlete.keyStats} />
-            </CardFooter>
           </Card>
         </TabsContent>
 
@@ -208,7 +202,7 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
           <Card>
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Recruitment Information</CardTitle>
-            </Header>
+            </CardHeader>
             <CardContent className="text-foreground/90">
               <p>{athlete.recruitmentInfo || "No recruitment information available."}</p>
             </CardContent>
@@ -217,4 +211,3 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
       </Tabs>
     </div>
   );
-}
