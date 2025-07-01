@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import type { Athlete } from "@/types";
+import type { Athlete, Experience } from "@/types";
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Info, Loader2, MapPin, Medal, Sparkles, Zap } from "lucide-react";
+import { BarChart3, Briefcase, Building, History, Info, Loader2, MapPin, Medal, Sparkles, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -15,8 +15,8 @@ import { Label } from "@/components/ui/label";
 
 // Mock data for a single athlete
 const mockAthletes: Athlete[] = [
-  { id: "1", name: "Alex Johnson", sport: "Basketball", profilePictureUrl: "https://placehold.co/400x300.png?a=1", location: "New York, USA", keyStats: [{ label: "Points/Game", value: 25.5 }, { label: "Rebounds", value: 10.2 }, { label: "Assists", value: 5.1 }], bio: "Dynamic point guard with a high basketball IQ and exceptional court vision. Proven leader on and off the court, consistently elevating team performance. Seeking opportunities at the professional level.", achievements: ["MVP Season 2023", "Championship Winner 2022", "All-Star Team 2021-2023"], recruitmentInfo: "Agent: ProSports Agency, Contact: agent@prosports.com. Open to offers from NBA and EuroLeague.", skills: ["Shooting", "Passing", "Dribbling", "Defense", "Leadership"] },
-  { id: "2", name: "Maria Rodriguez", sport: "Soccer", profilePictureUrl: "https://placehold.co/400x300.png?a=2", location: "Madrid, Spain", keyStats: [{ label: "Goals", value: 18 }, { label: "Assists", value: 12 }], bio: "Prolific striker known for her speed, agility, and clinical finishing. A team player with a strong work ethic, Maria has consistently been a top scorer in her league. Aiming for a top-tier European club.", achievements: ["Golden Boot Winner 2023", "League Champion 2022, 2023"], recruitmentInfo: "Available for transfer. Contact: maria.r@example.com", skills: ["Finishing", "Speed", "Dribbling", "Off-ball movement"] },
+  { id: "1", name: "Alex Johnson", sport: "Basketball", profilePictureUrl: "https://placehold.co/400x300.png?a=1", location: "New York, USA", keyStats: [{ label: "Points/Game", value: 25.5 }, { label: "Rebounds", value: 10.2 }, { label: "Assists", value: 5.1 }], bio: "Dynamic point guard with a high basketball IQ and exceptional court vision. Proven leader on and off the court, consistently elevating team performance. Seeking opportunities at the professional level.", achievements: ["MVP Season 2023", "Championship Winner 2022", "All-Star Team 2021-2023"], recruitmentInfo: "Agent: ProSports Agency, Contact: agent@prosports.com. Open to offers from NBA and EuroLeague.", skills: ["Shooting", "Passing", "Dribbling", "Defense", "Leadership"], currentClub: "New York Nets", previousExperience: [{ team: "Duke Blue Devils", period: "2020-2022", achievements: ["NCAA Champion 2022"] }, { team: "High School Eagles", period: "2016-2020" }] },
+  { id: "2", name: "Maria Rodriguez", sport: "Soccer", profilePictureUrl: "https://placehold.co/400x300.png?a=2", location: "Madrid, Spain", keyStats: [{ label: "Goals", value: 18 }, { label: "Assists", value: 12 }], bio: "Prolific striker known for her speed, agility, and clinical finishing. A team player with a strong work ethic, Maria has consistently been a top scorer in her league. Aiming for a top-tier European club.", achievements: ["Golden Boot Winner 2023", "League Champion 2022, 2023"], recruitmentInfo: "Available for transfer. Contact: maria.r@example.com", skills: ["Finishing", "Speed", "Dribbling", "Off-ball movement"], currentClub: "Real Madrid Femenino", previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }] },
 ];
 
 export default function AthleteProfilePage({ params }: { params: { id: string } }) {
@@ -41,6 +41,10 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
         achievements: athlete.achievements?.join(', ') || 'N/A',
         skills: athlete.skills?.join(', ') || 'N/A',
         recruitmentInformation: athlete.recruitmentInfo || 'N/A',
+        currentClub: athlete.currentClub || 'N/A',
+        previousExperience: athlete.previousExperience
+          ?.map(exp => `${exp.team} (${exp.period})`)
+          .join('; ') || 'N/A',
       };
       const result = await athleteProfileSummary(input);
       setSummary(result);
@@ -149,6 +153,51 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
                     {athlete.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
                   </div>
                 </div>
+              )}
+            </CardContent>
+          </Card>
+          
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl flex items-center">
+                <History className="w-6 h-6 mr-2 text-primary" />
+                Career History
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {athlete.currentClub && (
+                <div className="mb-6">
+                  <h3 className="font-semibold text-lg mb-2 flex items-center">
+                    <Building className="w-5 h-5 mr-2 text-accent"/>
+                    Current Club
+                  </h3>
+                  <p className="text-foreground/90">{athlete.currentClub}</p>
+                </div>
+              )}
+              {athlete.previousExperience && athlete.previousExperience.length > 0 && (
+                <div>
+                  <h3 className="font-semibold text-lg mb-2 flex items-center">
+                    <History className="w-5 h-5 mr-2 text-accent"/>
+                    Previous Teams
+                  </h3>
+                  <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
+                    {athlete.previousExperience.map((exp, index) => (
+                      <li key={index} className="relative">
+                        <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
+                        <p className="font-medium text-foreground">{exp.team}</p>
+                        <p className="text-sm text-muted-foreground">{exp.period}</p>
+                        {exp.achievements && exp.achievements.length > 0 && (
+                            <ul className="list-disc list-inside text-sm text-muted-foreground mt-1 pl-1">
+                                {exp.achievements.map((ach, i) => <li key={i}>{ach}</li>)}
+                            </ul>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {(!athlete.currentClub && (!athlete.previousExperience || athlete.previousExperience.length === 0)) && (
+                <p className="text-muted-foreground">No career history available.</p>
               )}
             </CardContent>
           </Card>

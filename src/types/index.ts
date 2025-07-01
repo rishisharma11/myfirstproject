@@ -1,6 +1,12 @@
 
 import type { LucideIcon } from 'lucide-react';
 
+export interface Experience {
+  team: string;
+  period: string;
+  achievements?: string[];
+}
+
 export interface Athlete {
   id: string;
   name: string;
@@ -15,6 +21,8 @@ export interface Athlete {
   achievements?: string[];
   recruitmentInfo?: string;
   skills?: string[];
+  currentClub?: string;
+  previousExperience?: Experience[];
 }
 
 export interface NewsItem {
