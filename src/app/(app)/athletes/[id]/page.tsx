@@ -10,7 +10,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart3, Briefcase, CalendarClock, FileText, Info, Loader2, MapPin, Medal, ShieldCheck, Sparkles, UserCircle, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/use-toast";;
+import { AthleteStatsGraph } from "@/components/athletes/athlete-stats-graph";
 
 // Mock data for a single athlete
 const mockAthletes: Athlete[] = [
@@ -167,6 +168,10 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
                 <p className="text-muted-foreground">No key statistics available.</p>
               )}
             </CardContent>
+            <CardFooter className="pt-6">
+              <h3 className="font-headline text-xl mb-4">Performance Graph (Mock Data)</h3>
+              <AthleteStatsGraph data={athlete.keyStats} />
+            </CardFooter>
           </Card>
         </TabsContent>
 

@@ -51,3 +51,14 @@ export interface FitnessActivity {
   calories: number;
   notes?: string;
 }
+
+export interface Product {
+  id: string;
+  name: string;
+  category: 'Apparel' | 'Equipment' | 'Accessories';
+  price: number;
+  imageUrl: string;
+  aiHint?: string;
+  rating?: number;
+  reviewCount?: number;
+}
