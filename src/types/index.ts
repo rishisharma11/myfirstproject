@@ -69,11 +69,14 @@ export interface Product {
   name: string;
   category: 'Apparel' | 'Equipment' | 'Accessories';
   price: number;
+  originalPrice?: number;
   imageUrl: string;
   aiHint?: string;
   rating?: number;
   reviewCount?: number;
 }
+
+export type CartItem = Product & { quantity: number };
 
 export interface Trial {
   id: string;

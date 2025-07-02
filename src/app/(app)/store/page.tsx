@@ -1,24 +1,34 @@
 
+"use client";
+
+import { useState } from 'react';
 import { ProductCard } from "@/components/store/product-card";
 import type { Product } from "@/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Shirt, Dumbbell } from "lucide-react";
+import { Search, Shirt, Dumbbell, Star, Percent } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 // Mock data for store products
 const mockProducts: Product[] = [
+  // Featured Offers
+  { id: "p4", name: "Adjustable Dumbbell Set (5-50 lbs)", category: "Equipment", price: 199.99, originalPrice: 249.99, imageUrl: "https://placehold.co/400x300.png?p=4", aiHint: "dumbbells set", rating: 4.9, reviewCount: 75 },
+  { id: "p9", name: "Pro-Grade Soccer Goal", category: "Equipment", price: 349.99, originalPrice: 429.99, imageUrl: "https://placehold.co/400x300.png?p=9", aiHint: "soccer goal", rating: 4.8, reviewCount: 45 },
+  { id: "p10", name: "Smart Basketball with App", category: "Equipment", price: 99.99, originalPrice: 129.99, imageUrl: "https://placehold.co/400x300.png?p=10", aiHint: "smart basketball", rating: 4.7, reviewCount: 60 },
+  
+  // Regular items
   { id: "p1", name: "Pro-Performance Running Tee", category: "Apparel", price: 39.99, imageUrl: "https://placehold.co/400x300.png?p=1", aiHint: "running shirt", rating: 4.5, reviewCount: 120 },
   { id: "p2", name: "Flex-Fit Training Shorts", category: "Apparel", price: 44.99, imageUrl: "https://placehold.co/400x300.png?p=2", aiHint: "training shorts", rating: 4.7, reviewCount: 98 },
   { id: "p3", name: "Aero-Grip Basketball", category: "Equipment", price: 29.99, imageUrl: "https://placehold.co/400x300.png?p=3", aiHint: "basketball ball", rating: 4.8, reviewCount: 250 },
-  { id: "p4", name: "Adjustable Dumbbell Set (5-50 lbs)", category: "Equipment", price: 249.99, imageUrl: "https://placehold.co/400x300.png?p=4", aiHint: "dumbbells set", rating: 4.9, reviewCount: 75 },
   { id: "p5", name: "All-Weather Compression Leggings", category: "Apparel", price: 59.99, imageUrl: "https://placehold.co/400x300.png?p=5", aiHint: "compression leggings", rating: 4.6, reviewCount: 88 },
   { id: "p6", name: "Professional Yoga Mat", category: "Equipment", price: 34.99, imageUrl: "https://placehold.co/400x300.png?p=6", aiHint: "yoga mat", rating: 4.7, reviewCount: 150 },
   { id: "p7", name: "Vented Sports Cap", category: "Accessories", price: 24.99, imageUrl: "https://placehold.co/400x300.png?p=7", aiHint: "sports cap", rating: 4.4, reviewCount: 110 },
   { id: "p8", name: "Resistance Band Kit", category: "Equipment", price: 19.99, imageUrl: "https://placehold.co/400x300.png?p=8", aiHint: "resistance bands", rating: 4.5, reviewCount: 200 },
 ];
 
-const apparelProducts = mockProducts.filter(p => p.category === 'Apparel');
-const equipmentProducts = mockProducts.filter(p => p.category === 'Equipment' || p.category === 'Accessories');
+const featuredProducts = mockProducts.filter(p => p.originalPrice);
+const apparelProducts = mockProducts.filter(p => p.category === 'Apparel' && !p.originalPrice);
+const equipmentProducts = mockProducts.filter(p => (p.category === 'Equipment' || p.category === 'Accessories') && !p.originalPrice);
 
 export default function StorePage() {
   return (
@@ -37,6 +47,27 @@ export default function StorePage() {
           />
           <Button className="absolute right-2 top-1/2 -translate-y-1/2 h-9">Search</Button>
         </div>
+      </section>
+
+      <section>
+        <Card className="bg-primary/5 border-primary/20">
+          <CardHeader>
+            <CardTitle className="font-headline text-3xl font-semibold flex items-center text-primary">
+              <Percent className="w-8 h-8 mr-3" />
+              Featured Offers for Professionals
+            </CardTitle>
+            <CardDescription>
+              Exclusive deals on professional-grade equipment to take your training to the next level.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredProducts.map(product => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </section>
 
       <section>
