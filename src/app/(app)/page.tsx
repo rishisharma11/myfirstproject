@@ -36,10 +36,10 @@ export default function DashboardPage() {
     },
      {
       icon: ClipboardList,
-      title: "Scholarships & Trials",
-      description: "Find and apply for sports trials.",
+      title: "Trials & Academies",
+      description: "Find and apply for sports trials and academy entries.",
       href: "/trials",
-      linkText: "View Trials",
+      linkText: "View Opportunities",
     },
     {
       icon: Handshake,

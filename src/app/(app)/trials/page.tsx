@@ -23,39 +23,42 @@ const mockTrials: Trial[] = [
 
 const sports = ["All", "Soccer", "Basketball", "Handball", "Cricket", "Baseball"];
 const locations = ["All", "New York, USA", "Barcelona, Spain", "Los Angeles, USA", "Paris, France", "Sydney, Australia", "Tokyo, Japan"];
+const trialTypes = ["All", "Club", "Association", "Academy"];
 
 export default function TrialsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSport, setSelectedSport] = useState("All");
   const [selectedLocation, setSelectedLocation] = useState("All");
+  const [selectedType, setSelectedType] = useState("All");
 
   const filteredTrials = useMemo(() => {
     return mockTrials.filter(trial =>
       (trial.title.toLowerCase().includes(searchTerm.toLowerCase()) || trial.organization.toLowerCase().includes(searchTerm.toLowerCase())) &&
       (selectedSport === "All" || trial.sport === selectedSport) &&
-      (selectedLocation === "All" || trial.location === selectedLocation)
+      (selectedLocation === "All" || trial.location === selectedLocation) &&
+      (selectedType === "All" || trial.type === selectedType)
     );
-  }, [searchTerm, selectedSport, selectedLocation]);
+  }, [searchTerm, selectedSport, selectedLocation, selectedType]);
 
   return (
     <div className="space-y-8">
       <section>
         <h1 className="font-headline text-4xl font-bold mb-2 text-primary flex items-center">
             <ClipboardList className="w-10 h-10 mr-3" />
-            Trial Opportunities
+            Trials & Academies
         </h1>
-        <p className="text-muted-foreground mb-6">Discover official trials from clubs and associations around the world.</p>
+        <p className="text-muted-foreground mb-6">Discover official trials from clubs, associations, and academies around the world.</p>
 
         <Card className="p-6 mb-8 shadow-sm">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div className="md:col-span-2 lg:col-span-1">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="lg:col-span-1">
               <label htmlFor="search-trial" className="block text-sm font-medium text-foreground mb-1">Search by Title/Org</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   id="search-trial"
                   type="text"
-                  placeholder="e.g., FC Barcelona, National Trials"
+                  placeholder="e.g., FC Barcelona"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-10"
@@ -81,6 +84,17 @@ export default function TrialsPage() {
                 </SelectTrigger>
                 <SelectContent>
                   {locations.map(location => <SelectItem key={location} value={location}>{location}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+             <div>
+              <label htmlFor="filter-type" className="block text-sm font-medium text-foreground mb-1">Type</label>
+              <Select value={selectedType} onValueChange={setSelectedType}>
+                <SelectTrigger id="filter-type">
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent>
+                  {trialTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>

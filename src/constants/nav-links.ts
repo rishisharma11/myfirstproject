@@ -41,7 +41,7 @@ export const navLinks: NavLink[] = [
   },
     {
     href: '/trials',
-    label: 'Scholarships & Trials',
+    label: 'Trials & Academies',
     icon: ClipboardList,
     isActive: (pathname) => pathname === '/trials',
   },
