@@ -2,6 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays } from "lucide-react";
 
 export default function DashboardPage() {
@@ -73,20 +74,32 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="bg-card p-8 rounded-lg shadow-lg text-center">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold text-primary mb-4">
-          Welcome to SpotIn Athlete Hub!
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
-          Your all-in-one ecosystem for sports management, performance tracking, and professional growth.
-        </p>
-        <div className="space-x-4">
-          <Button size="lg" asChild>
-            <Link href="/athletes">Discover Athletes</Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link href="/profile">View My Profile</Link>
-          </Button>
+      <section className="relative p-8 md:p-16 rounded-lg shadow-lg text-center overflow-hidden">
+        <div className="absolute inset-0 bg-black/60 z-10" />
+        <Image
+          src="https://placehold.co/1200x400.png"
+          alt="Stadium background"
+          fill={true}
+          style={{objectFit: 'cover'}}
+          className="absolute inset-0 z-0"
+          data-ai-hint="stadium lights"
+          priority
+        />
+        <div className="relative z-20">
+          <h1 className="font-headline text-4xl md:text-5xl font-bold text-white mb-4">
+            Welcome to SpotIn Athlete Hub!
+          </h1>
+          <p className="text-lg text-neutral-200 max-w-2xl mx-auto mb-6">
+            Your all-in-one ecosystem for sports management, performance tracking, and professional growth.
+          </p>
+          <div className="space-x-4">
+            <Button size="lg" asChild>
+              <Link href="/athletes">Discover Athletes</Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild className="border-white text-white hover:bg-white hover:text-primary">
+              <Link href="/profile">View My Profile</Link>
+            </Button>
+          </div>
         </div>
       </section>
 
