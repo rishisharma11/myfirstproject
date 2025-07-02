@@ -1,12 +1,14 @@
 "use client";
 
+import { useState, useRef } from "react";
+import Image from "next/image";
 import { PostCard } from "@/components/newsfeed/news-card";
 import type { Post } from "@/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ImagePlus, Newspaper } from "lucide-react";
+import { ImagePlus, Newspaper, X } from "lucide-react";
 
 // Mock data for posts
 const mockPosts: Post[] = [
@@ -17,6 +19,32 @@ const mockPosts: Post[] = [
 ];
 
 function CreatePost() {
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const triggerFileSelect = () => {
+    fileInputRef.current?.click();
+  };
+
+  const removeImage = () => {
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ""; // Reset the input
+    }
+  };
+
+
   return (
     <Card className="mb-8">
       <CardHeader>
@@ -35,8 +63,38 @@ function CreatePost() {
               className="w-full text-base"
               rows={3}
             />
+
+            {imagePreview && (
+              <div className="relative border rounded-lg overflow-hidden">
+                <Image
+                  src={imagePreview}
+                  alt="Image preview"
+                  width={500}
+                  height={500}
+                  className="object-contain max-h-[400px] w-full"
+                />
+                <Button
+                  variant="destructive"
+                  size="icon"
+                  className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-70 hover:opacity-100"
+                  onClick={removeImage}
+                >
+                  <X className="h-4 w-4" />
+                  <span className="sr-only">Remove image</span>
+                </Button>
+              </div>
+            )}
+
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleImageSelect}
+              className="hidden"
+              accept="image/png, image/jpeg, image/gif"
+            />
+            
             <div className="flex justify-between items-center">
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary" onClick={triggerFileSelect}>
                 <ImagePlus className="h-6 w-6" />
                 <span className="sr-only">Add image</span>
               </Button>
