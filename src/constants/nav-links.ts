@@ -1,6 +1,6 @@
 
 import type { NavLink } from '@/types';
-import { LayoutDashboard, Users, Newspaper, CalendarDays, Briefcase, HeartPulse, Store, ClipboardList, User } from 'lucide-react';
+import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Store, CalendarDays, Network, Handshake, Trophy } from 'lucide-react';
 
 export const navLinks: NavLink[] = [
   {
@@ -17,44 +17,56 @@ export const navLinks: NavLink[] = [
   },
   {
     href: '/athletes',
-    label: 'Athletes',
+    label: 'Athlete Profiles',
     icon: Users,
     isActive: (pathname) => pathname.startsWith('/athletes'),
   },
-  {
-    href: '/newsfeed',
-    label: 'Newsfeed',
-    icon: Newspaper,
-    isActive: (pathname) => pathname === '/newsfeed',
+   {
+    href: '/network',
+    label: 'Coach Network',
+    icon: Network,
+    isActive: (pathname) => pathname.startsWith('/network'),
   },
   {
-    href: '/schedule',
-    label: 'Schedule',
-    icon: CalendarDays,
-    isActive: (pathname) => pathname === '/schedule',
+    href: '/fitness-tracking',
+    label: 'Fitness & Health',
+    icon: HeartPulse,
+    isActive: (pathname) => pathname === '/fitness-tracking',
   },
   {
     href: '/recruitment',
     label: 'Recruitment',
-    icon: Briefcase, 
+    icon: Briefcase,
     isActive: (pathname) => pathname === '/recruitment',
   },
     {
     href: '/trials',
-    label: 'Trials',
+    label: 'Scholarships & Trials',
     icon: ClipboardList,
     isActive: (pathname) => pathname === '/trials',
   },
+   {
+    href: '/sponsorships',
+    label: 'Sponsorships',
+    icon: Handshake,
+    isActive: (pathname) => pathname.startsWith('/sponsorships'),
+  },
+  {
+    href: '/events',
+    label: 'Events & Challenges',
+    icon: Trophy,
+    isActive: (pathname) => pathname.startsWith('/events'),
+  },
   {
     href: '/store',
-    label: 'Store',
+    label: 'Marketplace',
     icon: Store,
     isActive: (pathname) => pathname.startsWith('/store'),
   },
   {
-    href: '/fitness-tracking',
-    label: 'Fitness Tracking',
-    icon: HeartPulse,
-    isActive: (pathname) => pathname === '/fitness-tracking',
+    href: '/schedule',
+    label: 'My Schedule',
+    icon: CalendarDays,
+    isActive: (pathname) => pathname === '/schedule',
   },
 ];

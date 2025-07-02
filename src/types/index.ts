@@ -82,3 +82,39 @@ export interface Trial {
   url: string;
   type: 'Club' | 'Association' | 'Academy';
 }
+
+export interface Coach {
+  id: string;
+  name: string;
+  sport: string;
+  specialization: string[];
+  imageUrl: string;
+  location: string;
+  rating: number;
+  reviewCount: number;
+  bio: string;
+}
+
+export interface Sponsorship {
+  id: string;
+  brandName: string;
+  brandLogoUrl: string;
+  title: string;
+  description: string;
+  sports: string[];
+  region: string;
+  url: string;
+}
+
+export interface SportingEvent {
+  id: string;
+  title: string;
+  description: string;
+  sport: string;
+  date: Date;
+  location: string;
+  type: 'Challenge' | 'Tournament' | 'Webinar';
+  imageUrl: string;
+  url: string;
+  aiHint?: string;
+}
