@@ -3,12 +3,13 @@
 
 import { useCart, type CartItem } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetFooter } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetFooter, SheetClose } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart as ShoppingCartIcon, X, Plus, Minus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
+import Link from "next/link";
 
 function CartItemCard({ item }: { item: CartItem }) {
   const { updateQuantity, removeFromCart } = useCart();
@@ -103,9 +104,13 @@ export function ShoppingCart() {
                 <span>Subtotal</span>
                 <span>${total.toFixed(2)}</span>
               </div>
-              <Button size="lg" className="w-full">
-                Proceed to Checkout
-              </Button>
+              <SheetClose asChild>
+                <Button asChild size="lg" className="w-full">
+                  <Link href="/store/checkout">
+                    Proceed to Checkout
+                  </Link>
+                </Button>
+              </SheetClose>
             </div>
           </SheetFooter>
         )}
