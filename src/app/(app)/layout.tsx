@@ -18,6 +18,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { UserNav } from "@/components/layout/user-nav";
+import { Notifications } from "@/components/layout/notifications";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Trophy } from "lucide-react";
@@ -34,7 +35,8 @@ function AppHeader() {
             <span className="font-headline text-xl font-semibold text-primary">SpotIn</span>
           </Link>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <Notifications />
           <UserNav />
         </div>
       </div>
