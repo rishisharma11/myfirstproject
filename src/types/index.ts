@@ -25,15 +25,19 @@ export interface Athlete {
   previousExperience?: Experience[];
 }
 
-export interface NewsItem {
+export interface Post {
   id: string;
-  title: string;
-  imageUrl: string;
-  snippet: string;
-  source: string;
-  date: string;
-  url: string;
+  user: {
+    name: string;
+    avatarUrl: string;
+    handle: string;
+  };
+  timestamp: string;
+  content: string;
+  imageUrl?: string;
   aiHint?: string;
+  likes: number;
+  comments: number;
 }
 
 export interface CalendarEvent {

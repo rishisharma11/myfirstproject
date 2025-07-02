@@ -1,40 +1,71 @@
-import { NewsCard } from "@/components/newsfeed/news-card";
-import type { NewsItem } from "@/types";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+"use client";
 
-// Mock data for news items
-const mockNewsItems: NewsItem[] = [
-  { id: "1", title: "Team Phoenix Wins Championship in Thrilling Final", imageUrl: "https://placehold.co/400x225.png?n=1", snippet: "Team Phoenix clinched the national championship title after a nail-biting final match that went into overtime...", source: "Sports Illustrated", date: "2024-07-28", url: "#", aiHint: "team celebration" },
-  { id: "2", title: "Rising Star Athlete Signs Major Endorsement Deal", imageUrl: "https://placehold.co/400x225.png?n=2", snippet: "The 19-year-old soccer prodigy, Jamie Lee, has signed a multi-million dollar endorsement deal with a global sports brand...", source: "ESPN", date: "2024-07-27", url: "#", aiHint: "athlete signing" },
-  { id: "3", title: "New Training Techniques Revolutionizing Performance", imageUrl: "https://placehold.co/400x225.png?n=3", snippet: "Coaches and sports scientists are exploring innovative training methods that promise to enhance athlete performance and reduce injury risks...", source: "Athlete's Journal", date: "2024-07-26", url: "#", aiHint: "training action" },
-  { id: "4", title: "Upcoming World Games: What to Expect", imageUrl: "https://placehold.co/400x225.png?n=4", snippet: "A preview of the upcoming World Games, highlighting key athletes and events to watch out for in this prestigious international competition.", source: "Global Sports Network", date: "2024-07-25", url: "#", aiHint: "stadium lights" },
+import { PostCard } from "@/components/newsfeed/news-card";
+import type { Post } from "@/types";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ImagePlus, Newspaper } from "lucide-react";
+
+// Mock data for posts
+const mockPosts: Post[] = [
+  { id: "1", user: { name: "Alex Johnson", avatarUrl: "https://placehold.co/100x100.png?a=1", handle: "alexj" }, timestamp: "2h ago", content: "So proud to announce we won the championship! What a season with the team. Couldn't have done it without them.", imageUrl: "https://placehold.co/600x600.png?p=1", aiHint: "team celebration trophy", likes: 125, comments: 12 },
+  { id: "2", user: { name: "Maria Rodriguez", avatarUrl: "https://placehold.co/100x100.png?a=2", handle: "maria_r" }, timestamp: "5h ago", content: "New personal best in the 100m sprint today! All the hard work is paying off. #trackandfield #sprint", imageUrl: "https://placehold.co/600x600.png?p=2", aiHint: "runner crossing finish", likes: 230, comments: 25 },
+  { id: "3", user: { name: "Coach John Smith", avatarUrl: "https://placehold.co/100x100.png?c=1", handle: "coachsmith" }, timestamp: "1d ago", content: "Great training session with the team today. Everyone is looking sharp for the upcoming game.", likes: 88, comments: 5 },
+  { id: "4", user: { name: "Chloe Dubois", avatarUrl: "https://placehold.co/100x100.png?a=4", handle: "chloe_d_tennis" }, timestamp: "3d ago", content: "Signed my first professional contract! A dream come true. Thank you to my family, coaches, and everyone who supported me.", imageUrl: "https://placehold.co/600x600.png?p=3", aiHint: "athlete signing contract", likes: 540, comments: 88 },
 ];
 
-export default function NewsfeedPage() {
-  // In a real app, you'd fetch news items and implement search/filter logic
+function CreatePost() {
   return (
-    <div className="space-y-8">
-      <section>
-        <h1 className="font-headline text-4xl font-bold mb-2 text-primary">Sports Newsfeed</h1>
-        <p className="text-muted-foreground mb-6">Stay updated with the latest happenings in the sports world.</p>
-        <div className="relative mb-6 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Search news..."
-            className="pl-10"
-            // Add onChange for search functionality
-          />
+    <Card className="mb-8">
+      <CardHeader>
+        <CardTitle className="font-headline text-2xl">Share an Achievement</CardTitle>
+        <CardDescription>Let the community know what you've been up to.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="grid grid-cols-[auto,1fr] gap-4">
+          <Avatar>
+            <AvatarImage src="https://placehold.co/100x100.png" alt="User Avatar" />
+            <AvatarFallback>SI</AvatarFallback>
+          </Avatar>
+          <div className="space-y-4">
+            <Textarea
+              placeholder="What's new?"
+              className="w-full text-base"
+              rows={3}
+            />
+            <div className="flex justify-between items-center">
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                <ImagePlus className="h-6 w-6" />
+                <span className="sr-only">Add image</span>
+              </Button>
+              <Button>Post Achievement</Button>
+            </div>
+          </div>
         </div>
-      </section>
+      </CardContent>
+    </Card>
+  );
+}
 
+export default function NewsfeedPage() {
+  return (
+    <div className="space-y-8 max-w-2xl mx-auto">
       <section>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {mockNewsItems.map(item => (
-            <NewsCard key={item.id} item={item} />
-          ))}
-        </div>
+        <h1 className="font-headline text-4xl font-bold mb-2 text-primary flex items-center">
+            <Newspaper className="w-10 h-10 mr-3"/>
+            Community Newsfeed
+        </h1>
+        <p className="text-muted-foreground mb-6">Celebrate milestones and share your journey with the SpotIn community.</p>
+      </section>
+      
+      <CreatePost />
+
+      <section className="space-y-6">
+        {mockPosts.map(post => (
+            <PostCard key={post.id} post={post} />
+        ))}
       </section>
     </div>
   );

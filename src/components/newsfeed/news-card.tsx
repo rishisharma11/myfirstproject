@@ -1,46 +1,61 @@
-import type { NewsItem } from "@/types";
+import type { Post } from "@/types";
 import Image from "next/image";
-import Link from "next/link";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, CalendarIcon } from "lucide-react";
+import { Heart, MessageCircle, UserPlus, MoreHorizontal } from "lucide-react";
 
-interface NewsCardProps {
-  item: NewsItem;
+interface PostCardProps {
+  post: Post;
 }
 
-export function NewsCard({ item }: NewsCardProps) {
+export function PostCard({ post }: PostCardProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden hover:shadow-xl transition-shadow duration-300 rounded-lg">
-      <CardHeader className="p-0">
-        {item.imageUrl && (
-          <Image
-            src={item.imageUrl}
-            alt={item.title}
-            width={400}
-            height={225}
-            className="object-cover w-full h-48"
-            data-ai-hint={item.aiHint || "news illustration"}
-          />
-        )}
-      </CardHeader>
-      <CardContent className="p-4 flex-grow">
-        <CardTitle className="font-headline text-lg mb-2 leading-tight hover:text-primary transition-colors">
-          <Link href={item.url} target="_blank" rel="noopener noreferrer">
-            {item.title}
-          </Link>
-        </CardTitle>
-        <CardDescription className="text-sm text-muted-foreground line-clamp-3">{item.snippet}</CardDescription>
-      </CardContent>
-      <CardFooter className="p-4 border-t flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-        <div className="text-xs text-muted-foreground">
-          <p className="font-medium">{item.source}</p>
-          <p className="flex items-center"><CalendarIcon className="w-3 h-3 mr-1" />{new Date(item.date).toLocaleDateString()}</p>
+    <Card className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+      <CardHeader className="flex flex-row items-center gap-4 p-4">
+        <Avatar>
+          <AvatarImage src={post.user.avatarUrl} alt={post.user.name} data-ai-hint="user avatar" />
+          <AvatarFallback>{post.user.name.charAt(0)}</AvatarFallback>
+        </Avatar>
+        <div className="flex-1">
+          <p className="font-semibold">{post.user.name}</p>
+          <p className="text-sm text-muted-foreground">@{post.user.handle} &middot; {post.timestamp}</p>
         </div>
-        <Button asChild variant="outline" size="sm">
-          <Link href={item.url} target="_blank" rel="noopener noreferrer">
-            Read More <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
-          </Link>
+        <Button variant="ghost" size="icon" className="h-8 w-8">
+          <MoreHorizontal className="h-5 w-5" />
+          <span className="sr-only">More options</span>
+        </Button>
+      </CardHeader>
+      
+      <CardContent className="p-4 pt-0">
+        <p className="whitespace-pre-wrap mb-4">{post.content}</p>
+        {post.imageUrl && (
+          <div className="relative aspect-square rounded-lg overflow-hidden border">
+             <Image
+              src={post.imageUrl}
+              alt="Post image"
+              fill
+              className="object-cover"
+              data-ai-hint={post.aiHint || "achievement photo"}
+            />
+          </div>
+        )}
+      </CardContent>
+
+      <CardFooter className="p-4 border-t flex justify-between items-center">
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <Button variant="ghost" size="sm" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
+            <Heart className="h-5 w-5" />
+            <span>{post.likes}</span>
+          </Button>
+          <Button variant="ghost" size="sm" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
+            <MessageCircle className="h-5 w-5" />
+            <span>{post.comments}</span>
+          </Button>
+        </div>
+        <Button size="sm">
+          <UserPlus className="h-4 w-4 mr-2" />
+          Connect
         </Button>
       </CardFooter>
     </Card>

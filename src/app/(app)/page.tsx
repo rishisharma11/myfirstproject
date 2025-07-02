@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays } from "lucide-react";
+import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper } from "lucide-react";
 
 export default function DashboardPage() {
   const coreFeatures = [
@@ -55,6 +55,13 @@ export default function DashboardPage() {
       description: "Compete in online events.",
       href: "/events",
       linkText: "Join Events",
+    },
+    {
+      icon: Newspaper,
+      title: "Community Newsfeed",
+      description: "Share achievements and connect.",
+      href: "/newsfeed",
+      linkText: "Go to Feed",
     },
     {
       icon: Store,
