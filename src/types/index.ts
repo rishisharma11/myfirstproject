@@ -122,3 +122,16 @@ export interface SportingEvent {
   url: string;
   aiHint?: string;
 }
+
+export interface Scholarship {
+  id: string;
+  title: string;
+  provider: string;
+  amount: number;
+  description: string;
+  eligibility: string[];
+  sports: string[];
+  region: string;
+  url: string;
+  type: 'Athletic' | 'Academic' | 'Community';
+}

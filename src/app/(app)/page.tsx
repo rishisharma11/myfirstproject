@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper } from "lucide-react";
+import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap } from "lucide-react";
 
 export default function DashboardPage() {
   const coreFeatures = [
@@ -34,6 +34,13 @@ export default function DashboardPage() {
       description: "Leverage AI to find your next team.",
       href: "/recruitment",
       linkText: "Assess Fit",
+    },
+    {
+      icon: GraduationCap,
+      title: "Scholarships",
+      description: "Find athletic and academic scholarships.",
+      href: "/scholarships",
+      linkText: "Find Scholarships",
     },
      {
       icon: ClipboardList,
