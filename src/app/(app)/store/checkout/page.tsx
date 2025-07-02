@@ -16,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { ArrowLeft, CreditCard, Lock, ShoppingBag, Loader2 } from 'lucide-react';
+import { ArrowLeft, Lock, ShoppingBag, Loader2, QrCode } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -36,10 +36,9 @@ const checkoutSchema = z.object({
   country: z.string().min(2, { message: "Please enter a valid country." }),
 
   // Payment Information
-  cardholderName: z.string().min(2, { message: "Cardholder name is required." }),
-  cardNumber: z.string().regex(/^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/, { message: "Please enter a valid credit card number." }),
-  expiryDate: z.string().regex(/^(0[1-9]|1[0-2])\/?([0-9]{4}|[0-9]{2})$/, { message: "Invalid expiry date format (MM/YY)." }),
-  cvv: z.string().min(3, { message: "CVV must be 3 or 4 digits." }).max(4),
+  upiId: z.string().regex(/^[a-zA-Z0-9.\-_]+@[a-zA-Z]+$/, {
+    message: "Please enter a valid UPI ID (e.g., yourname@bank).",
+  }),
 });
 
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
@@ -66,10 +65,7 @@ export default function CheckoutPage() {
       state: '',
       zipCode: '',
       country: 'USA',
-      cardholderName: '',
-      cardNumber: '',
-      expiryDate: '',
-      cvv: '',
+      upiId: '',
     },
   });
   
@@ -204,47 +200,40 @@ export default function CheckoutPage() {
                   <CardDescription>All transactions are secure and encrypted.</CardDescription>
                 </CardHeader>
                  <CardContent className="space-y-4">
-                  <FormField control={form.control} name="cardholderName" render={({ field }) => (
+                   <FormField control={form.control} name="upiId" render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name on Card</FormLabel>
-                      <FormControl><Input placeholder="John M. Doe" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="cardNumber" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Card Number</FormLabel>
-                       <FormControl>
-                        <div className="relative">
-                          <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                          <Input placeholder=".... .... .... ...." {...field} className="pl-10" />
-                        </div>
+                      <FormLabel>UPI ID</FormLabel>
+                      <FormControl>
+                        <Input placeholder="yourname@bank" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )} />
-                  <div className="grid grid-cols-2 gap-4">
-                     <FormField control={form.control} name="expiryDate" render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Expiry (MM/YY)</FormLabel>
-                        <FormControl><Input placeholder="MM/YY" {...field} /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )} />
-                     <FormField control={form.control} name="cvv" render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>CVV</FormLabel>
-                        <FormControl><Input placeholder="123" {...field} /></FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )} />
+
+                  <div className="relative my-6">
+                    <div className="absolute inset-0 flex items-center">
+                      <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-card px-2 text-muted-foreground">
+                        OR
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-center justify-center gap-2">
+                    <Label>Scan to Pay</Label>
+                    <div className="p-4 bg-white rounded-lg border">
+                      <QrCode className="w-32 h-32" />
+                    </div>
+                    <p className="text-xs text-muted-foreground">Use any UPI app</p>
                   </div>
                  </CardContent>
               </Card>
               
                <Button type="submit" size="lg" className="w-full" disabled={isProcessing}>
                 {isProcessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Lock className="mr-2 h-4 w-4" />}
-                Pay ${finalTotal.toFixed(2)}
+                Pay ${finalTotal.toFixed(2)} with UPI
               </Button>
             </form>
           </Form>
