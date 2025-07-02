@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LogOut, Settings, User } from "lucide-react";
+import { LogOut, Settings, User, Package } from "lucide-react";
 
 export function UserNav() {
   return (
@@ -40,6 +40,12 @@ export function UserNav() {
             <DropdownMenuItem>
               <User className="mr-2 h-4 w-4" />
               <span>Profile</span>
+            </DropdownMenuItem>
+          </Link>
+          <Link href="/orders">
+            <DropdownMenuItem>
+              <Package className="mr-2 h-4 w-4" />
+              <span>My Orders</span>
             </DropdownMenuItem>
           </Link>
           <DropdownMenuItem>

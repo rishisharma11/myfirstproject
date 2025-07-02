@@ -1,4 +1,5 @@
 
+
 import type { LucideIcon } from 'lucide-react';
 
 export interface Experience {
@@ -137,4 +138,21 @@ export interface Scholarship {
   region: string;
   url: string;
   type: 'Athletic' | 'Academic' | 'Community';
+}
+
+export interface OrderItem {
+  id: string;
+  name: string;
+  quantity: number;
+  price: number;
+  imageUrl: string;
+}
+
+export interface Order {
+  id: string;
+  date: Date;
+  items: OrderItem[];
+  total: number;
+  status: 'Processing' | 'Shipped' | 'Delivered';
+  estimatedDelivery: Date;
 }
