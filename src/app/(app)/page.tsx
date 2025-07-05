@@ -29,10 +29,10 @@ export default function DashboardPage() {
     },
     {
       icon: Briefcase,
-      title: "Recruitment Platform",
-      description: "Leverage AI to find your next team.",
+      title: "Recruitment Opportunities",
+      description: "Find and apply to recruitment opportunities.",
       href: "/recruitment",
-      linkText: "Assess Fit",
+      linkText: "View Opportunities",
     },
     {
       icon: GraduationCap,
@@ -95,7 +95,7 @@ export default function DashboardPage() {
           fill={true}
           style={{objectFit: 'cover'}}
           className="absolute inset-0 z-0"
-          data-ai-hint="sports collage"
+          data-ai-hint="stadium lights"
           priority
         />
         <div className="relative z-20">

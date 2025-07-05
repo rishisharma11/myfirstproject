@@ -35,7 +35,7 @@ export const navLinks: NavLink[] = [
   },
   {
     href: '/recruitment',
-    label: 'Recruitment',
+    label: 'Opportunities',
     icon: Briefcase,
     isActive: (pathname) => pathname === '/recruitment',
   },

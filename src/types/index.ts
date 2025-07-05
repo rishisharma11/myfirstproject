@@ -156,3 +156,15 @@ export interface Order {
   status: 'Processing' | 'Shipped' | 'Delivered';
   estimatedDelivery: Date;
 }
+
+export interface RecruitmentOpportunity {
+  id: string;
+  title: string;
+  organization: string;
+  sport: string;
+  location: string;
+  description: string;
+  requirements: string[];
+  type: 'Full-time' | 'Part-time' | 'Contract';
+  url: string;
+}
