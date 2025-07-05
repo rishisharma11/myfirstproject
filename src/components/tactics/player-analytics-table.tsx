@@ -16,10 +16,13 @@ export default function PlayerAnalyticsTable({ data }: { data: PlayerAnalyticsDa
     let sortableItems = [...data];
     if (sortConfig !== null) {
       sortableItems.sort((a, b) => {
-        if (a[sortConfig.key] < b[sortConfig.key]) {
+        const valA = a[sortConfig.key] ?? 0;
+        const valB = b[sortConfig.key] ?? 0;
+
+        if (valA < valB) {
           return sortConfig.direction === 'ascending' ? -1 : 1;
         }
-        if (a[sortConfig.key] > b[sortConfig.key]) {
+        if (valA > valB) {
           return sortConfig.direction === 'ascending' ? 1 : -1;
         }
         return 0;
@@ -60,11 +63,13 @@ export default function PlayerAnalyticsTable({ data }: { data: PlayerAnalyticsDa
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[250px]">Player</TableHead>
-              <SortableHeader sortKey="totalDistance">Total Distance (km)</SortableHeader>
-              <SortableHeader sortKey="maxSpeed">Max Speed (km/h)</SortableHeader>
+              <TableHead className="w-[250px] lg:w-[300px]">Player</TableHead>
+              <SortableHeader sortKey="totalDistance">Dist (km)</SortableHeader>
+              <SortableHeader sortKey="maxSpeed">Speed (km/h)</SortableHeader>
               <SortableHeader sortKey="sprints">Sprints</SortableHeader>
-              <SortableHeader sortKey="passAccuracy">Pass Accuracy (%)</SortableHeader>
+              <SortableHeader sortKey="passAccuracy">Pass Acc (%)</SortableHeader>
+              <SortableHeader sortKey="tackles">Tackles</SortableHeader>
+              <SortableHeader sortKey="fouls">Fouls</SortableHeader>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -82,10 +87,12 @@ export default function PlayerAnalyticsTable({ data }: { data: PlayerAnalyticsDa
                     </div>
                   </div>
                 </TableCell>
-                <TableCell>{player.totalDistance.toFixed(2)}</TableCell>
-                <TableCell>{player.maxSpeed.toFixed(2)}</TableCell>
+                <TableCell className="text-center">{player.totalDistance.toFixed(1)}</TableCell>
+                <TableCell className="text-center">{player.maxSpeed.toFixed(1)}</TableCell>
                 <TableCell className="text-center">{player.sprints}</TableCell>
                 <TableCell className="text-center">{player.passAccuracy.toFixed(1)}%</TableCell>
+                <TableCell className="text-center">{player.tackles ?? 0}</TableCell>
+                <TableCell className="text-center">{player.fouls ?? 0}</TableCell>
               </TableRow>
             ))}
           </TableBody>

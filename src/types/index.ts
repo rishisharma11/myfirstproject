@@ -213,6 +213,8 @@ export interface PlayerAnalyticsData {
   maxSpeed: number; // in km/h
   sprints: number;
   passAccuracy: number; // percentage
+  tackles?: number;
+  fouls?: number;
   steps?: number;
   bpm?: number;
   kcal?: number;
