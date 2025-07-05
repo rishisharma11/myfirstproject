@@ -12,7 +12,7 @@ interface AthleteCardProps {
 
 export function AthleteCard({ athlete }: AthleteCardProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden hover:shadow-lg transition-shadow duration-200 rounded-lg">
+    <Card className="flex flex-col h-full overflow-hidden hover:shadow-xl transition-shadow duration-300 rounded-lg">
       <CardHeader className="p-0 relative">
         <Image
           src={athlete.profilePictureUrl}

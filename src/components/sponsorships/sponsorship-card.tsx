@@ -1,4 +1,3 @@
-
 import type { Sponsorship } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,7 +8,7 @@ import { Globe, ExternalLink } from "lucide-react";
 
 export function SponsorshipCard({ sponsorship }: { sponsorship: Sponsorship }) {
   return (
-    <Card className="flex flex-col h-full hover:shadow-lg transition-shadow duration-200">
+    <Card className="flex flex-col h-full hover:shadow-xl transition-shadow duration-300">
       <CardHeader className="flex flex-row items-start gap-4">
         <Image
           src={sponsorship.brandLogoUrl}

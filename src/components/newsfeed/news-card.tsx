@@ -11,7 +11,7 @@ interface PostCardProps {
 
 export function PostCard({ post }: PostCardProps) {
   return (
-    <Card className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+    <Card className="rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
       <CardHeader className="flex flex-row items-center gap-4 p-4">
         <Avatar>
           <AvatarImage src={post.user.avatarUrl} alt={post.user.name} data-ai-hint="user avatar" />

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -48,7 +47,7 @@ export default function CoachNetworkPage() {
         </h1>
         <p className="text-muted-foreground mb-6">Find experienced professionals to elevate your game.</p>
         
-        <Card className="p-6 mb-8 shadow-sm">
+        <Card className="p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div className="lg:col-span-2">
               <label htmlFor="search-coach" className="block text-sm font-medium text-foreground mb-1">Search by Name</label>

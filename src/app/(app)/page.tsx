@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -123,7 +122,7 @@ export default function DashboardPage() {
           {coreFeatures.map((feature) => (
             <Card key={feature.title} className="hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3 font-headline text-xl">
+                <CardTitle className="font-headline flex items-center gap-3 text-xl">
                   <feature.icon className="w-6 h-6 text-accent" />
                   {feature.title}
                 </CardTitle>

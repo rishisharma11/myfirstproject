@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -42,7 +41,7 @@ export default function EventsPage() {
         </h1>
         <p className="text-muted-foreground mb-6">Compete, learn, and grow with our online events.</p>
 
-        <Card className="p-6 mb-8 shadow-sm">
+        <Card className="p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label htmlFor="search-event" className="block text-sm font-medium text-foreground mb-1">Search by Title</label>

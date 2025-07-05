@@ -1,4 +1,3 @@
-
 import type { Coach } from "@/types";
 import Image from "next/image";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +17,7 @@ function CoachRating({ rating, reviewCount }: { rating: number; reviewCount: num
 
 export function CoachCard({ coach }: { coach: Coach }) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden hover:shadow-lg transition-shadow duration-200 rounded-lg">
+    <Card className="flex flex-col h-full overflow-hidden hover:shadow-xl transition-shadow duration-300 rounded-lg">
       <CardHeader className="p-4 flex-row gap-4 items-center">
         <Image
           src={coach.imageUrl}

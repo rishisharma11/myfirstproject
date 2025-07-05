@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -116,7 +115,7 @@ export default function CheckoutPage() {
     return (
       <div className="flex flex-col items-center justify-center h-[60vh] text-center">
         <ShoppingBag className="w-24 h-24 text-muted-foreground mb-4" />
-        <h1 className="text-2xl font-bold mb-2">Your cart is empty</h1>
+        <h1 className="font-headline text-2xl font-bold mb-2">Your cart is empty</h1>
         <p className="text-muted-foreground mb-6">Looks like you haven't added anything to your cart yet.</p>
         <Button asChild>
           <Link href="/store">Continue Shopping</Link>
@@ -141,7 +140,7 @@ export default function CheckoutPage() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               <Card>
                 <CardHeader>
-                  <CardTitle>Shipping Information</CardTitle>
+                  <CardTitle className="font-headline">Shipping Information</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                    <FormField control={form.control} name="email" render={({ field }) => (
@@ -193,7 +192,7 @@ export default function CheckoutPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="font-headline flex items-center gap-2">
                     <Lock className="w-5 h-5 text-muted-foreground"/>
                     Payment Details
                   </CardTitle>
@@ -243,7 +242,7 @@ export default function CheckoutPage() {
         <div className="lg:col-span-5">
           <Card className="sticky top-24">
             <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
+              <CardTitle className="font-headline">Order Summary</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <Accordion type="single" collapsible defaultValue="item-1">

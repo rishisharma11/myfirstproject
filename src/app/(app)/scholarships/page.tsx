@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -47,7 +46,7 @@ export default function ScholarshipsPage() {
         </h1>
         <p className="text-muted-foreground mb-6">Find financial opportunities to support your athletic and academic career.</p>
 
-        <Card className="p-6 mb-8 shadow-sm">
+        <Card className="p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="lg:col-span-1">
               <label htmlFor="search-scholarship" className="block text-sm font-medium text-foreground mb-1">Search Title/Provider</label>

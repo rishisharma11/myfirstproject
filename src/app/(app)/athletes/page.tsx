@@ -48,7 +48,7 @@ export default function AthleteDiscoveryPage() {
         <h1 className="font-headline text-4xl font-bold mb-2 text-primary">Discover Athletes</h1>
         <p className="text-muted-foreground mb-6">Find talented athletes based on your criteria.</p>
         
-        <Card className="p-6 mb-8 shadow-sm">
+        <Card className="p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
             <div className="lg:col-span-2">
               <label htmlFor="search-athlete" className="block text-sm font-medium text-foreground mb-1">Search by Name</label>

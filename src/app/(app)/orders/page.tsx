@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -79,7 +78,7 @@ export default function OrdersPage() {
             <Card key={order.id} className="shadow-md">
               <CardHeader className="bg-muted/50 rounded-t-lg p-4 flex flex-col sm:flex-row justify-between sm:items-center">
                 <div>
-                  <CardTitle className="text-lg font-semibold flex items-center gap-2">
+                  <CardTitle className="font-headline text-lg font-semibold flex items-center gap-2">
                     <Hash className="w-4 h-4 text-muted-foreground" /> Order ID: {order.id}
                   </CardTitle>
                   <CardDescription className="flex items-center gap-2 mt-1">
