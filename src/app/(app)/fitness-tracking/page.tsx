@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -7,10 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { BarChart as BarChartIcon, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle } from "lucide-react";
-import { format } from 'date-fns';
+import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay } from 'date-fns';
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { FitnessActivity } from '@/types';
@@ -32,6 +34,11 @@ const mockActivities: FitnessActivity[] = [
   { id: "6", date: new Date(2024, 6, 24), type: "HIIT", duration: 20, calories: 250, notes: "Quick HIIT session" },
   { id: "7", date: new Date(2024, 6, 23), type: "Swimming", duration: 50, calories: 350, notes: "Laps in the pool" },
   { id: "8", date: new Date(2024, 6, 22), type: "Running", duration: 35, calories: 320, notes: "Trail run" },
+  { id: "9", date: new Date(2024, 6, 1), type: "Running", duration: 40, calories: 380, notes: "First run of the month" },
+  { id: "10", date: new Date(2024, 6, 5), type: "Weight Training", duration: 55, calories: 450, notes: "Leg day" },
+  { id: "11", date: new Date(2024, 6, 10), type: "Cycling", duration: 90, calories: 650, notes: "Hill climbs" },
+  { id: "12", date: new Date(2024, 6, 15), type: "Yoga", duration: 60, calories: 200, notes: "Power yoga" },
+  { id: "13", date: new Date(2024, 6, 18), type: "HIIT", duration: 25, calories: 300, notes: "Full body HIIT" },
 ];
 
 const activityTypes = ["Running", "Cycling", "Weight Training", "Swimming", "Walking", "Yoga", "HIIT", "Other"];
@@ -83,7 +90,34 @@ export default function FitnessTrackingPage() {
     });
     
   }, [activities, displayDate]);
+  
+  const heatmapData = useMemo(() => {
+    if (!displayDate) return { data: new Map(), month: '', monthStart: new Date() };
 
+    const monthStart = startOfMonth(displayDate);
+    const monthEnd = endOfMonth(displayDate);
+
+    const activitiesInMonth = activities.filter(
+      (activity) => activity.date >= monthStart && activity.date <= monthEnd
+    );
+
+    const data = new Map<string, number>();
+    for (const activity of activitiesInMonth) {
+      const dayKey = format(activity.date, 'yyyy-MM-dd');
+      const currentCalories = data.get(dayKey) || 0;
+      data.set(dayKey, currentCalories + activity.calories);
+    }
+    
+    return { data, month: format(displayDate, 'MMMM yyyy'), monthStart };
+  }, [activities, displayDate]);
+
+  const getHeatmapColor = (calories: number) => {
+    if (calories <= 0) return 'bg-muted/50';
+    if (calories <= 200) return 'bg-primary/20';
+    if (calories <= 400) return 'bg-primary/40';
+    if (calories <= 600) return 'bg-primary/60';
+    return 'bg-primary/80';
+  };
 
   const handleLogActivity = (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,6 +158,9 @@ export default function FitnessTrackingPage() {
   const dailyActivities = activities.filter(
     (activity) => displayDate && format(activity.date, "yyyy-MM-dd") === format(displayDate, "yyyy-MM-dd")
   );
+  
+  const daysInMonth = displayDate ? eachDayOfInterval({ start: startOfMonth(displayDate), end: endOfMonth(displayDate) }) : [];
+  const firstDayOfMonth = displayDate ? getDay(startOfMonth(displayDate)) : 0;
 
   if (currentDate === undefined || displayDate === undefined) {
     return (
@@ -301,7 +338,7 @@ export default function FitnessTrackingPage() {
           <CardTitle className="font-headline text-2xl flex items-center">
             <BarChartIcon className="w-7 h-7 mr-2 text-accent" /> Weekly Performance
           </CardTitle>
-          <CardDescription>Total activity duration for the last 7 days.</CardDescription>
+          <CardDescription>Total activity duration for the last 7 days ending on {format(displayDate, "PPP")}.</CardDescription>
         </CardHeader>
         <CardContent>
           <ChartContainer config={chartConfig} className="h-[250px] w-full">
@@ -328,6 +365,53 @@ export default function FitnessTrackingPage() {
               <Bar dataKey="duration" fill="var(--color-duration)" radius={8} />
             </BarChart>
           </ChartContainer>
+        </CardContent>
+      </Card>
+      
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="font-headline text-2xl flex items-center">
+            <BarChartIcon className="w-7 h-7 mr-2 text-accent" /> Activity Heatmap
+          </CardTitle>
+          <CardDescription>Calorie burn intensity for {heatmapData.month}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <TooltipProvider>
+            <div className="grid grid-cols-7 gap-px text-center text-xs font-semibold text-muted-foreground">
+              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => <div key={day} className="py-2">{day}</div>)}
+            </div>
+            <div className="grid grid-cols-7 gap-1.5">
+              {Array.from({ length: firstDayOfMonth }).map((_, i) => <div key={`empty-${i}`} />)}
+              {daysInMonth.map((day) => {
+                const dayKey = format(day, 'yyyy-MM-dd');
+                const calories = heatmapData.data.get(dayKey) || 0;
+                return (
+                  <Tooltip key={day.toString()}>
+                    <TooltipTrigger asChild>
+                      <div className={cn("aspect-square rounded-md flex items-center justify-center", getHeatmapColor(calories))}>
+                        <p className="text-sm font-medium text-foreground">{format(day, 'd')}</p>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>{format(day, 'PPP')}</p>
+                      <p>Calories burned: {calories}</p>
+                    </TooltipContent>
+                  </Tooltip>
+                );
+              })}
+            </div>
+          </TooltipProvider>
+          <div className="flex items-center justify-end gap-2 text-sm mt-4">
+            <span className="text-muted-foreground">Less</span>
+            <div className="flex gap-1">
+              <div className="h-4 w-4 rounded-sm bg-muted/50" />
+              <div className="h-4 w-4 rounded-sm bg-primary/20" />
+              <div className="h-4 w-4 rounded-sm bg-primary/40" />
+              <div className="h-4 w-4 rounded-sm bg-primary/60" />
+              <div className="h-4 w-4 rounded-sm bg-primary/80" />
+            </div>
+            <span className="text-muted-foreground">More</span>
+          </div>
         </CardContent>
       </Card>
 
