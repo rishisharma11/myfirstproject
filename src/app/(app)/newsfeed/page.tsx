@@ -98,18 +98,17 @@ function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
             />
 
             {imagePreview && (
-              <div className="relative border rounded-lg overflow-hidden">
+              <div className="relative border rounded-lg overflow-hidden aspect-video max-h-[400px]">
                 <Image
                   src={imagePreview}
                   alt="Image preview"
-                  width={500}
-                  height={500}
-                  className="object-contain max-h-[400px] w-full"
+                  fill
+                  className="object-contain"
                 />
                 <Button
                   variant="destructive"
                   size="icon"
-                  className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-70 hover:opacity-100"
+                  className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-70 hover:opacity-100 z-10"
                   onClick={removeImage}
                 >
                   <X className="h-4 w-4" />

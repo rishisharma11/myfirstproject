@@ -30,12 +30,12 @@ export function PostCard({ post }: PostCardProps) {
       <CardContent className="p-4 pt-0">
         <p className="whitespace-pre-wrap mb-4">{post.content}</p>
         {post.imageUrl && (
-          <div className="relative aspect-square rounded-lg overflow-hidden border">
+          <div className="relative aspect-video rounded-lg overflow-hidden border bg-black/10 dark:bg-black/20">
              <Image
               src={post.imageUrl}
               alt="Post image"
               fill
-              className="object-cover"
+              className="object-contain"
               data-ai-hint={post.aiHint || "achievement photo"}
             />
           </div>
