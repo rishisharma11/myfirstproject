@@ -52,65 +52,71 @@ export function Connections() {
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-          <LinkIcon className="h-5 w-5" />
-          {requests.length > 0 && (
-            <Badge variant="destructive" className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full p-0 text-xs">
-              {requests.length}
-            </Badge>
-          )}
-          <span className="sr-only">View connection requests</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-80" align="end" forceMount>
-        <DropdownMenuLabel className="font-normal">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium leading-none">Connection Requests</p>
-            {requests.length > 0 && <Badge variant="secondary">{requests.length} pending</Badge>}
-          </div>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          {requests.length > 0 ? (
-            requests.map((req) => (
-              <DropdownMenuItem key={req.id} className="p-2 focus:bg-accent cursor-default" onSelect={(e) => e.preventDefault()}>
-                <div className="flex items-center gap-3 w-full">
-                   <Avatar>
-                      <AvatarImage src={req.user.avatarUrl} alt={req.user.name} data-ai-hint="user avatar" />
-                      <AvatarFallback>{req.user.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div className="flex-1">
-                    <p className="font-semibold text-sm">{req.user.name}</p>
-                    <p className="text-xs text-muted-foreground">@{req.user.handle}</p>
-                  </div>
-                  <div className="flex gap-1">
-                     <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleResponse(req.id, true)}>
-                       <UserCheck className="h-4 w-4" />
-                     </Button>
-                      <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleResponse(req.id, false)}>
-                       <UserX className="h-4 w-4" />
-                     </Button>
-                  </div>
-                </div>
-              </DropdownMenuItem>
-            ))
-          ) : (
-            <div className="p-4 text-center text-sm text-muted-foreground">
-              <p>No pending requests.</p>
+    <div className="flex items-center">
+      <div className="hidden md:flex items-center gap-1.5 mr-2">
+        <Users className="w-5 h-5 text-muted-foreground" />
+        <span className="font-semibold text-sm">{connectionCount}</span>
+      </div>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+            <LinkIcon className="h-5 w-5" />
+            {requests.length > 0 && (
+              <Badge variant="destructive" className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full p-0 text-xs">
+                {requests.length}
+              </Badge>
+            )}
+            <span className="sr-only">View connection requests</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-80" align="end" forceMount>
+          <DropdownMenuLabel className="font-normal">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium leading-none">Connection Requests</p>
+              {requests.length > 0 && <Badge variant="secondary">{requests.length} pending</Badge>}
             </div>
-          )}
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-transparent cursor-default">
-            <div className="flex items-center w-full">
-                <Users className="h-4 w-4 mr-2" />
-                <span className="text-sm text-muted-foreground">Total Connections</span>
-                <span className="ml-auto text-sm font-semibold">{connectionCount}</span>
-            </div>
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+            {requests.length > 0 ? (
+              requests.map((req) => (
+                <DropdownMenuItem key={req.id} className="p-2 focus:bg-accent cursor-default" onSelect={(e) => e.preventDefault()}>
+                  <div className="flex items-center gap-3 w-full">
+                    <Avatar>
+                        <AvatarImage src={req.user.avatarUrl} alt={req.user.name} data-ai-hint="user avatar" />
+                        <AvatarFallback>{req.user.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <p className="font-semibold text-sm">{req.user.name}</p>
+                      <p className="text-xs text-muted-foreground">@{req.user.handle}</p>
+                    </div>
+                    <div className="flex gap-1">
+                      <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleResponse(req.id, true)}>
+                        <UserCheck className="h-4 w-4" />
+                      </Button>
+                        <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleResponse(req.id, false)}>
+                        <UserX className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </DropdownMenuItem>
+              ))
+            ) : (
+              <div className="p-4 text-center text-sm text-muted-foreground">
+                <p>No pending requests.</p>
+              </div>
+            )}
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-transparent cursor-default">
+              <div className="flex items-center w-full">
+                  <Users className="h-4 w-4 mr-2" />
+                  <span className="text-sm text-muted-foreground">Total Connections</span>
+                  <span className="ml-auto text-sm font-semibold">{connectionCount}</span>
+              </div>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }
