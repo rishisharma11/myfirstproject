@@ -13,6 +13,7 @@ import PlayerWeightsChart from '@/components/tactics/player-weights-chart';
 import ScoringEfficiency from '@/components/tactics/scoring-efficiency';
 import SpatialDistribution from '@/components/tactics/spatial-distribution';
 import PlayerAnalyticsTable from '@/components/tactics/player-analytics-table';
+import PlayerTrackerCard from '@/components/tactics/player-tracker-card';
 
 
 const mockTacticsData: TeamTactics[] = [
@@ -49,17 +50,17 @@ const mockTacticsData: TeamTactics[] = [
           { id: 'p4', label: 'Pattern 4', imageUrl: 'https://placehold.co/300x180.png?t=4', aiHint: 'soccer heatmap' },
         ],
         playerAnalytics: [
-          { id: 'player1', name: 'Marc-André ter Stegen', position: 'Goalkeeper', imageUrl: 'https://placehold.co/40x40.png?p=1', totalDistance: 5.4, maxSpeed: 24.1, sprints: 2, passAccuracy: 92.5 },
-          { id: 'player2', name: 'Jules Koundé', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=2', totalDistance: 9.8, maxSpeed: 33.5, sprints: 15, passAccuracy: 88.1 },
-          { id: 'player3', name: 'Ronald Araújo', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=3', totalDistance: 9.2, maxSpeed: 34.9, sprints: 18, passAccuracy: 85.3 },
-          { id: 'player4', name: 'Pau Cubarsí', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=4', totalDistance: 10.1, maxSpeed: 32.8, sprints: 12, passAccuracy: 91.2 },
-          { id: 'player5', name: 'João Cancelo', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=5', totalDistance: 11.2, maxSpeed: 34.2, sprints: 25, passAccuracy: 84.7 },
-          { id: 'player6', name: 'İlkay Gündoğan', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=6', totalDistance: 12.5, maxSpeed: 31.5, sprints: 10, passAccuracy: 93.1 },
-          { id: 'player7', name: 'Frenkie de Jong', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=7', totalDistance: 12.1, maxSpeed: 32.1, sprints: 14, passAccuracy: 94.2 },
-          { id: 'player8', name: 'Pedri', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=8', totalDistance: 11.8, maxSpeed: 31.8, sprints: 11, passAccuracy: 90.8 },
-          { id: 'player9', name: 'Lamine Yamal', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=9', totalDistance: 10.5, maxSpeed: 35.2, sprints: 32, passAccuracy: 81.0 },
-          { id: 'player10', name: 'Robert Lewandowski', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=10', totalDistance: 9.5, maxSpeed: 33.8, sprints: 22, passAccuracy: 78.5 },
-          { id: 'player11', name: 'Raphinha', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=11', totalDistance: 10.8, maxSpeed: 36.1, sprints: 28, passAccuracy: 82.3 },
+          { id: 'player1', name: 'Marc-André ter Stegen', position: 'Goalkeeper', imageUrl: 'https://placehold.co/40x40.png?p=1', totalDistance: 5.4, maxSpeed: 24.1, sprints: 2, passAccuracy: 92.5, steps: 8312, bpm: 98, kcal: 450 },
+          { id: 'player2', name: 'Jules Koundé', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=2', totalDistance: 9.8, maxSpeed: 33.5, sprints: 15, passAccuracy: 88.1, steps: 14560, bpm: 121, kcal: 1890 },
+          { id: 'player3', name: 'Ronald Araújo', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=3', totalDistance: 9.2, maxSpeed: 34.9, sprints: 18, passAccuracy: 85.3, steps: 13890, bpm: 125, kcal: 1750 },
+          { id: 'player4', name: 'Pau Cubarsí', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=4', totalDistance: 10.1, maxSpeed: 32.8, sprints: 12, passAccuracy: 91.2, steps: 15200, bpm: 118, kcal: 1950 },
+          { id: 'player5', name: 'João Cancelo', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=5', totalDistance: 11.2, maxSpeed: 34.2, sprints: 25, passAccuracy: 84.7, steps: 17854, bpm: 135, kcal: 2200 },
+          { id: 'player6', name: 'İlkay Gündoğan', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=6', totalDistance: 12.5, maxSpeed: 31.5, sprints: 10, passAccuracy: 93.1, steps: 19870, bpm: 130, kcal: 2536 },
+          { id: 'player7', name: 'Frenkie de Jong', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=7', totalDistance: 12.1, maxSpeed: 32.1, sprints: 14, passAccuracy: 94.2, steps: 18990, bpm: 128, kcal: 2480 },
+          { id: 'player8', name: 'Pedri', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=8', totalDistance: 11.8, maxSpeed: 31.8, sprints: 11, passAccuracy: 90.8, steps: 18500, bpm: 126, kcal: 2350 },
+          { id: 'player9', name: 'Lamine Yamal', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=9', totalDistance: 10.5, maxSpeed: 35.2, sprints: 32, passAccuracy: 81.0, steps: 16750, bpm: 142, kcal: 2100 },
+          { id: 'player10', name: 'Robert Lewandowski', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=10', totalDistance: 9.5, maxSpeed: 33.8, sprints: 22, passAccuracy: 78.5, steps: 14230, bpm: 138, kcal: 1880 },
+          { id: 'player11', name: 'Raphinha', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=11', totalDistance: 10.8, maxSpeed: 36.1, sprints: 28, passAccuracy: 82.3, steps: 17200, bpm: 145, kcal: 2150 },
         ],
       },
     ],
@@ -123,8 +124,10 @@ export default function TacticsPage() {
             <TabsList>
               <TabsTrigger value="patterns">Tactical Patterns</TabsTrigger>
               <TabsTrigger value="analytics">Player Analytics</TabsTrigger>
+              <TabsTrigger value="monitoring">Live Monitoring</TabsTrigger>
               <TabsTrigger value="visualization" disabled>Match Visualization</TabsTrigger>
             </TabsList>
+
             <TabsContent value="patterns" className="mt-4">
               {selectedPattern ? (
                 <div className="space-y-6">
@@ -172,6 +175,7 @@ export default function TacticsPage() {
                 </Card>
               )}
             </TabsContent>
+
             <TabsContent value="analytics" className="mt-4">
               {selectedPattern && selectedPattern.playerAnalytics ? (
                 <Card>
@@ -190,7 +194,24 @@ export default function TacticsPage() {
                     </CardContent>
                 </Card>
               )}
-          </TabsContent>
+            </TabsContent>
+
+            <TabsContent value="monitoring" className="mt-4">
+              {selectedPattern && selectedPattern.playerAnalytics ? (
+                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {selectedPattern.playerAnalytics.map(player => (
+                        <PlayerTrackerCard key={player.id} player={player} />
+                    ))}
+                 </div>
+              ) : (
+                <Card>
+                    <CardContent className="p-10 text-center">
+                        <p className="text-muted-foreground">No live monitoring data available for {selectedTeam.name}.</p>
+                    </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+
           </Tabs>
         </div>
       </div>
