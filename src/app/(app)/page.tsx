@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap, LayoutGrid, ArrowRight, Activity, PlusCircle } from "lucide-react";
+import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap, LayoutGrid, ArrowRight, Activity, PlusCircle, Compass } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import type { CalendarEvent } from "@/types";
@@ -150,12 +150,20 @@ export default function DashboardPage() {
             </h1>
             <p className="text-muted-foreground mt-1">Here's your summary for today. Let's make it a great one.</p>
         </div>
-        <Button asChild>
-            <Link href="/fitness-tracking">
-                <PlusCircle className="mr-2 h-5 w-5"/>
-                Log an Activity
-            </Link>
-        </Button>
+        <div className="flex items-center gap-2">
+            <Button asChild variant="outline">
+              <Link href="/overview">
+                  <Compass className="mr-2 h-5 w-5"/>
+                  Platform Overview
+              </Link>
+            </Button>
+            <Button asChild>
+                <Link href="/fitness-tracking">
+                    <PlusCircle className="mr-2 h-5 w-5"/>
+                    Log an Activity
+                </Link>
+            </Button>
+        </div>
       </section>
 
       {/* Quick Stats */}

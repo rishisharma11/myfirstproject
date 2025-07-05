@@ -1,0 +1,108 @@
+
+"use client";
+
+import Image from 'next/image';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { 
+  Users, Briefcase, HeartPulse, Store, Network, Handshake, Trophy, Newspaper, 
+  GraduationCap, LayoutGrid, ArrowRight, Compass
+} from 'lucide-react';
+
+const features = [
+  {
+    icon: Users,
+    title: "Dynamic Athlete Profiles",
+    description: "Create and manage a comprehensive portfolio that showcases your skills, stats, achievements, and career history. Make a lasting impression on scouts and coaches.",
+    imageUrl: "https://placehold.co/600x400.png",
+    aiHint: "athlete profile showcase"
+  },
+  {
+    icon: Briefcase,
+    title: "Recruitment & Opportunities",
+    description: "Discover a world of opportunities, from professional contracts and trials to academic scholarships. Our platform connects you with the right people at the right time.",
+    imageUrl: "https://placehold.co/600x400.png",
+    aiHint: "contract signing"
+  },
+  {
+    icon: HeartPulse,
+    title: "Advanced Fitness Tracking",
+    description: "Log every workout, monitor your physical condition with detailed stats, and visualize your progress with our advanced heatmaps and performance analysis charts.",
+    imageUrl: "https://placehold.co/600x400.png",
+    aiHint: "fitness tracker dashboard"
+  },
+  {
+    icon: LayoutGrid,
+    title: "In-Depth Tactical Analysis",
+    description: "Dive deep into match analytics. Visualize team formations, player movements, and key performance indicators to understand game strategy like never before.",
+    imageUrl: "https://placehold.co/600x400.png",
+    aiHint: "soccer tactics board"
+  },
+  {
+    icon: Network,
+    title: "Professional Network",
+    description: "Connect with a global network of coaches, mentors, agents, and fellow athletes. Build the relationships that will propel your career forward.",
+    imageUrl: "https://placehold.co/600x400.png",
+    aiHint: "professional handshake"
+  },
+  {
+    icon: Store,
+    title: "Exclusive Marketplace",
+    description: "Shop for top-quality gear, apparel, and equipment curated for professional athletes. Get everything you need to perform at your best.",
+    imageUrl: "https://placehold.co/600x400.png",
+    aiHint: "sports equipment"
+  }
+];
+
+export default function OverviewPage() {
+  return (
+    <div className="space-y-12">
+      <section className="text-center py-12 px-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10">
+        <Compass className="w-16 h-16 text-primary mx-auto mb-4" />
+        <h1 className="font-headline text-4xl md:text-5xl font-bold text-foreground">
+          Welcome to SpotIn: Your Ultimate Athlete Hub
+        </h1>
+        <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
+          Unlock your potential with our all-in-one platform for career management, performance tracking, and professional networking. SpotIn is designed to give you the edge.
+        </p>
+        <Button asChild size="lg" className="mt-8">
+          <Link href="/athletes">
+            Start Discovering <ArrowRight className="ml-2" />
+          </Link>
+        </Button>
+      </section>
+
+      <section className="space-y-16">
+        {features.map((feature, index) => (
+          <Card key={feature.title} className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+            <div className={`grid grid-cols-1 md:grid-cols-2 items-center`}>
+              <div className={`p-8 md:p-12 space-y-4 ${index % 2 === 1 ? 'md:order-last' : ''}`}>
+                <feature.icon className="w-12 h-12 text-accent mb-3" />
+                <h2 className="font-headline text-3xl font-bold text-foreground">{feature.title}</h2>
+                <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
+              </div>
+              <div className="h-64 md:h-full w-full relative">
+                <Image
+                  src={feature.imageUrl}
+                  alt={feature.title}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={feature.aiHint}
+                />
+              </div>
+            </div>
+          </Card>
+        ))}
+      </section>
+
+      <section className="text-center py-12">
+        <h2 className="font-headline text-3xl font-bold">Ready to Elevate Your Game?</h2>
+        <p className="mt-3 text-muted-foreground">Join the SpotIn community and take control of your athletic career today.</p>
+        <Button asChild size="lg" className="mt-6">
+          <Link href="/profile">Get Started</Link>
+        </Button>
+      </section>
+    </div>
+  );
+}
