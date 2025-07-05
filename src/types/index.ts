@@ -245,3 +245,12 @@ export interface TeamTactics {
   name: string;
   patterns: TacticalPattern[];
 }
+
+export interface Match {
+  id: string;
+  title: string;
+  league: string;
+  date: Date;
+  homeTeamTactics: TeamTactics;
+  awayTeamTactics: TeamTactics;
+}
