@@ -90,12 +90,12 @@ export default function DashboardPage() {
       <section className="relative p-8 md:p-16 rounded-lg shadow-lg text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 z-10" />
         <Image
-          src="https://storage.googleapis.com/aichat-user-images-prod/16f6424e-b599-4c8d-80bb-64f35832a8dd"
+          src="https://storage.googleapis.com/aichat-user-images-prod/5092cf08-727e-409c-9c98-4b711718f0a0"
           alt="Sports collage background with athlete silhouettes"
           fill={true}
           style={{objectFit: 'cover'}}
           className="absolute inset-0 z-0"
-          data-ai-hint="stadium lights"
+          data-ai-hint="athlete montage"
           priority
         />
         <div className="relative z-20">
