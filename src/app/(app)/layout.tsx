@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/sidebar";
 import { UserNav } from "@/components/layout/user-nav";
 import { Notifications } from "@/components/layout/notifications";
+import { Connections } from "@/components/layout/connections";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Trophy } from "lucide-react";
@@ -39,6 +40,7 @@ function AppHeader() {
           </Link>
         </div>
         <div className="flex items-center gap-2">
+          <Connections />
           <Notifications />
           <UserNav />
           <ShoppingCart />
