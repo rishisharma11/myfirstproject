@@ -64,39 +64,35 @@ export default function PlayerTrackerCard({ player }: { player: PlayerAnalyticsD
     totalDistance: player.totalDistance || 0,
   });
 
-  // Effect to reset the state when the player prop changes (e.g., when a new team is selected)
+  // Effect to simulate live data updates and reset on player change
   useEffect(() => {
+    // Reset the state with the new player's initial data
     setLiveData({
       steps: player.steps || 0,
       bpm: player.bpm || 90,
       kcal: player.kcal || 0,
       totalDistance: player.totalDistance || 0,
     });
-  }, [player]);
 
-  // Effect to simulate live data updates
-  useEffect(() => {
     const interval = setInterval(() => {
       setLiveData(prevData => {
         const newSteps = prevData.steps + Math.floor(Math.random() * 5);
-        // Simulate heart rate fluctuating around a baseline
-        const bpmFluctuation = Math.floor(Math.random() * 7) - 3; // -3 to +3
+        const bpmFluctuation = Math.floor(Math.random() * 7) - 3;
         const newBpm = prevData.bpm + bpmFluctuation;
         const newKcal = prevData.kcal + Math.floor(Math.random() * 2);
-        // Realistic distance increase for a player in 2 seconds
         const newTotalDistance = prevData.totalDistance + (Math.random() * (0.005 - 0.001) + 0.001);
 
         return {
           steps: newSteps > MAX_STEPS ? MAX_STEPS : newSteps,
-          bpm: Math.min(Math.max(newBpm, 80), 185), // Keep BPM in a realistic active range
+          bpm: Math.min(Math.max(newBpm, 80), 185),
           kcal: newKcal,
           totalDistance: newTotalDistance,
         };
       });
-    }, 2000); // Update every 2 seconds
+    }, 2000);
 
-    return () => clearInterval(interval); // Cleanup on unmount
-  }, []); // Run this effect only once on mount to start the interval
+    return () => clearInterval(interval); // Cleanup on unmount or when player changes
+  }, [player]); // Rerun this effect if the player object changes
 
   return (
     <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
