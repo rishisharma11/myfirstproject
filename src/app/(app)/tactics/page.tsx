@@ -12,6 +12,7 @@ import PitchDisplay from '@/components/tactics/pitch-display';
 import PlayerWeightsChart from '@/components/tactics/player-weights-chart';
 import ScoringEfficiency from '@/components/tactics/scoring-efficiency';
 import SpatialDistribution from '@/components/tactics/spatial-distribution';
+import PlayerAnalyticsTable from '@/components/tactics/player-analytics-table';
 
 
 const mockTacticsData: TeamTactics[] = [
@@ -42,10 +43,23 @@ const mockTacticsData: TeamTactics[] = [
         ],
         scoringEfficiency: { goals: 3, segments: 282, goalRate: '1.06%' },
         spatialDistributionHeatmaps: [
-          { id: 'h1', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=1', aiHint: 'soccer heatmap' },
-          { id: 'h2', label: 'Pattern 2', imageUrl: 'https://placehold.co/300x180.png?t=2', aiHint: 'soccer heatmap' },
-          { id: 'h3', label: 'Pattern 3', imageUrl: 'https://placehold.co/300x180.png?t=3', aiHint: 'soccer heatmap' },
-          { id: 'h4', label: 'Pattern 4', imageUrl: 'https://placehold.co/300x180.png?t=4', aiHint: 'soccer heatmap' },
+          { id: 'p1', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=1', aiHint: 'soccer heatmap' },
+          { id: 'p2', label: 'Pattern 2', imageUrl: 'https://placehold.co/300x180.png?t=2', aiHint: 'soccer heatmap' },
+          { id: 'p3', label: 'Pattern 3', imageUrl: 'https://placehold.co/300x180.png?t=3', aiHint: 'soccer heatmap' },
+          { id: 'p4', label: 'Pattern 4', imageUrl: 'https://placehold.co/300x180.png?t=4', aiHint: 'soccer heatmap' },
+        ],
+        playerAnalytics: [
+          { id: 'player1', name: 'Marc-André ter Stegen', position: 'Goalkeeper', imageUrl: 'https://placehold.co/40x40.png?p=1', totalDistance: 5.4, maxSpeed: 24.1, sprints: 2, passAccuracy: 92.5 },
+          { id: 'player2', name: 'Jules Koundé', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=2', totalDistance: 9.8, maxSpeed: 33.5, sprints: 15, passAccuracy: 88.1 },
+          { id: 'player3', name: 'Ronald Araújo', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=3', totalDistance: 9.2, maxSpeed: 34.9, sprints: 18, passAccuracy: 85.3 },
+          { id: 'player4', name: 'Pau Cubarsí', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=4', totalDistance: 10.1, maxSpeed: 32.8, sprints: 12, passAccuracy: 91.2 },
+          { id: 'player5', name: 'João Cancelo', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=5', totalDistance: 11.2, maxSpeed: 34.2, sprints: 25, passAccuracy: 84.7 },
+          { id: 'player6', name: 'İlkay Gündoğan', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=6', totalDistance: 12.5, maxSpeed: 31.5, sprints: 10, passAccuracy: 93.1 },
+          { id: 'player7', name: 'Frenkie de Jong', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=7', totalDistance: 12.1, maxSpeed: 32.1, sprints: 14, passAccuracy: 94.2 },
+          { id: 'player8', name: 'Pedri', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=8', totalDistance: 11.8, maxSpeed: 31.8, sprints: 11, passAccuracy: 90.8 },
+          { id: 'player9', name: 'Lamine Yamal', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=9', totalDistance: 10.5, maxSpeed: 35.2, sprints: 32, passAccuracy: 81.0 },
+          { id: 'player10', name: 'Robert Lewandowski', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=10', totalDistance: 9.5, maxSpeed: 33.8, sprints: 22, passAccuracy: 78.5 },
+          { id: 'player11', name: 'Raphinha', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=11', totalDistance: 10.8, maxSpeed: 36.1, sprints: 28, passAccuracy: 82.3 },
         ],
       },
     ],
@@ -108,8 +122,8 @@ export default function TacticsPage() {
           <Tabs defaultValue="patterns" className="w-full">
             <TabsList>
               <TabsTrigger value="patterns">Tactical Patterns</TabsTrigger>
+              <TabsTrigger value="analytics">Player Analytics</TabsTrigger>
               <TabsTrigger value="visualization" disabled>Match Visualization</TabsTrigger>
-              <TabsTrigger value="analytics" disabled>Player Analytics</TabsTrigger>
             </TabsList>
             <TabsContent value="patterns" className="mt-4">
               {selectedPattern ? (
@@ -158,6 +172,25 @@ export default function TacticsPage() {
                 </Card>
               )}
             </TabsContent>
+            <TabsContent value="analytics" className="mt-4">
+              {selectedPattern && selectedPattern.playerAnalytics ? (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="font-headline text-xl">Player Physical & Technical Data</CardTitle>
+                    <CardDescription>Detailed analytics for each player during this tactical phase.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <PlayerAnalyticsTable data={selectedPattern.playerAnalytics} />
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card>
+                    <CardContent className="p-10 text-center">
+                        <p className="text-muted-foreground">No player analytics available for {selectedTeam.name}.</p>
+                    </CardContent>
+                </Card>
+              )}
+          </TabsContent>
           </Tabs>
         </div>
       </div>

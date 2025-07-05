@@ -204,6 +204,17 @@ export interface Heatmap {
   aiHint: string;
 }
 
+export interface PlayerAnalyticsData {
+  id: string;
+  name: string;
+  position: string;
+  imageUrl: string;
+  totalDistance: number; // in km
+  maxSpeed: number; // in km/h
+  sprints: number;
+  passAccuracy: number; // percentage
+}
+
 export interface TacticalPattern {
   id: string;
   name: string;
@@ -211,6 +222,7 @@ export interface TacticalPattern {
   playerWeights: PlayerWeight[];
   scoringEfficiency: ScoringEfficiency;
   spatialDistributionHeatmaps: Heatmap[];
+  playerAnalytics: PlayerAnalyticsData[];
 }
 
 export interface TeamTactics {
