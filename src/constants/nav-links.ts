@@ -1,6 +1,6 @@
 
 import type { NavLink } from '@/types';
-import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Store, CalendarDays, Network, Handshake, Trophy, Newspaper, GraduationCap, Package } from 'lucide-react';
+import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Store, CalendarDays, Network, Handshake, Trophy, Newspaper, GraduationCap, Package, Settings } from 'lucide-react';
 
 export const navLinks: NavLink[] = [
   {
@@ -87,4 +87,10 @@ export const navLinks: NavLink[] = [
     icon: CalendarDays,
     isActive: (pathname) => pathname === '/schedule',
   },
+  {
+    href: '/settings',
+    label: 'Settings',
+    icon: Settings,
+    isActive: (pathname) => pathname.startsWith('/settings'),
+  }
 ];
