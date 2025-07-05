@@ -168,3 +168,53 @@ export interface RecruitmentOpportunity {
   type: 'Full-time' | 'Part-time' | 'Contract';
   url: string;
 }
+
+export interface PlayerPosition {
+  id: number;
+  x: number; // percentage
+  y: number; // percentage
+}
+
+export interface PlayerConnection {
+  from: number;
+  to: number;
+}
+
+export interface PitchData {
+  players: PlayerPosition[];
+  connections: PlayerConnection[];
+}
+
+export interface PlayerWeight {
+  name: string;
+  value: number;
+  fill: string;
+}
+
+export interface ScoringEfficiency {
+  goals: number;
+  segments: number;
+  goalRate: string;
+}
+
+export interface Heatmap {
+  id: string;
+  label: string;
+  imageUrl: string;
+  aiHint: string;
+}
+
+export interface TacticalPattern {
+  id: string;
+  name: string;
+  pitchData: PitchData;
+  playerWeights: PlayerWeight[];
+  scoringEfficiency: ScoringEfficiency;
+  spatialDistributionHeatmaps: Heatmap[];
+}
+
+export interface TeamTactics {
+  id: string;
+  name: string;
+  patterns: TacticalPattern[];
+}

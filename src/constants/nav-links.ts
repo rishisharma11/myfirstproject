@@ -1,6 +1,6 @@
 
 import type { NavLink } from '@/types';
-import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Store, CalendarDays, Network, Handshake, Trophy, Newspaper, GraduationCap, Package, Settings } from 'lucide-react';
+import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Store, CalendarDays, Network, Handshake, Trophy, Newspaper, GraduationCap, Package, Settings, LayoutGrid } from 'lucide-react';
 
 export const navLinks: NavLink[] = [
   {
@@ -50,6 +50,12 @@ export const navLinks: NavLink[] = [
     label: 'Trials & Academies',
     icon: ClipboardList,
     isActive: (pathname) => pathname === '/trials',
+  },
+  {
+    href: '/tactics',
+    label: 'Tactical Analysis',
+    icon: LayoutGrid,
+    isActive: (pathname) => pathname.startsWith('/tactics'),
   },
    {
     href: '/sponsorships',

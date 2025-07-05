@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap } from "lucide-react";
+import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap, LayoutGrid } from "lucide-react";
 
 export default function DashboardPage() {
   const coreFeatures = [
@@ -47,6 +47,13 @@ export default function DashboardPage() {
       description: "Find and apply for sports trials and academy entries.",
       href: "/trials",
       linkText: "View Opportunities",
+    },
+    {
+       icon: LayoutGrid,
+      title: "Tactical Analysis",
+      description: "Visualize and analyze team tactics.",
+      href: "/tactics",
+      linkText: "Analyze Tactics",
     },
     {
       icon: Handshake,
