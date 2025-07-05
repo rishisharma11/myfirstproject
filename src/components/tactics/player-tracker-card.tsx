@@ -1,11 +1,11 @@
 
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import type { PlayerAnalyticsData } from '@/types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Heart, Flame, MapPin, Footprints, Activity } from 'lucide-react';
+import { Heart, Flame, Footprints, Activity } from 'lucide-react';
 
 const MAX_STEPS = 20000;
 
@@ -57,6 +57,47 @@ const CircularProgress = ({ value, max }: { value: number, max: number }) => {
 };
 
 export default function PlayerTrackerCard({ player }: { player: PlayerAnalyticsData }) {
+  const [liveData, setLiveData] = useState({
+    steps: player.steps || 0,
+    bpm: player.bpm || 90,
+    kcal: player.kcal || 0,
+    totalDistance: player.totalDistance || 0,
+  });
+
+  // Effect to reset the state when the player prop changes (e.g., when a new team is selected)
+  useEffect(() => {
+    setLiveData({
+      steps: player.steps || 0,
+      bpm: player.bpm || 90,
+      kcal: player.kcal || 0,
+      totalDistance: player.totalDistance || 0,
+    });
+  }, [player]);
+
+  // Effect to simulate live data updates
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setLiveData(prevData => {
+        const newSteps = prevData.steps + Math.floor(Math.random() * 5);
+        // Simulate heart rate fluctuating around a baseline
+        const bpmFluctuation = Math.floor(Math.random() * 7) - 3; // -3 to +3
+        const newBpm = prevData.bpm + bpmFluctuation;
+        const newKcal = prevData.kcal + Math.floor(Math.random() * 2);
+        // Realistic distance increase for a player in 2 seconds
+        const newTotalDistance = prevData.totalDistance + (Math.random() * (0.005 - 0.001) + 0.001);
+
+        return {
+          steps: newSteps > MAX_STEPS ? MAX_STEPS : newSteps,
+          bpm: Math.min(Math.max(newBpm, 80), 185), // Keep BPM in a realistic active range
+          kcal: newKcal,
+          totalDistance: newTotalDistance,
+        };
+      });
+    }, 2000); // Update every 2 seconds
+
+    return () => clearInterval(interval); // Cleanup on unmount
+  }, []); // Run this effect only once on mount to start the interval
+
   return (
     <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
       <CardHeader className="flex flex-row items-center gap-4 pb-2">
@@ -70,21 +111,21 @@ export default function PlayerTrackerCard({ player }: { player: PlayerAnalyticsD
         </div>
       </CardHeader>
       <CardContent className="flex flex-col items-center justify-center pt-4">
-        <CircularProgress value={player.steps || 0} max={MAX_STEPS} />
+        <CircularProgress value={liveData.steps} max={MAX_STEPS} />
         <div className="w-full grid grid-cols-3 gap-4 mt-6 text-center">
           <div className="flex flex-col items-center">
             <Heart className="w-6 h-6 text-red-500" />
-            <span className="font-bold text-lg mt-1">{player.bpm || 'N/A'}</span>
+            <span className="font-bold text-lg mt-1">{liveData.bpm}</span>
             <span className="text-xs text-muted-foreground">bpm</span>
           </div>
            <div className="flex flex-col items-center">
             <Flame className="w-6 h-6 text-orange-500" />
-            <span className="font-bold text-lg mt-1">{player.kcal?.toLocaleString() || 'N/A'}</span>
+            <span className="font-bold text-lg mt-1">{liveData.kcal.toLocaleString()}</span>
             <span className="text-xs text-muted-foreground">kcal</span>
           </div>
            <div className="flex flex-col items-center">
             <Activity className="w-6 h-6 text-green-500" />
-            <span className="font-bold text-lg mt-1">{player.totalDistance.toFixed(2) || 'N/A'}</span>
+            <span className="font-bold text-lg mt-1">{liveData.totalDistance.toFixed(2)}</span>
             <span className="text-xs text-muted-foreground">km</span>
           </div>
         </div>
