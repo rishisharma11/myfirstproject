@@ -1,11 +1,48 @@
+
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import Image from "next/image";
-import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap, LayoutGrid } from "lucide-react";
+import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap, LayoutGrid, ArrowRight, Activity, PlusCircle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { format } from "date-fns";
+import type { CalendarEvent } from "@/types";
 
-export default function DashboardPage() {
-  const coreFeatures = [
+// Mock data for user and events
+const mockUser = {
+  name: "Alex Johnson",
+  avatarUrl: "https://placehold.co/100x100.png?a=1",
+};
+
+const mockEvents: CalendarEvent[] = [
+  { id: "1", title: "Morning Practice Session", date: new Date(new Date().setDate(new Date().getDate() + 1)), description: "Focus on drills and team strategy.", type: "practice" },
+  { id: "2", title: "Game vs. Rivals", date: new Date(new Date().setDate(new Date().getDate() + 3)), description: "Championship qualifying match.", type: "game" },
+  { id: "3", title: "Team Meeting", date: new Date(new Date().setDate(new Date().getDate() + 5)), description: "Discuss upcoming tournament.", type: "meeting" },
+];
+
+const quickStats = [
+    {
+        icon: Activity,
+        label: "Activities Logged",
+        value: "42",
+        change: "+5 this week",
+    },
+    {
+        icon: Users,
+        label: "Profiles Viewed",
+        value: "128",
+        change: "+12 this week",
+    },
+    {
+        icon: Briefcase,
+        label: "Opportunities Matched",
+        value: "15",
+        change: "+2 this week",
+    }
+];
+
+const coreFeatures = [
     {
       icon: Users,
       title: "Athlete Profiles",
@@ -90,60 +127,115 @@ export default function DashboardPage() {
       href: "/schedule",
       linkText: "View Schedule",
     },
-  ];
+];
 
+const getEventTypeStyles = (type: CalendarEvent['type']) => {
+    switch (type) {
+      case 'practice': return "bg-blue-100 text-blue-700 border-blue-300";
+      case 'game': return "bg-green-100 text-green-700 border-green-300";
+      case 'meeting': return "bg-yellow-100 text-yellow-700 border-yellow-300";
+      case 'reminder': return "bg-purple-100 text-purple-700 border-purple-300";
+      default: return "bg-gray-100 text-gray-700 border-gray-300";
+    }
+};
+
+export default function DashboardPage() {
   return (
     <div className="space-y-8">
-      <section className="relative p-8 md:p-16 rounded-lg shadow-lg text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30 z-10" />
-        <Image
-          src="https://storage.googleapis.com/aichat-user-images-prod/5092cf08-727e-409c-9c98-4b711718f0a0"
-          alt="Sports collage background with athlete silhouettes"
-          fill={true}
-          style={{objectFit: 'cover'}}
-          className="absolute inset-0 z-0"
-          data-ai-hint="athlete montage"
-          priority
-        />
-        <div className="relative z-20">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold text-white mb-4">
-            Welcome to SpotIn Athlete Hub!
-          </h1>
-          <p className="text-lg text-neutral-200 max-w-2xl mx-auto mb-6">
-            Your all-in-one ecosystem for sports management, performance tracking, and professional growth.
-          </p>
-          <div className="space-x-4">
-            <Button size="lg" asChild>
-              <Link href="/athletes">Discover Athletes</Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild className="border-white text-white hover:bg-white hover:text-primary">
-              <Link href="/profile">View My Profile</Link>
-            </Button>
-          </div>
+      {/* Welcome Header */}
+      <section className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+            <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
+                Welcome back, {mockUser.name.split(' ')[0]}!
+            </h1>
+            <p className="text-muted-foreground mt-1">Here's your summary for today. Let's make it a great one.</p>
+        </div>
+        <Button asChild>
+            <Link href="/fitness-tracking">
+                <PlusCircle className="mr-2 h-5 w-5"/>
+                Log an Activity
+            </Link>
+        </Button>
+      </section>
+
+      {/* Quick Stats */}
+      <section>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {quickStats.map(stat => (
+                <Card key={stat.label}>
+                    <CardHeader className="flex flex-row items-center justify-between pb-2">
+                        <CardTitle className="text-sm font-medium">{stat.label}</CardTitle>
+                        <stat.icon className="w-5 h-5 text-muted-foreground" />
+                    </CardHeader>
+                    <CardContent>
+                        <div className="text-3xl font-bold text-primary">{stat.value}</div>
+                        <p className="text-xs text-muted-foreground">{stat.change}</p>
+                    </CardContent>
+                </Card>
+            ))}
         </div>
       </section>
 
-      <section>
-        <h2 className="font-headline text-3xl font-semibold mb-6 text-foreground">Explore the Ecosystem</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {coreFeatures.map((feature) => (
-            <Card key={feature.title} className="hover:shadow-xl transition-shadow duration-300 flex flex-col">
-              <CardHeader>
-                <CardTitle className="font-headline flex items-center gap-3 text-xl">
-                  <feature.icon className="w-6 h-6 text-accent" />
-                  {feature.title}
-                </CardTitle>
-                <CardDescription>{feature.description}</CardDescription>
-              </CardHeader>
-              <CardContent className="mt-auto">
-                <Button asChild variant="link" className="p-0 text-primary">
-                  <Link href={feature.href}>{feature.linkText}</Link>
-                </Button>
-              </CardContent>
+      {/* Main Grid: Schedule and Features */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        {/* Left Column: Upcoming Schedule */}
+        <div className="lg:col-span-1 space-y-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Upcoming Schedule</CardTitle>
+                    <CardDescription>What's next on your agenda.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    {mockEvents.length > 0 ? (
+                        <ul className="space-y-4">
+                            {mockEvents.map(event => (
+                                <li key={event.id} className="flex items-start gap-4">
+                                    <div className="flex flex-col items-center">
+                                        <div className="font-bold text-lg text-primary">{format(event.date, 'dd')}</div>
+                                        <div className="text-xs text-muted-foreground uppercase">{format(event.date, 'MMM')}</div>
+                                    </div>
+                                    <div className="flex-1 border-l-2 border-primary/20 pl-4">
+                                        <p className="font-semibold">{event.title}</p>
+                                        <p className="text-sm text-muted-foreground">{format(event.date, 'p')}</p>
+                                        <Badge variant="outline" className={`mt-1 capitalize text-xs ${getEventTypeStyles(event.type)}`}>{event.type}</Badge>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="text-muted-foreground text-sm">No upcoming events. Time to plan!</p>
+                    )}
+                </CardContent>
             </Card>
-          ))}
         </div>
-      </section>
+
+        {/* Right Column: Explore Ecosystem */}
+        <div className="lg:col-span-2">
+           <Card>
+                <CardHeader>
+                     <CardTitle className="font-headline text-2xl">Explore The Ecosystem</CardTitle>
+                    <CardDescription>All your tools and resources in one place.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    {coreFeatures.map((feature) => (
+                        <Link href={feature.href} key={feature.title} className="group">
+                             <div className="p-4 rounded-lg border bg-card hover:bg-muted/50 hover:shadow-md transition-all h-full flex flex-col">
+                                <feature.icon className="w-8 h-8 text-accent mb-3" />
+                                <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">{feature.title}</h3>
+                                <p className="text-sm text-muted-foreground mt-1 flex-grow">{feature.description}</p>
+                                <div className="text-sm font-medium text-primary mt-3 flex items-center">
+                                    {feature.linkText} <ArrowRight className="w-4 h-4 ml-1 opacity-0 group-hover:opacity-100 transition-opacity"/>
+                                </div>
+                            </div>
+                        </Link>
+                    ))}
+                    </div>
+                </CardContent>
+           </Card>
+        </div>
+      </div>
     </div>
   );
 }
