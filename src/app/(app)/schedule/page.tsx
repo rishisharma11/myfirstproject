@@ -1,10 +1,11 @@
+
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { PlusCircle, CalendarClock, CheckCircle, ListChecks } from "lucide-react";
+import { PlusCircle, CalendarClock, CheckCircle, ListChecks, Loader2 } from "lucide-react";
 import type { CalendarEvent } from "@/types";
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
@@ -19,8 +20,12 @@ const mockEvents: CalendarEvent[] = [
 
 
 export default function SchedulePage() {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>(undefined);
   const [events, setEvents] = useState<CalendarEvent[]>(mockEvents);
+
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
 
   const selectedDateEvents = events.filter(event => 
     date && format(event.date, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd')
@@ -35,6 +40,15 @@ export default function SchedulePage() {
       default: return "bg-gray-100 text-gray-700 border-gray-300";
     }
   };
+
+  if (!date) {
+    return (
+       <div className="flex items-center justify-center h-full">
+        <Loader2 className="w-12 h-12 animate-spin text-primary" />
+        <p className="ml-4 text-lg">Loading schedule...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">

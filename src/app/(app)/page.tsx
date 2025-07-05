@@ -1,10 +1,11 @@
 
 "use client";
 
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap, LayoutGrid, ArrowRight, Activity, PlusCircle, Compass } from "lucide-react";
+import { Users, Briefcase, HeartPulse, Store, ClipboardList, Network, Handshake, Trophy, CalendarDays, Newspaper, GraduationCap, LayoutGrid, ArrowRight, Activity, PlusCircle, Compass, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import type { CalendarEvent } from "@/types";
@@ -14,12 +15,6 @@ const mockUser = {
   name: "Alex Johnson",
   avatarUrl: "https://placehold.co/100x100.png?a=1",
 };
-
-const mockEvents: CalendarEvent[] = [
-  { id: "1", title: "Morning Practice Session", date: new Date(new Date().setDate(new Date().getDate() + 1)), description: "Focus on drills and team strategy.", type: "practice" },
-  { id: "2", title: "Game vs. Rivals", date: new Date(new Date().setDate(new Date().getDate() + 3)), description: "Championship qualifying match.", type: "game" },
-  { id: "3", title: "Team Meeting", date: new Date(new Date().setDate(new Date().getDate() + 5)), description: "Discuss upcoming tournament.", type: "meeting" },
-];
 
 const quickStats = [
     {
@@ -140,6 +135,20 @@ const getEventTypeStyles = (type: CalendarEvent['type']) => {
 };
 
 export default function DashboardPage() {
+  const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    const today = new Date();
+    const mockEventsData: CalendarEvent[] = [
+      { id: "1", title: "Morning Practice Session", date: new Date(new Date().setDate(today.getDate() + 1)), description: "Focus on drills and team strategy.", type: "practice" },
+      { id: "2", title: "Game vs. Rivals", date: new Date(new Date().setDate(today.getDate() + 3)), description: "Championship qualifying match.", type: "game" },
+      { id: "3", title: "Team Meeting", date: new Date(new Date().setDate(today.getDate() + 5)), description: "Discuss upcoming tournament.", type: "meeting" },
+    ];
+    setEvents(mockEventsData);
+    setIsClient(true);
+  }, []);
+
   return (
     <div className="space-y-8">
       {/* Welcome Header */}
@@ -195,9 +204,13 @@ export default function DashboardPage() {
                     <CardDescription>What's next on your agenda.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    {mockEvents.length > 0 ? (
+                    {!isClient ? (
+                       <div className="flex items-center justify-center h-24">
+                          <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                       </div>
+                    ) : events.length > 0 ? (
                         <ul className="space-y-4">
-                            {mockEvents.map(event => (
+                            {events.map(event => (
                                 <li key={event.id} className="flex items-start gap-4">
                                     <div className="flex flex-col items-center">
                                         <div className="font-bold text-lg text-primary">{format(event.date, 'dd')}</div>
