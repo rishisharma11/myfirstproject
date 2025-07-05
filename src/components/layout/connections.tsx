@@ -1,6 +1,6 @@
 "use client";
 
-import { Link as LinkIcon, UserCheck, UserX } from "lucide-react";
+import { Link as LinkIcon, UserCheck, UserX, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -30,15 +30,21 @@ const mockRequests: ConnectionRequest[] = [
   { id: 'req2', user: { name: 'Aisha Khan', avatarUrl: 'https://placehold.co/100x100.png?a=6', handle: 'aisha_cricket' } },
 ];
 
+const mockInitialConnections = 78;
+
 export function Connections() {
   const { toast } = useToast();
   const [requests, setRequests] = useState(mockRequests);
+  const [connectionCount, setConnectionCount] = useState(mockInitialConnections);
 
   const handleResponse = (requestId: string, accepted: boolean) => {
     const request = requests.find(r => r.id === requestId);
     if (!request) return;
 
     setRequests(prev => prev.filter(r => r.id !== requestId));
+    if (accepted) {
+      setConnectionCount(prev => prev + 1);
+    }
     toast({
       title: `Request ${accepted ? 'Accepted' : 'Declined'}`,
       description: `You have ${accepted ? 'connected with' : 'declined the request from'} ${request.user.name}.`,
@@ -96,6 +102,14 @@ export function Connections() {
             </div>
           )}
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="focus:bg-transparent cursor-default">
+            <div className="flex items-center w-full">
+                <Users className="h-4 w-4 mr-2" />
+                <span className="text-sm text-muted-foreground">Total Connections</span>
+                <span className="ml-auto text-sm font-semibold">{connectionCount}</span>
+            </div>
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
