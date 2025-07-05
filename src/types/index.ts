@@ -218,6 +218,17 @@ export interface PlayerAnalyticsData {
   kcal?: number;
 }
 
+export interface MatchFrame {
+  timestamp: number;
+  players: PlayerPosition[];
+}
+
+export interface MatchReplayData {
+  id: string;
+  frames: MatchFrame[];
+  totalDuration: number;
+}
+
 export interface TacticalPattern {
   id: string;
   name: string;
@@ -226,6 +237,7 @@ export interface TacticalPattern {
   scoringEfficiency: ScoringEfficiency;
   spatialDistributionHeatmaps: Heatmap[];
   playerAnalytics: PlayerAnalyticsData[];
+  matchReplay?: MatchReplayData;
 }
 
 export interface TeamTactics {

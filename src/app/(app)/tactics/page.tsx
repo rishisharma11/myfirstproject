@@ -7,13 +7,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { TeamTactics, TacticalPattern } from '@/types';
-import { LayoutGrid } from 'lucide-react';
+import { LayoutGrid, Video } from 'lucide-react';
 import PitchDisplay from '@/components/tactics/pitch-display';
 import PlayerWeightsChart from '@/components/tactics/player-weights-chart';
 import ScoringEfficiency from '@/components/tactics/scoring-efficiency';
 import SpatialDistribution from '@/components/tactics/spatial-distribution';
 import PlayerAnalyticsTable from '@/components/tactics/player-analytics-table';
 import PlayerTrackerCard from '@/components/tactics/player-tracker-card';
+import MatchVisualization from '@/components/tactics/match-visualization';
 
 
 const mockTacticsData: TeamTactics[] = [
@@ -62,6 +63,19 @@ const mockTacticsData: TeamTactics[] = [
           { id: 'player10', name: 'Robert Lewandowski', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=10', totalDistance: 9.5, maxSpeed: 33.8, sprints: 22, passAccuracy: 78.5, steps: 14230, bpm: 138, kcal: 1880 },
           { id: 'player11', name: 'Raphinha', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=11', totalDistance: 10.8, maxSpeed: 36.1, sprints: 28, passAccuracy: 82.3, steps: 17200, bpm: 145, kcal: 2150 },
         ],
+        matchReplay: {
+          id: 'replay1',
+          totalDuration: 90,
+          frames: [
+            { timestamp: 0, players: [ { id: 3, x: 25, y: 80 }, { id: 13, x: 15, y: 50 }, { id: 14, x: 30, y: 30 }, { id: 16, x: 45, y: 60 }, { id: 4, x: 60, y: 70 }, { id: 8, x: 65, y: 50 }, { id: 21, x: 50, y: 20 } ]},
+            { timestamp: 15, players: [ { id: 3, x: 30, y: 85 }, { id: 13, x: 20, y: 45 }, { id: 14, x: 40, y: 35 }, { id: 16, x: 50, y: 55 }, { id: 4, x: 65, y: 75 }, { id: 8, x: 70, y: 45 }, { id: 21, x: 55, y: 25 } ]},
+            { timestamp: 30, players: [ { id: 3, x: 35, y: 80 }, { id: 13, x: 25, y: 55 }, { id: 14, x: 45, y: 40 }, { id: 16, x: 55, y: 60 }, { id: 4, x: 70, y: 70 }, { id: 8, x: 75, y: 50 }, { id: 21, x: 60, y: 30 } ]},
+            { timestamp: 45, players: [ { id: 3, x: 40, y: 75 }, { id: 13, x: 30, y: 65 }, { id: 14, x: 50, y: 45 }, { id: 16, x: 60, y: 65 }, { id: 4, x: 75, y: 75 }, { id: 8, x: 80, y: 55 }, { id: 21, x: 65, y: 35 } ]},
+            { timestamp: 60, players: [ { id: 3, x: 55, y: 70 }, { id: 13, x: 45, y: 60 }, { id: 14, x: 60, y: 40 }, { id: 16, x: 70, y: 70 }, { id: 4, x: 85, y: 80 }, { id: 8, x: 85, y: 60 }, { id: 21, x: 70, y: 25 } ]},
+            { timestamp: 75, players: [ { id: 3, x: 65, y: 75 }, { id: 13, x: 55, y: 50 }, { id: 14, x: 70, y: 35 }, { id: 16, x: 75, y: 68 }, { id: 4, x: 90, y: 85 }, { id: 8, x: 90, y: 50 }, { id: 21, x: 75, y: 20 } ]},
+            { timestamp: 90, players: [ { id: 3, x: 70, y: 70 }, { id: 13, x: 60, y: 40 }, { id: 14, x: 75, y: 25 }, { id: 16, x: 80, y: 65 }, { id: 4, x: 90, y: 80 }, { id: 8, x: 85, y: 40 }, { id: 21, x: 80, y: 15 } ]}
+          ]
+        },
       },
     ],
   },
@@ -125,7 +139,7 @@ export default function TacticsPage() {
               <TabsTrigger value="patterns">Tactical Patterns</TabsTrigger>
               <TabsTrigger value="analytics">Player Analytics</TabsTrigger>
               <TabsTrigger value="monitoring">Live Monitoring</TabsTrigger>
-              <TabsTrigger value="visualization" disabled>Match Visualization</TabsTrigger>
+              <TabsTrigger value="visualization" disabled={!selectedPattern?.matchReplay}>Match Visualization</TabsTrigger>
             </TabsList>
 
             <TabsContent value="patterns" className="mt-4">
@@ -207,6 +221,29 @@ export default function TacticsPage() {
                 <Card>
                     <CardContent className="p-10 text-center">
                         <p className="text-muted-foreground">No live monitoring data available for {selectedTeam.name}.</p>
+                    </CardContent>
+                </Card>
+              )}
+            </TabsContent>
+
+            <TabsContent value="visualization" className="mt-4">
+               {selectedPattern?.matchReplay ? (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="font-headline text-xl flex items-center">
+                      <Video className="w-6 h-6 mr-2" />
+                      Match Replay
+                    </CardTitle>
+                    <CardDescription>Visualize player movements throughout a match segment.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <MatchVisualization replayData={selectedPattern.matchReplay} />
+                  </CardContent>
+                </Card>
+              ) : (
+                <Card>
+                    <CardContent className="p-10 text-center">
+                        <p className="text-muted-foreground">No match visualization data available for this pattern.</p>
                     </CardContent>
                 </Card>
               )}
