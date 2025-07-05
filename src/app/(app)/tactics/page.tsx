@@ -52,9 +52,6 @@ const mockMatches: Match[] = [
           scoringEfficiency: { goals: 3, segments: 282, goalRate: '1.06%' },
           spatialDistributionHeatmaps: [
             { id: 'p1', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=1', aiHint: 'soccer heatmap' },
-            { id: 'p2', label: 'Pattern 2', imageUrl: 'https://placehold.co/300x180.png?t=2', aiHint: 'soccer heatmap' },
-            { id: 'p3', label: 'Pattern 3', imageUrl: 'https://placehold.co/300x180.png?t=3', aiHint: 'soccer heatmap' },
-            { id: 'p4', label: 'Pattern 4', imageUrl: 'https://placehold.co/300x180.png?t=4', aiHint: 'soccer heatmap' },
           ],
           playerAnalytics: [
             { id: 'player1', name: 'Marc-André ter Stegen', position: 'Goalkeeper', imageUrl: 'https://placehold.co/40x40.png?p=1', totalDistance: 5.4, maxSpeed: 24.1, sprints: 2, passAccuracy: 92.5, steps: 8312, bpm: 98, kcal: 450 },
@@ -88,7 +85,51 @@ const mockMatches: Match[] = [
     awayTeamTactics: {
       id: 'team2',
       name: 'Real Madrid',
-      patterns: [], // Placeholder, no detailed data
+      patterns: [
+        {
+          id: 'p2',
+          name: 'Counter Attack',
+          pitchData: {
+            players: [
+              { id: 1, x: 10, y: 50 }, { id: 2, x: 25, y: 20 }, { id: 4, x: 25, y: 80 }, 
+              { id: 6, x: 40, y: 40 }, { id: 8, x: 40, y: 60 }, { id: 10, x: 60, y: 50 },
+              { id: 9, x: 80, y: 50 },
+            ],
+            connections: [
+              { from: 1, to: 4 }, { from: 4, to: 8 }, { from: 8, to: 10 },
+              { from: 10, to: 9 }, { from: 8, to: 6 },
+            ]
+          },
+          playerWeights: [
+            { name: "Kroos", value: 550, fill: "#8884d8" }, { name: "Modrić", value: 520, fill: "#82ca9d" },
+            { name: "Vini Jr.", value: 480, fill: "#ffc658" }, { name: "Benzema", value: 450, fill: "#e57373" },
+            { name: "Valverde", value: 380, fill: "#81d4fa" }, { name: "Others", value: 300, fill: "#a5d6a7" },
+          ],
+          scoringEfficiency: { goals: 2, segments: 150, goalRate: '1.33%' },
+          spatialDistributionHeatmaps: [
+            { id: 'p2', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=5', aiHint: 'soccer heatmap' },
+          ],
+          playerAnalytics: [
+            { id: 'rm_player1', name: 'Thibaut Courtois', position: 'Goalkeeper', imageUrl: 'https://placehold.co/40x40.png?p=12', totalDistance: 4.8, maxSpeed: 22.0, sprints: 1, passAccuracy: 85.0, steps: 7500, bpm: 95, kcal: 400 },
+            { id: 'rm_player2', name: 'Dani Carvajal', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=13', totalDistance: 10.5, maxSpeed: 34.0, sprints: 20, passAccuracy: 86.5, steps: 16000, bpm: 130, kcal: 2000 },
+            { id: 'rm_player3', name: 'Éder Militão', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=14', totalDistance: 9.9, maxSpeed: 35.1, sprints: 22, passAccuracy: 84.2, steps: 15100, bpm: 128, kcal: 1850 },
+            { id: 'rm_player4', name: 'Toni Kroos', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=15', totalDistance: 12.8, maxSpeed: 30.5, sprints: 8, passAccuracy: 95.8, steps: 20500, bpm: 125, kcal: 2600 },
+            { id: 'rm_player5', name: 'Luka Modrić', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=16', totalDistance: 12.2, maxSpeed: 31.2, sprints: 10, passAccuracy: 93.4, steps: 19500, bpm: 127, kcal: 2500 },
+            { id: 'rm_player6', name: 'Vinícius Júnior', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=17', totalDistance: 11.5, maxSpeed: 36.8, sprints: 35, passAccuracy: 80.1, steps: 18200, bpm: 145, kcal: 2300 },
+            { id: 'rm_player7', name: 'Karim Benzema', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=18', totalDistance: 9.8, maxSpeed: 33.2, sprints: 25, passAccuracy: 82.3, steps: 14800, bpm: 140, kcal: 1950 },
+          ],
+           matchReplay: {
+            id: 'replay2',
+            totalDuration: 90,
+            frames: [
+              { timestamp: 0, players: [ { id: 1, x: 10, y: 50 }, { id: 2, x: 25, y: 20 }, { id: 4, x: 25, y: 80 }, { id: 6, x: 40, y: 40 }, { id: 8, x: 40, y: 60 }, { id: 10, x: 60, y: 50 }, { id: 9, x: 80, y: 50 } ] },
+              { timestamp: 30, players: [ { id: 1, x: 12, y: 50 }, { id: 2, x: 50, y: 15 }, { id: 4, x: 55, y: 85 }, { id: 6, x: 60, y: 30 }, { id: 8, x: 60, y: 70 }, { id: 10, x: 70, y: 50 }, { id: 9, x: 90, y: 50 } ] },
+              { timestamp: 60, players: [ { id: 1, x: 10, y: 50 }, { id: 2, x: 28, y: 22 }, { id: 4, x: 28, y: 78 }, { id: 6, x: 45, y: 45 }, { id: 8, x: 45, y: 55 }, { id: 10, x: 65, y: 50 }, { id: 9, x: 85, y: 50 } ] },
+              { timestamp: 90, players: [ { id: 1, x: 10, y: 50 }, { id: 2, x: 25, y: 20 }, { id: 4, x: 25, y: 80 }, { id: 6, x: 40, y: 40 }, { id: 8, x: 40, y: 60 }, { id: 10, x: 60, y: 50 }, { id: 9, x: 80, y: 50 } ] },
+            ]
+          },
+        }
+      ],
     },
   },
   {
@@ -96,16 +137,103 @@ const mockMatches: Match[] = [
     title: 'Chelsea vs Arsenal',
     league: 'Premier League',
     date: new Date('2024-05-25'),
-    homeTeamTactics: { id: 'team3', name: 'Chelsea', patterns: [] },
-    awayTeamTactics: { id: 'team4', name: 'Arsenal', patterns: [] },
+    homeTeamTactics: { 
+        id: 'team3', 
+        name: 'Chelsea', 
+        patterns: [
+        {
+          id: 'p3',
+          name: 'Defensive Block',
+          pitchData: {
+            players: [
+              { id: 1, x: 10, y: 50 }, { id: 2, x: 20, y: 20 }, { id: 3, x: 20, y: 80 }, 
+              { id: 4, x: 20, y: 50 }, { id: 5, x: 35, y: 30 }, { id: 6, x: 35, y: 70 },
+              { id: 7, x: 50, y: 50 },
+            ],
+            connections: [
+              { from: 2, to: 4 }, { from: 3, to: 4 }, { from: 4, to: 5 },
+              { from: 4, to: 6 }, { from: 5, to: 7 },
+            ]
+          },
+          playerWeights: [
+            { name: "Kanté", value: 600, fill: "#8884d8" }, { name: "Jorginho", value: 500, fill: "#82ca9d" },
+            { name: "Thiago Silva", value: 450, fill: "#ffc658" }, { name: "Rüdiger", value: 400, fill: "#e57373" },
+            { name: "Others", value: 300, fill: "#81d4fa" },
+          ],
+          scoringEfficiency: { goals: 1, segments: 100, goalRate: '1.00%' },
+          spatialDistributionHeatmaps: [
+            { id: 'p3', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=6', aiHint: 'soccer heatmap defense' },
+          ],
+          playerAnalytics: [
+            { id: 'ch_player1', name: 'Edouard Mendy', position: 'Goalkeeper', imageUrl: 'https://placehold.co/40x40.png?p=20', totalDistance: 5.1, maxSpeed: 23.5, sprints: 3, passAccuracy: 80.1, steps: 8000, bpm: 100, kcal: 500 },
+            { id: 'ch_player2', name: 'Thiago Silva', position: 'Defender', imageUrl: 'https://placehold.co/40x40.png?p=21', totalDistance: 8.9, maxSpeed: 30.1, sprints: 10, passAccuracy: 90.3, steps: 13000, bpm: 115, kcal: 1600 },
+            { id: 'ch_player3', name: 'N\'Golo Kanté', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=22', totalDistance: 13.1, maxSpeed: 32.5, sprints: 18, passAccuracy: 88.8, steps: 21000, bpm: 138, kcal: 2700 },
+          ],
+           matchReplay: {
+            id: 'replay3',
+            totalDuration: 90,
+            frames: [
+                { timestamp: 0, players: [ { id: 1, x: 10, y: 50 }, { id: 2, x: 20, y: 20 }, { id: 3, x: 20, y: 80 }, { id: 4, x: 20, y: 50 }, { id: 5, x: 35, y: 30 }, { id: 6, x: 35, y: 70 }, { id: 7, x: 50, y: 50 } ] },
+                { timestamp: 90, players: [ { id: 1, x: 10, y: 50 }, { id: 2, x: 20, y: 20 }, { id: 3, x: 20, y: 80 }, { id: 4, x: 20, y: 50 }, { id: 5, x: 35, y: 30 }, { id: 6, x: 35, y: 70 }, { id: 7, x: 50, y: 50 } ] },
+            ]
+          },
+        }
+      ]
+    },
+    awayTeamTactics: { 
+        id: 'team4', 
+        name: 'Arsenal', 
+        patterns: [
+        {
+          id: 'p4',
+          name: 'Wing Play Overload',
+          pitchData: { players: [ { id: 1, x: 20, y: 10 }, { id: 2, x: 20, y: 90 }, { id: 3, x: 40, y: 5 }, { id: 4, x: 40, y: 95 }, { id: 5, x: 60, y: 50 }, ], connections: [ { from: 1, to: 3 }, { from: 2, to: 4 }, { from: 3, to: 5 }, { from: 4, to: 5 } ] },
+          playerWeights: [ { name: "Saka", value: 550, fill: "#8884d8" }, { name: "Martinelli", value: 530, fill: "#82ca9d" }, { name: "Ødegaard", value: 500, fill: "#ffc658" }, { name: "Others", value: 400, fill: "#e57373" } ],
+          scoringEfficiency: { goals: 2, segments: 320, goalRate: '0.63%' },
+          spatialDistributionHeatmaps: [ { id: 'p4', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=7', aiHint: 'soccer heatmap wings' } ],
+          playerAnalytics: [ { id: 'ar_player1', name: 'Bukayo Saka', position: 'Forward', imageUrl: 'https://placehold.co/40x40.png?p=23', totalDistance: 11.0, maxSpeed: 34.8, sprints: 30, passAccuracy: 85.0, steps: 17500, bpm: 140, kcal: 2200 } ],
+          matchReplay: { id: 'replay4', totalDuration: 90, frames: [ { timestamp: 0, players: [ { id: 1, x: 20, y: 10 }, { id: 2, x: 20, y: 90 }, { id: 3, x: 40, y: 5 }, { id: 4, x: 40, y: 95 }, { id: 5, x: 60, y: 50 }, ] }, { timestamp: 90, players: [ { id: 1, x: 70, y: 15 }, { id: 2, x: 70, y: 85 }, { id: 3, x: 80, y: 20 }, { id: 4, x: 80, y: 80 }, { id: 5, x: 85, y: 50 }, ] } ] },
+        }
+      ]
+    },
   },
   {
     id: 'match3',
     title: 'Bayern Munich vs Dortmund',
     league: 'Bundesliga',
     date: new Date('2024-05-24'),
-    homeTeamTactics: { id: 'team5', name: 'Bayern Munich', patterns: [] },
-    awayTeamTactics: { id: 'team6', name: 'Dortmund', patterns: [] },
+    homeTeamTactics: { 
+        id: 'team5', 
+        name: 'Bayern Munich', 
+        patterns: [
+            {
+              id: 'p5',
+              name: 'Gegenpressing',
+              pitchData: { players: [ { id: 1, x: 60, y: 50 }, { id: 2, x: 70, y: 30 }, { id: 3, x: 70, y: 70 }, { id: 4, x: 80, y: 50 } ], connections: [ { from: 1, to: 2 }, { from: 1, to: 3 }, { from: 2, to: 4 }, { from: 3, to: 4 } ] },
+              playerWeights: [ { name: "Kimmich", value: 600, fill: "#8884d8" }, { name: "Goretzka", value: 550, fill: "#82ca9d" }, { name: "Müller", value: 500, fill: "#ffc658" }, { name: "Others", value: 400, fill: "#e57373" } ],
+              scoringEfficiency: { goals: 4, segments: 250, goalRate: '1.60%' },
+              spatialDistributionHeatmaps: [ { id: 'p5', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=8', aiHint: 'soccer heatmap attack' } ],
+              playerAnalytics: [ { id: 'by_player1', name: 'Joshua Kimmich', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=24', totalDistance: 12.9, maxSpeed: 31.9, sprints: 15, passAccuracy: 92.1, steps: 20800, bpm: 135, kcal: 2650 } ],
+              matchReplay: { id: 'replay5', totalDuration: 90, frames: [ { timestamp: 0, players: [ { id: 1, x: 60, y: 50 }, { id: 2, x: 70, y: 30 }, { id: 3, x: 70, y: 70 }, { id: 4, x: 80, y: 50 } ] }, { timestamp: 90, players: [ { id: 1, x: 85, y: 50 }, { id: 2, x: 90, y: 40 }, { id: 3, x: 90, y: 60 }, { id: 4, x: 95, y: 50 } ] } ] },
+            }
+        ]
+    },
+    awayTeamTactics: { 
+        id: 'team6', 
+        name: 'Dortmund', 
+        patterns: [
+            {
+              id: 'p6',
+              name: 'Vertical Transitions',
+              pitchData: { players: [ { id: 1, x: 15, y: 50 }, { id: 2, x: 30, y: 50 }, { id: 3, x: 60, y: 50 }, { id: 4, x: 90, y: 50 } ], connections: [ { from: 1, to: 2 }, { from: 2, to: 3 }, { from: 3, to: 4 } ] },
+              playerWeights: [ { name: "Bellingham", value: 650, fill: "#8884d8" }, { name: "Reus", value: 500, fill: "#82ca9d" }, { name: "Hummels", value: 400, fill: "#ffc658" }, { name: "Others", value: 300, fill: "#e57373" } ],
+              scoringEfficiency: { goals: 2, segments: 180, goalRate: '1.11%' },
+              spatialDistributionHeatmaps: [ { id: 'p6', label: 'Pattern 1', imageUrl: 'https://placehold.co/300x180.png?t=9', aiHint: 'soccer heatmap transition' } ],
+              playerAnalytics: [ { id: 'do_player1', name: 'Jude Bellingham', position: 'Midfielder', imageUrl: 'https://placehold.co/40x40.png?p=25', totalDistance: 13.5, maxSpeed: 34.1, sprints: 25, passAccuracy: 87.5, steps: 21500, bpm: 142, kcal: 2800 } ],
+              matchReplay: { id: 'replay6', totalDuration: 90, frames: [ { timestamp: 0, players: [ { id: 1, x: 15, y: 50 }, { id: 2, x: 30, y: 50 }, { id: 3, x: 60, y: 50 }, { id: 4, x: 90, y: 50 } ] }, { timestamp: 90, players: [ { id: 1, x: 15, y: 50 }, { id: 2, x: 30, y: 50 }, { id: 3, x: 60, y: 50 }, { id: 4, x: 90, y: 50 } ] } ] },
+            }
+        ]
+    },
   },
 ];
 
@@ -195,7 +323,7 @@ export default function TacticsPage() {
             </CardContent>
           </Card>
 
-          <Tabs defaultValue="patterns" className="w-full" value={selectedPattern ? 'patterns' : 'analytics'}>
+          <Tabs defaultValue="patterns" className="w-full" value={activeTeamTactics.patterns.length > 0 ? (selectedPattern ? 'patterns' : 'analytics') : 'analytics'}>
             <TabsList>
               <TabsTrigger value="patterns" disabled={!selectedPattern}>Tactical Patterns</TabsTrigger>
               <TabsTrigger value="analytics">Player Analytics</TabsTrigger>
@@ -316,3 +444,4 @@ export default function TacticsPage() {
     </div>
   );
 }
+
