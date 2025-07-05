@@ -7,8 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BarChart as BarChartIcon, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle } from "lucide-react";
-import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay } from 'date-fns';
+import { BarChart as BarChartIcon, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle, LineChart } from "lucide-react";
+import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, subDays, addDays } from 'date-fns';
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -16,7 +16,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { FitnessActivity } from '@/types';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Line, Legend, ComposedChart } from "recharts";
 import {
   ChartContainer,
   ChartTooltip,
@@ -43,12 +43,26 @@ const mockActivities: FitnessActivity[] = [
 
 const activityTypes = ["Running", "Cycling", "Weight Training", "Swimming", "Walking", "Yoga", "HIIT", "Other"];
 
-const chartConfig = {
-  duration: {
-    label: "Duration (min)",
+const analysisChartConfig = {
+  volume: {
+    label: "Volume",
     color: "hsl(var(--chart-1))",
   },
+  intensity: {
+    label: "Intensity",
+    color: "hsl(var(--chart-3))",
+  },
 } satisfies ChartConfig;
+
+const monthlyAnalysisData = Array.from({ length: 30 }, (_, i) => {
+    const date = subDays(new Date(), 30 - i);
+    const day = date.getDate();
+    return {
+      date: format(date, "yyyy-MM-dd"),
+      intensity: 150 + (day * 2) + (Math.sin(i / 3) * 20) + Math.random() * 10,
+      volume: 2200 + (Math.cos(i / 4) * 300) + Math.random() * 200,
+    };
+});
 
 export default function FitnessTrackingPage() {
   const { toast } = useToast();
@@ -68,28 +82,6 @@ export default function FitnessTrackingPage() {
     setCurrentDate(today);
     setDisplayDate(today);
   }, []);
-
-  const chartData = useMemo(() => {
-    if (!displayDate) return [];
-    
-    const last7Days = Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(displayDate);
-      d.setDate(d.getDate() - i);
-      return d;
-    }).reverse();
-
-    return last7Days.map(date => {
-      const dailyActivities = activities.filter(
-        activity => format(activity.date, "yyyy-MM-dd") === format(date, "yyyy-MM-dd")
-      );
-      const totalDuration = dailyActivities.reduce((sum, activity) => sum + activity.duration, 0);
-      return {
-        date: format(date, "MMM d"),
-        duration: totalDuration,
-      };
-    });
-    
-  }, [activities, displayDate]);
   
   const heatmapData = useMemo(() => {
     if (!displayDate) return { data: new Map(), month: '', monthStart: new Date() };
@@ -336,34 +328,57 @@ export default function FitnessTrackingPage() {
        <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-2xl flex items-center">
-            <BarChartIcon className="w-7 h-7 mr-2 text-accent" /> Weekly Performance
+            <LineChart className="w-7 h-7 mr-2 text-accent" /> Monthly Training Analysis
           </CardTitle>
-          <CardDescription>Total activity duration for the last 7 days ending on {format(displayDate, "PPP")}.</CardDescription>
+          <CardDescription>Visualizing your training intensity vs. volume over the last 30 days.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="h-[250px] w-full">
-            <BarChart accessibilityLayer data={chartData} margin={{ top: 20 }}>
-              <CartesianGrid vertical={false} />
+          <ChartContainer config={analysisChartConfig} className="h-[400px] w-full">
+            <ComposedChart data={monthlyAnalysisData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} />
               <XAxis
                 dataKey="date"
                 tickLine={false}
                 axisLine={false}
                 tickMargin={8}
-                tickFormatter={(value) => value.slice(0, 6)}
+                tickFormatter={(value) => format(new Date(value), "d MMM")}
               />
               <YAxis
-                stroke="#888888"
-                fontSize={12}
+                yAxisId="intensity"
+                orientation="left"
+                stroke="var(--color-intensity)"
                 tickLine={false}
                 axisLine={false}
-                tickFormatter={(value) => `${value} min`}
+              />
+              <YAxis
+                yAxisId="volume"
+                orientation="right"
+                stroke="var(--color-volume)"
+                tickLine={false}
+                axisLine={false}
               />
               <ChartTooltip
-                cursor={false}
+                cursor={true}
                 content={<ChartTooltipContent indicator="dot" />}
               />
-              <Bar dataKey="duration" fill="var(--color-duration)" radius={8} />
-            </BarChart>
+              <Legend verticalAlign="top" height={40}/>
+              <Line
+                yAxisId="intensity"
+                type="monotone"
+                dataKey="intensity"
+                stroke="var(--color-intensity)"
+                strokeWidth={2}
+                dot={{r: 4, fill: "var(--color-intensity)", stroke: 'hsl(var(--background))', strokeWidth: 2}}
+              />
+              <Line
+                yAxisId="volume"
+                type="monotone"
+                dataKey="volume"
+                stroke="var(--color-volume)"
+                strokeWidth={2}
+                dot={{r: 4, fill: "var(--color-volume)", stroke: 'hsl(var(--background))', strokeWidth: 2}}
+              />
+            </ComposedChart>
           </ChartContainer>
         </CardContent>
       </Card>
