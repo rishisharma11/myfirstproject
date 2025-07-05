@@ -15,7 +15,7 @@ const features = [
     icon: Users,
     title: "Dynamic Athlete Profiles",
     description: "Create and manage a comprehensive portfolio that showcases your skills, stats, achievements, and career history. Make a lasting impression on scouts and coaches.",
-    imageUrl: "https://placehold.co/600x400.png",
+    imageUrl: "https://storage.googleapis.com/aichat-user-images-prod/1865f17a-8531-4a57-b08e-5b161b5c4046",
     aiHint: "athlete profile showcase"
   },
   {
