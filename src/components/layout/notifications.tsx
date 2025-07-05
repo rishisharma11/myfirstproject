@@ -1,6 +1,7 @@
+
 "use client";
 
-import { Bell, CalendarIcon, PartyPopper } from "lucide-react";
+import { Bell, CalendarIcon, PartyPopper, UserCheck, Briefcase, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,29 +12,59 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { SportingEvent } from "@/types";
-import { format } from "date-fns";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { useState, useEffect } from "react";
+import type { LucideIcon } from 'lucide-react';
 
-// Mock data for events - In a real app, this would be fetched
-const mockEvents: SportingEvent[] = [
-  { id: 'e1', title: 'Global Soccer Challenge', description: 'An online tournament for amateur soccer teams worldwide.', sport: 'Soccer', date: new Date(2024, 9, 5), location: 'Online', type: 'Tournament', imageUrl: 'https://placehold.co/400x225.png?e=1', url: '#', aiHint: 'soccer game' },
-  { id: 'e2', title: '30-Day Running Challenge', description: 'Track your runs for 30 days and compete on a global leaderboard.', sport: 'Running', date: new Date(2024, 8, 1), location: 'Online', type: 'Challenge', imageUrl: 'https://placehold.co/400x225.png?e=2', url: '#', aiHint: 'runner silhouette' },
-  { id: 'e3', title: 'The Art of the Serve: Tennis Webinar', description: 'Join tennis legend Andre Agassi for a live webinar on mastering your serve.', sport: 'Tennis', date: new Date(2024, 8, 25), location: 'Online', type: 'Webinar', imageUrl: 'https://placehold.co/400x225.png?e=3', url: '#', aiHint: 'tennis racket' },
+// Define a more generic notification type right here
+interface Notification {
+  id: string;
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  href: string;
+}
+
+// A larger pool of potential notifications
+const allNotifications: Notification[] = [
+    { id: 'n1', icon: CalendarIcon, title: 'Global Soccer Challenge', description: 'Event starts tomorrow!', href: '/events' },
+    { id: 'n2', icon: UserCheck, title: 'Connection Accepted', description: 'Kenji Tanaka is now a connection.', href: '/network' },
+    { id: 'n3', icon: Briefcase, title: 'New Opportunity Match', description: 'Scout from NY Nets viewed your profile.', href: '/recruitment' },
+    { id: 'n4', icon: Heart, title: 'Post Liked', description: 'Maria Rodriguez liked your achievement.', href: '/newsfeed' },
+    { id: 'n5', icon: CalendarIcon, title: '30-Day Running Challenge', description: 'Your challenge ends in 3 days!', href: '/events' },
+    { id: 'n7', icon: Briefcase, title: 'New Scholarship Added', description: 'NCAA Division I Scholarship matches your sport.', href: '/scholarships' },
+    { id: 'n8', icon: Heart, title: 'New Comment', description: 'Coach Smith commented on your post.', href: '/newsfeed' },
 ];
 
+// Function to shuffle an array
+const shuffleArray = (array: any[]) => {
+    let currentIndex = array.length, randomIndex;
+    while (currentIndex !== 0) {
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+    }
+    return array;
+}
+
 export function Notifications() {
-  const upcomingEvents = mockEvents.filter(event => event.date > new Date()).sort((a, b) => a.date.getTime() - b.date.getTime());
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+
+  useEffect(() => {
+    // On component mount, shuffle the notifications and pick a few to display
+    const shuffled = shuffleArray([...allNotifications]);
+    setNotifications(shuffled.slice(0, 4)); // Show up to 4 random notifications
+  }, []);
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Bell className="h-5 w-5" />
-          {upcomingEvents.length > 0 && (
+          {notifications.length > 0 && (
             <Badge variant="destructive" className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full p-0 text-xs">
-              {upcomingEvents.length}
+              {notifications.length}
             </Badge>
           )}
           <span className="sr-only">View notifications</span>
@@ -42,21 +73,23 @@ export function Notifications() {
       <DropdownMenuContent className="w-80" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium leading-none">Upcoming Events</p>
-            <Badge variant="secondary">{upcomingEvents.length} new</Badge>
+            <p className="text-sm font-medium leading-none">Notifications</p>
+            {notifications.length > 0 && <Badge variant="secondary">{notifications.length} new</Badge>}
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          {upcomingEvents.length > 0 ? (
-            upcomingEvents.map((event) => (
-              <Link href="/events" key={event.id} passHref>
-                <DropdownMenuItem className="flex flex-col items-start gap-1 cursor-pointer">
-                  <p className="font-semibold">{event.title}</p>
-                  <p className="text-xs text-muted-foreground flex items-center">
-                    <CalendarIcon className="w-3 h-3 mr-1.5" />
-                    {format(event.date, "PPP")} - {event.sport}
-                  </p>
+          {notifications.length > 0 ? (
+            notifications.map((notification) => (
+              <Link href={notification.href} key={notification.id} passHref>
+                <DropdownMenuItem className="flex items-start gap-3 cursor-pointer p-2">
+                   <notification.icon className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                   <div className="flex-1">
+                     <p className="font-semibold text-sm">{notification.title}</p>
+                     <p className="text-xs text-muted-foreground">
+                       {notification.description}
+                     </p>
+                   </div>
                 </DropdownMenuItem>
               </Link>
             ))
@@ -64,7 +97,7 @@ export function Notifications() {
             <div className="p-4 text-center text-sm text-muted-foreground">
               <PartyPopper className="w-8 h-8 mx-auto mb-2 text-primary" />
               All caught up!
-              <p className="text-xs">No upcoming events.</p>
+              <p className="text-xs">No new notifications.</p>
             </div>
           )}
         </DropdownMenuGroup>
