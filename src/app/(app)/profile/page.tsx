@@ -1,13 +1,14 @@
+
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { Athlete } from "@/types";
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap } from "lucide-react";
+import { BarChart3, Briefcase, Building, Camera, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -39,12 +40,35 @@ export default function UserProfilePage() {
   const [athlete, setAthlete] = useState<Athlete | null>(null);
   const [summary, setSummary] = useState<AthleteProfileSummaryOutput | null>(null);
   const [isLoadingSummary, setIsLoadingSummary] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     // On a real app, you would fetch the current user's data here.
     // For now, we'll just use the mock data.
     setAthlete(mockUserAsAthlete);
   }, []);
+
+  const triggerFileSelect = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file && athlete) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAthlete({
+          ...athlete,
+          profilePictureUrl: reader.result as string,
+        });
+        toast({
+          title: "Profile Picture Updated",
+          description: "Your new profile picture has been set.",
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleGenerateSummary = async () => {
     if (!athlete) return;
@@ -91,13 +115,29 @@ export default function UserProfilePage() {
         <CardHeader className="p-0 relative">
           <div className="bg-gradient-to-r from-primary to-accent h-32 md:h-48" />
           <div className="absolute top-16 md:top-28 left-6 md:left-10">
-            <Image
-              src={athlete.profilePictureUrl}
-              alt={`${athlete.name} profile picture`}
-              width={160}
-              height={160}
-              className="object-cover rounded-full border-4 border-background shadow-lg aspect-square"
-              data-ai-hint="user avatar"
+            <div className="relative group">
+              <Image
+                src={athlete.profilePictureUrl}
+                alt={`${athlete.name} profile picture`}
+                width={160}
+                height={160}
+                className="object-cover rounded-full border-4 border-background shadow-lg aspect-square"
+                data-ai-hint="user avatar"
+              />
+              <button
+                onClick={triggerFileSelect}
+                className="absolute inset-0 flex items-center justify-center bg-black/50 text-white opacity-0 group-hover:opacity-100 rounded-full transition-opacity cursor-pointer"
+                aria-label="Change profile picture"
+              >
+                <Camera className="w-8 h-8" />
+              </button>
+            </div>
+             <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleImageChange}
+              className="hidden"
+              accept="image/png, image/jpeg, image/gif"
             />
           </div>
         </CardHeader>
