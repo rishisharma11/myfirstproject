@@ -96,3 +96,5 @@ export default function PlayerComparisonChart({ data }: PlayerComparisonChartPro
     </Card>
   );
 }
+
+    

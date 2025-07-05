@@ -100,3 +100,5 @@ export default function PlayerAnalyticsTable({ data }: { data: PlayerAnalyticsDa
     </div>
   );
 }
+
+    
