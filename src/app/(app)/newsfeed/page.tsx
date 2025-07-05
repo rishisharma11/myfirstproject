@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { PostCard } from "@/components/newsfeed/news-card";
 import type { Post } from "@/types";
@@ -12,7 +12,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ImagePlus, Newspaper, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-// Mock data for initial posts
+// Mock data for initial posts, used as a fallback if no saved data exists
 const initialPosts: Post[] = [
   { id: "1", user: { name: "Rohan Kumar", avatarUrl: "https://placehold.co/100x100.png?a=7", handle: "rohan_k" }, timestamp: "2h ago", content: "So proud to have won the All India Inter-University Sepak Takraw Championship! It was an incredible season with the team. Couldn't have done it without them. #SepakTakraw #Champions", imageUrl: "https://storage.googleapis.com/aichat-user-images-prod/6ad5d8c6-a675-430c-ab22-2a738c62c2f0", aiHint: "athlete trophy", likes: 180, comments: 18 },
   { id: "2", user: { name: "Maria Rodriguez", avatarUrl: "https://placehold.co/100x100.png?a=2", handle: "maria_r" }, timestamp: "5h ago", content: "New personal best in the 100m sprint today! All the hard work is paying off. #trackandfield #sprint", imageUrl: "https://placehold.co/600x600.png?p=2", aiHint: "runner crossing finish", likes: 230, comments: 25 },
@@ -98,7 +98,7 @@ function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
             />
 
             {imagePreview && (
-              <div className="relative border rounded-lg overflow-hidden aspect-video max-h-[400px]">
+              <div className="relative border rounded-lg overflow-hidden aspect-[16/9] max-h-[400px]">
                 <Image
                   src={imagePreview}
                   alt="Image preview"
@@ -141,7 +141,35 @@ function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
 
 export default function NewsfeedPage() {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const hasMounted = useRef(false);
   const { toast } = useToast();
+
+  // Load from local storage on initial client render
+  useEffect(() => {
+    try {
+      const storedPostsJson = localStorage.getItem('newsfeedPosts');
+      if (storedPostsJson) {
+        const storedPosts = JSON.parse(storedPostsJson);
+        if (Array.isArray(storedPosts) && storedPosts.length > 0) {
+            setPosts(storedPosts);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to load or parse posts from localStorage", error);
+      // Fallback to initialPosts, which is already set
+    }
+  }, []);
+
+  // Save to local storage on subsequent updates
+  useEffect(() => {
+    if (hasMounted.current) {
+        localStorage.setItem('newsfeedPosts', JSON.stringify(posts));
+    } else {
+        // On first render, set the mounted flag to true
+        // This prevents overwriting localStorage with initialPosts on first load
+        hasMounted.current = true;
+    }
+  }, [posts]);
 
   const handleCreatePost = (newPostData: NewPostData) => {
     const newPost: Post = {
