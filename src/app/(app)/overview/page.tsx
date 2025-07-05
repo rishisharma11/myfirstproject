@@ -58,19 +58,29 @@ const features = [
 export default function OverviewPage() {
   return (
     <div className="space-y-12">
-      <section className="text-center py-12 px-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10">
-        <Compass className="w-16 h-16 text-primary mx-auto mb-4" />
-        <h1 className="font-headline text-4xl md:text-5xl font-bold text-foreground">
-          Welcome to SpotIn: Your Ultimate Athlete Hub
-        </h1>
-        <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
-          Unlock your potential with our all-in-one platform for career management, performance tracking, and professional networking. SpotIn is designed to give you the edge.
-        </p>
-        <Button asChild size="lg" className="mt-8">
-          <Link href="/athletes">
-            Start Discovering <ArrowRight className="ml-2" />
-          </Link>
-        </Button>
+      <section 
+        className="relative text-center py-20 px-6 rounded-xl overflow-hidden" 
+        style={{
+          backgroundImage: "url('https://storage.googleapis.com/aichat-user-images-prod/48a21191-ffaa-4d87-8d07-28d447a06fd7')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-black/60 z-0" />
+        <div className="relative z-10">
+          <Compass className="w-16 h-16 text-primary mx-auto mb-4" />
+          <h1 className="font-headline text-4xl md:text-5xl font-bold text-white">
+            Welcome to SpotIn: Your Ultimate Athlete Hub
+          </h1>
+          <p className="mt-4 max-w-3xl mx-auto text-lg text-gray-200">
+            Unlock your potential with our all-in-one platform for career management, performance tracking, and professional networking. SpotIn is designed to give you the edge.
+          </p>
+          <Button asChild size="lg" className="mt-8">
+            <Link href="/athletes">
+              Start Discovering <ArrowRight className="ml-2" />
+            </Link>
+          </Button>
+        </div>
       </section>
 
       <section className="space-y-16">
