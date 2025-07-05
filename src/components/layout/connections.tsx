@@ -14,7 +14,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface ConnectionRequest {
   id: string;
@@ -36,6 +36,11 @@ export function Connections() {
   const { toast } = useToast();
   const [requests, setRequests] = useState(mockRequests);
   const [connectionCount, setConnectionCount] = useState(mockInitialConnections);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleResponse = (requestId: string, accepted: boolean) => {
     const request = requests.find(r => r.id === requestId);
@@ -50,6 +55,19 @@ export function Connections() {
       description: `You have ${accepted ? 'connected with' : 'declined the request from'} ${request.user.name}.`,
     });
   };
+
+  if (!isClient) {
+    return (
+      <div className="flex items-center">
+        <div className="hidden md:flex items-center gap-1.5 mr-2">
+          <Users className="w-5 h-5 text-muted-foreground" />
+        </div>
+        <Button variant="ghost" className="relative h-10 w-10 rounded-full" disabled>
+          <LinkIcon className="h-5 w-5" />
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center">
