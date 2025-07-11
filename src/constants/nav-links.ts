@@ -5,8 +5,8 @@ import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Sto
 export const navLinks: NavLink[] = [
   {
     href: '/',
-    label: 'Dashboard',
-    icon: LayoutDashboard,
+    label: 'Newsfeed',
+    icon: Newspaper,
     isActive: (pathname) => pathname === '/',
   },
   {
@@ -76,12 +76,6 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname.startsWith('/events'),
   },
   {
-    href: '/newsfeed',
-    label: 'Newsfeed',
-    icon: Newspaper,
-    isActive: (pathname) => pathname.startsWith('/newsfeed'),
-  },
-  {
     href: '/store',
     label: 'Marketplace',
     icon: Store,
@@ -106,5 +100,3 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname.startsWith('/settings'),
   }
 ];
-
-    

@@ -98,7 +98,7 @@ function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
             />
 
             {imagePreview && (
-              <div className="relative border rounded-lg overflow-hidden aspect-[16/9] max-h-[400px]">
+              <div className="relative border rounded-lg overflow-hidden aspect-video max-h-[400px]">
                 <Image
                   src={imagePreview}
                   alt="Image preview"
