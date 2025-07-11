@@ -65,6 +65,14 @@ export interface FitnessActivity {
   notes?: string;
 }
 
+export interface GameLog {
+  id: string;
+  date: Date;
+  opponent: string;
+  outcome: 'Win' | 'Loss' | 'Draw';
+  stats: { name: string; value: number }[];
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -256,5 +264,7 @@ export interface Match {
   homeTeamTactics: TeamTactics;
   awayTeamTactics: TeamTactics;
 }
+
+    
 
     
