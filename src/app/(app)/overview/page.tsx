@@ -70,7 +70,7 @@ export default function OverviewPage() {
         <div className="relative z-10">
           <Compass className="w-16 h-16 text-primary mx-auto mb-4" />
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-white">
-            Welcome to SpotIn: Your Ultimate Athlete Hub
+            SpotIn: Your Ultimate Athlete Hub
           </h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg text-gray-200">
             Unlock your potential with our all-in-one platform for career management, performance tracking, and professional networking. SpotIn is designed to give you the edge.
