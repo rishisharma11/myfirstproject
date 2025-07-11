@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Post } from "@/types";
@@ -30,9 +31,24 @@ export function PostCard({ post }: PostCardProps) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isLoadingMessage, setIsLoadingMessage] = useState(false);
   const [connectionMessage, setConnectionMessage] = useState("");
+  
+  // State for likes and comments
+  const [likes, setLikes] = useState(post.likes);
+  const [hasLiked, setHasLiked] = useState(false);
+  const [comments, setComments] = useState(post.comments);
+
+  const handleLike = () => {
+    if (hasLiked) {
+      setLikes(l => l - 1);
+      setHasLiked(false);
+    } else {
+      setLikes(l => l + 1);
+      setHasLiked(true);
+    }
+  };
 
   const handleGenerateMessage = async () => {
-    if (connectionMessage && !isLoadingMessage) return; 
+    if (connectionMessage && !isLoadingMessage) return;
     setIsLoadingMessage(true);
     try {
       const result = await generateConnectionRequest({ userName: post.user.name.split(' ')[0] });
@@ -56,15 +72,22 @@ export function PostCard({ post }: PostCardProps) {
       description: `Your request to connect with ${post.user.name} has been sent.`,
     });
     setIsDialogOpen(false);
+    // Reset message for next time
+    setConnectionMessage("");
   };
 
+  const handleOpenChange = (open: boolean) => {
+    setIsDialogOpen(open);
+    if (open) {
+      handleGenerateMessage();
+    } else {
+      // Clear message when dialog is closed
+      setConnectionMessage("");
+    }
+  }
+
   return (
-    <Dialog open={isDialogOpen} onOpenChange={(open) => {
-      setIsDialogOpen(open);
-      if (open) {
-        handleGenerateMessage();
-      }
-    }}>
+    <Dialog open={isDialogOpen} onOpenChange={handleOpenChange}>
       <Card className="rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
         <CardHeader className="flex flex-row items-center gap-4 p-4">
           <Avatar>
@@ -84,7 +107,7 @@ export function PostCard({ post }: PostCardProps) {
         <CardContent className="p-4 pt-0">
           <p className="whitespace-pre-wrap mb-4">{post.content}</p>
           {post.imageUrl && (
-            <div className="relative aspect-[16/9] rounded-lg overflow-hidden border bg-black/10 dark:bg-black/20">
+            <div className="relative aspect-video rounded-lg overflow-hidden border bg-black/10 dark:bg-black/20">
               <Image
                 src={post.imageUrl}
                 alt="Post image"
@@ -98,13 +121,13 @@ export function PostCard({ post }: PostCardProps) {
 
         <CardFooter className="p-4 border-t flex justify-between items-center">
           <div className="flex items-center gap-2 text-muted-foreground">
-            <Button variant="ghost" size="sm" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
-              <Heart className="h-5 w-5" />
-              <span>{post.likes}</span>
+            <Button variant="ghost" size="sm" className="flex items-center gap-1.5 text-muted-foreground hover:text-destructive" onClick={handleLike}>
+              <Heart className={`h-5 w-5 ${hasLiked ? 'fill-current text-destructive' : ''}`} />
+              <span>{likes}</span>
             </Button>
-            <Button variant="ghost" size="sm" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary">
+            <Button variant="ghost" size="sm" className="flex items-center gap-1.5 text-muted-foreground hover:text-primary" onClick={() => toast({ title: "Coming Soon!", description: "Commenting functionality will be added in a future update." })}>
               <MessageCircle className="h-5 w-5" />
-              <span>{post.comments}</span>
+              <span>{comments}</span>
             </Button>
           </div>
           <DialogTrigger asChild>
@@ -144,7 +167,7 @@ export function PostCard({ post }: PostCardProps) {
               Cancel
             </Button>
           </DialogClose>
-          <Button type="button" onClick={handleSendRequest} disabled={isLoadingMessage}>
+          <Button type="button" onClick={handleSendRequest} disabled={isLoadingMessage || !connectionMessage}>
             Send Request
           </Button>
         </DialogFooter>
@@ -152,3 +175,4 @@ export function PostCard({ post }: PostCardProps) {
     </Dialog>
   );
 }
+
