@@ -140,7 +140,7 @@ function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
 }
 
 export default function NewsfeedPage() {
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [posts, setPosts] = useState<Post[]>([]);
   const hasMounted = useRef(false);
   const { toast } = useToast();
 
@@ -152,11 +152,15 @@ export default function NewsfeedPage() {
         const storedPosts = JSON.parse(storedPostsJson);
         if (Array.isArray(storedPosts) && storedPosts.length > 0) {
             setPosts(storedPosts);
+        } else {
+            setPosts(initialPosts);
         }
+      } else {
+        setPosts(initialPosts);
       }
     } catch (error) {
       console.error("Failed to load or parse posts from localStorage", error);
-      // Fallback to initialPosts, which is already set
+      setPosts(initialPosts);
     }
   }, []);
 

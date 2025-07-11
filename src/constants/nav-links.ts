@@ -5,15 +5,15 @@ import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Sto
 export const navLinks: NavLink[] = [
   {
     href: '/',
-    label: 'Newsfeed',
-    icon: Newspaper,
+    label: 'Platform Overview',
+    icon: Compass,
     isActive: (pathname) => pathname === '/',
   },
   {
-    href: '/overview',
-    label: 'Platform Overview',
-    icon: Compass,
-    isActive: (pathname) => pathname === '/overview',
+    href: '/newsfeed',
+    label: 'Newsfeed',
+    icon: Newspaper,
+    isActive: (pathname) => pathname === '/newsfeed',
   },
   {
     href: '/profile',
