@@ -16,12 +16,6 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname === '/overview',
   },
   {
-    href: '/newsfeed',
-    label: 'Newsfeed',
-    icon: Newspaper,
-    isActive: (pathname) => pathname === '/newsfeed',
-  },
-  {
     href: '/profile',
     label: 'My Profile',
     icon: User,

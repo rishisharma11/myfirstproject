@@ -41,6 +41,8 @@ export interface Post {
   comments: number;
 }
 
+export type NewPostData = Pick<Post, 'content' | 'imageUrl' | 'aiHint'>;
+
 export interface CalendarEvent {
   id: string;
   title: string;
