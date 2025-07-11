@@ -2,13 +2,13 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import type { Athlete, Experience } from "@/types";
+import type { Athlete, Experience, Post, NewPostData } from "@/types";
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Camera, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap, PlusCircle, X, Edit, Trash2 } from "lucide-react";
+import { BarChart3, Briefcase, Building, Camera, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap, PlusCircle, X, Edit, Trash2, ImagePlus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 // Mock data for the current user, presented as an athlete profile
 const mockUserAsAthlete: Athlete = {
@@ -36,6 +37,124 @@ const mockUserAsAthlete: Athlete = {
   currentClub: "SpotIn Core Team",
   previousExperience: [{ team: "Beta Testers United", period: "2023", achievements: ["Provided key feedback for initial launch"] }],
 };
+
+
+function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
+  const { toast } = useToast();
+  const [content, setContent] = useState("");
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (file.size > 4 * 1024 * 1024) { // 4MB limit
+        toast({
+          variant: "destructive",
+          title: "Image Too Large",
+          description: "Please select an image smaller than 4MB.",
+        });
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const triggerFileSelect = () => {
+    fileInputRef.current?.click();
+  };
+
+  const removeImage = () => {
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  const handleSubmit = () => {
+    if (!content.trim() && !imagePreview) {
+      toast({
+        variant: "destructive",
+        title: "Empty Post",
+        description: "Please write something or add an image.",
+      });
+      return;
+    }
+    onPost({
+      content,
+      imageUrl: imagePreview || undefined,
+      aiHint: imagePreview ? "user uploaded photo" : undefined,
+    });
+    setContent("");
+    removeImage();
+  };
+
+  return (
+    <Card className="mb-8">
+      <CardHeader>
+        <CardTitle className="font-headline text-2xl">Share an Achievement</CardTitle>
+        <CardDescription>Let the community know what you've been up to. This will appear on the newsfeed.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="grid grid-cols-[auto,1fr] gap-4">
+          <Avatar>
+            <AvatarImage src="https://placehold.co/100x100.png" alt="User Avatar" />
+            <AvatarFallback>SI</AvatarFallback>
+          </Avatar>
+          <div className="space-y-4">
+            <Textarea
+              placeholder="What's new?"
+              className="w-full text-base"
+              rows={3}
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+            />
+
+            {imagePreview && (
+              <div className="relative border rounded-lg overflow-hidden aspect-video max-h-[400px]">
+                <Image
+                  src={imagePreview}
+                  alt="Image preview"
+                  fill
+                  className="object-contain"
+                />
+                <Button
+                  variant="destructive"
+                  size="icon"
+                  className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-70 hover:opacity-100 z-10"
+                  onClick={removeImage}
+                >
+                  <X className="h-4 w-4" />
+                  <span className="sr-only">Remove image</span>
+                </Button>
+              </div>
+            )}
+
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleImageSelect}
+              className="hidden"
+              accept="image/png, image/jpeg, image/gif"
+            />
+            
+            <div className="flex justify-between items-center">
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary" onClick={triggerFileSelect}>
+                <ImagePlus className="h-6 w-6" />
+                <span className="sr-only">Add image</span>
+              </Button>
+              <Button onClick={handleSubmit}>Post Achievement</Button>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 
 export default function UserProfilePage() {
@@ -156,6 +275,23 @@ export default function UserProfilePage() {
           setAthlete({...athlete, currentClub: editingClub});
           toast({ title: "Current Team Updated" });
       }
+  };
+  
+  const handleCreatePost = (newPostData: NewPostData) => {
+    // In a real app, you'd probably use a global state manager or context
+    // to update the newsfeed. For now, we'll just show a toast.
+    // We can also optimistically add the achievement to the local state.
+    if(newPostData.content && athlete){
+        setAthlete({
+            ...athlete,
+            achievements: [...(athlete.achievements || []), newPostData.content]
+        });
+    }
+
+    toast({
+        title: "Achievement Posted!",
+        description: "Your new post is now live on the newsfeed.",
+    });
   };
 
   if (!athlete) {
@@ -387,6 +523,7 @@ export default function UserProfilePage() {
         </TabsContent>
 
         <TabsContent value="achievements">
+            <CreatePost onPost={handleCreatePost} />
             <Card>
                 <CardHeader>
                     <div className="flex justify-between items-center">
