@@ -2,19 +2,15 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import type { Athlete, Post, CalendarEvent, NewPostData } from '@/types';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import type { Athlete, Post, CalendarEvent } from '@/types';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { ArrowRight, BarChart3, Bell, Calendar, Compass, ListChecks, Newspaper, Sparkles, User, Users, ImagePlus, X } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { User, BarChart3, Calendar, Compass, Sparkles } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { format } from 'date-fns';
-import { useToast } from '@/hooks/use-toast';
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
-import { Textarea } from '@/components/ui/textarea';
 import { PostCard } from '@/components/newsfeed/news-card';
 
 
@@ -34,13 +30,19 @@ const mockUserAsAthlete: Athlete = {
   previousExperience: [{ team: "Beta Testers United", period: "2023", achievements: ["Provided key feedback for initial launch"] }],
 };
 
-// Mock data for initial posts, used as a fallback if no saved data exists
-const initialPosts: Post[] = [
+// A much larger pool of mock posts for a dynamic, random feed
+const allMockPosts: Post[] = [
   { id: "1", user: { name: "Rohan Kumar", avatarUrl: "https://placehold.co/100x100.png?a=7", handle: "rohan_k" }, timestamp: "2h ago", content: "So proud to have won the All India Inter-University Sepak Takraw Championship! It was an incredible season with the team. Couldn't have done it without them. #SepakTakraw #Champions", imageUrl: "https://storage.googleapis.com/aichat-user-images-prod/6ad5d8c6-a675-430c-ab22-2a738c62c2f0", aiHint: "athlete trophy", likes: 180, comments: 18 },
   { id: "2", user: { name: "Maria Rodriguez", avatarUrl: "https://placehold.co/100x100.png?a=2", handle: "maria_r" }, timestamp: "5h ago", content: "New personal best in the 100m sprint today! All the hard work is paying off. #trackandfield #sprint", imageUrl: "https://placehold.co/600x600.png?p=2", aiHint: "runner crossing finish", likes: 230, comments: 25 },
   { id: "3", user: { name: "Coach John Smith", avatarUrl: "https://placehold.co/100x100.png?c=1", handle: "coachsmith" }, timestamp: "1d ago", content: "Great training session with the team today. Everyone is looking sharp for the upcoming game.", likes: 88, comments: 5 },
   { id: "4", user: { name: "Chloe Dubois", avatarUrl: "https://placehold.co/100x100.png?a=4", handle: "chloe_d_tennis" }, timestamp: "3d ago", content: "Signed my first professional contract! A dream come true. Thank you to my family, coaches, and everyone who supported me.", imageUrl: "https://placehold.co/600x600.png?p=3", aiHint: "athlete signing contract", likes: 540, comments: 88 },
+  { id: "5", user: { name: "Kenji Tanaka", avatarUrl: "https://placehold.co/100x100.png?a=3", handle: "kenji_swim" }, timestamp: "8h ago", content: "Early morning practice. The water was cold but the sunrise was worth it! #swimming #grind", imageUrl: "https://placehold.co/600x600.png?p=4", aiHint: "swimming pool sunrise", likes: 112, comments: 12 },
+  { id: "6", user: { name: "Aisha Khan", avatarUrl: "https://placehold.co/100x100.png?a=6", handle: "aisha_cricket" }, timestamp: "12h ago", content: "Just hit a century in the regional tournament! What a feeling! Thanks for all the support.", imageUrl: "https://placehold.co/600x600.png?p=5", aiHint: "cricket bat ball", likes: 350, comments: 45 },
+  { id: "7", user: { name: "David Miller", avatarUrl: "https://placehold.co/100x100.png?a=5", handle: "dmiller_qb" }, timestamp: "18h ago", content: "Film study session. Breaking down last week's game to find areas for improvement. The work never stops.", likes: 75, comments: 9 },
+  { id: "8", user: { name: "Sophie Dubois", avatarUrl: "https://placehold.co/100x100.png?c=4", handle: "coach_sophie" }, timestamp: "2d ago", content: "Proud of my client for hitting a new PR on her deadlift! It's all about consistency and trusting the process. #coaching #strength", imageUrl: "https://placehold.co/600x600.png?p=6", aiHint: "gym weightlifting", likes: 95, comments: 15 },
+  { id: "9", user: { name: 'Alex Johnson', avatarUrl: 'https://placehold.co/100x100.png?a=1', handle: 'alexj_bball' }, timestamp: "3d ago", content: "Another tough game, another win. We fought hard as a team. On to the next one!", imageUrl: "https://placehold.co/600x600.png?p=1", aiHint: "basketball game action", likes: 210, comments: 33 },
 ];
+
 
 const mockUpcomingEvents: CalendarEvent[] = [
   { id: "1", title: "Morning Practice Session", date: new Date(2024, 7, 15, 9, 0, 0), description: "Focus on drills and team strategy.", type: "practice" },
@@ -49,11 +51,9 @@ const mockUpcomingEvents: CalendarEvent[] = [
 
 
 export default function DashboardPage() {
-    const { toast } = useToast();
     const [user, setUser] = useState<Athlete>(mockUserAsAthlete);
     const [summary, setSummary] = useState<AthleteProfileSummaryOutput | null>(null);
     const [posts, setPosts] = useState<Post[]>([]);
-    const hasMounted = useRef(false);
 
     useEffect(() => {
         const generateInitialSummary = async () => {
@@ -75,59 +75,20 @@ export default function DashboardPage() {
         generateInitialSummary();
     }, [user]);
 
-    // Load posts from local storage on initial client render
+    // Shuffle and set posts on initial client render for a dynamic feed
     useEffect(() => {
-        try {
-        const storedPostsJson = localStorage.getItem('newsfeedPosts');
-        if (storedPostsJson) {
-            const storedPosts = JSON.parse(storedPostsJson);
-            if (Array.isArray(storedPosts) && storedPosts.length > 0) {
-                setPosts(storedPosts);
-            } else {
-                setPosts(initialPosts);
+        // Simple shuffle function
+        const shuffle = (array: Post[]) => {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
             }
-        } else {
-            setPosts(initialPosts);
+            return array;
         }
-        } catch (error) {
-        console.error("Failed to load or parse posts from localStorage", error);
-        setPosts(initialPosts);
-        }
+        setPosts(shuffle([...allMockPosts]));
     }, []);
-
-    // Save posts to local storage on subsequent updates
-    useEffect(() => {
-        if (hasMounted.current) {
-            localStorage.setItem('newsfeedPosts', JSON.stringify(posts));
-        } else {
-            // On first render, set the mounted flag to true
-            // This prevents overwriting localStorage with initialPosts on first load
-            hasMounted.current = true;
-        }
-    }, [posts]);
-
-    const handleCreatePost = (newPostData: NewPostData) => {
-        const newPost: Post = {
-        id: `post-${Date.now()}`,
-        user: {
-            name: "SpotIn User",
-            avatarUrl: "https://placehold.co/100x100.png",
-            handle: "spotin_user",
-        },
-        timestamp: "Just now",
-        content: newPostData.content,
-        imageUrl: newPostData.imageUrl,
-        aiHint: newPostData.aiHint,
-        likes: 0,
-        comments: 0,
-        };
-
-        setPosts(prevPosts => [newPost, ...prevPosts]);
-        toast({
-        title: "Achievement Posted!",
-        description: "Your new post is now live on the newsfeed.",
-        });
-    };
 
   return (
     <div className="space-y-8">
