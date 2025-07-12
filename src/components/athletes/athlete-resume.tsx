@@ -6,16 +6,16 @@ import type { Athlete } from '@/types';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode as QrCodeIcon } from 'lucide-react';
+import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode as QrCodeIcon, Ruler, Weight, Calendar } from 'lucide-react';
 import QRCode from "react-qr-code";
 
-const ResumeSection = ({ title, icon: Icon, children }: { title: string, icon: React.ElementType, children: React.ReactNode }) => (
-    <section className="mb-6">
-        <h2 className="text-xl font-bold text-primary mb-2 flex items-center">
-            <Icon className="w-5 h-5 mr-2" />
+const ResumeSection = ({ title, icon: Icon, children, className }: { title: string, icon: React.ElementType, children: React.ReactNode, className?: string }) => (
+    <section className={cn("mb-6", className)}>
+        <h2 className="text-lg font-bold text-primary mb-3 flex items-center border-b pb-2">
+            <Icon className="w-5 h-5 mr-3" />
             {title}
         </h2>
-        <div className="pl-7 space-y-2 text-sm">
+        <div className="space-y-2 text-sm text-foreground/90">
             {children}
         </div>
     </section>
@@ -26,54 +26,59 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
     <Card className="w-full max-w-4xl mx-auto shadow-2xl print:shadow-none print:border-none">
         <CardContent className="p-8 print:p-0">
             {/* Header */}
-            <header className="flex flex-col sm:flex-row items-center gap-6 mb-8 pb-6 border-b">
+            <header className="flex flex-col sm:flex-row items-center gap-6 mb-8 pb-6 border-b-2">
                 <Image 
                     src={athlete.profilePictureUrl} 
                     alt={athlete.name}
                     width={128} 
                     height={128}
-                    className="rounded-full border-4 border-primary object-cover"
+                    className="rounded-full border-4 border-primary object-cover aspect-square"
                     data-ai-hint="athlete portrait"
                 />
                 <div className="flex-1 text-center sm:text-left">
-                    <h1 className="text-4xl font-bold font-headline">{athlete.name}</h1>
-                    <p className="text-xl text-muted-foreground">{athlete.sport} - {athlete.position}</p>
-                    <div className="flex flex-wrap justify-center sm:justify-start gap-4 text-xs text-muted-foreground mt-2">
-                        <span className="flex items-center"><Mail className="w-3 h-3 mr-1.5" /> {athlete.recruitmentInfo?.split('Contact: ')[1] || 'No contact info'}</span>
+                    <h1 className="text-4xl font-bold font-headline text-primary">{athlete.name}</h1>
+                    <p className="text-xl text-muted-foreground font-medium">{athlete.sport} {athlete.position && `- ${athlete.position}`}</p>
+                    <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 text-xs text-muted-foreground mt-2">
+                        <span className="flex items-center"><Mail className="w-3 h-3 mr-1.5" /> {athlete.recruitmentInfo?.split('Contact: ')[1] || 'N/A'}</span>
                         <span className="flex items-center"><Globe className="w-3 h-3 mr-1.5" /> {athlete.location}</span>
-                        {athlete.age && <span className="flex items-center"><User className="w-3 h-3 mr-1.5" /> Age: {athlete.age}</span>}
+                        {athlete.age && <span className="flex items-center"><Calendar className="w-3 h-3 mr-1.5" /> {athlete.age} Years Old</span>}
                     </div>
                 </div>
-                <div className="text-center hidden sm:block">
-                     <div style={{ background: 'white', padding: '8px', borderRadius: '8px' }}>
-                        <QRCode value={fullUrl} size={80} />
+                {fullUrl && (
+                    <div className="text-center hidden sm:block">
+                        <div className="bg-white p-2 rounded-lg border">
+                            <QRCode value={fullUrl} size={80} level="L" />
+                        </div>
+                        <p className="text-[10px] text-muted-foreground mt-1.5 font-semibold flex items-center gap-1 justify-center">
+                            <QrCodeIcon className="w-3 h-3" /> Live Profile
+                        </p>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-2 font-semibold flex items-center gap-1 justify-center">
-                        <QrCodeIcon className="w-3 h-3" /> Scan for Live Profile
-                    </p>
-                </div>
+                )}
             </header>
 
             <main className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* Left Column */}
                 <div className="md:col-span-2">
                     <ResumeSection title="Profile Summary" icon={User}>
-                       <p className="text-sm">{athlete.bio}</p>
+                       <p className="text-sm leading-relaxed">{athlete.bio || "No biography provided."}</p>
                     </ResumeSection>
 
                     <ResumeSection title="Career History" icon={History}>
                         <ul className="space-y-4">
                             {athlete.currentClub && (
-                                <li>
-                                    <h3 className="font-semibold">Current: {athlete.currentClub}</h3>
+                                <li className="relative pl-5">
+                                    <div className="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+                                    <h3 className="font-semibold text-base">{athlete.currentClub}</h3>
+                                    <p className="text-muted-foreground text-xs font-semibold">CURRENT</p>
                                 </li>
                             )}
                             {athlete.previousExperience?.map((exp, index) => (
-                                <li key={index}>
-                                    <h3 className="font-semibold">{exp.team}</h3>
-                                    <p className="text-muted-foreground">{exp.period}</p>
-                                    {exp.achievements && (
-                                        <ul className="list-disc list-inside text-xs pl-2">
+                                <li key={index} className="relative pl-5">
+                                    <div className="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-muted-foreground"></div>
+                                    <h3 className="font-semibold text-base">{exp.team}</h3>
+                                    <p className="text-muted-foreground text-xs font-semibold">{exp.period}</p>
+                                    {exp.achievements && exp.achievements.length > 0 && (
+                                        <ul className="list-disc list-inside text-xs mt-1 pl-2 text-muted-foreground">
                                             {exp.achievements.map((ach, i) => <li key={i}>{ach}</li>)}
                                         </ul>
                                     )}
@@ -84,70 +89,68 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                     
                     <ResumeSection title="Education" icon={GraduationCap}>
                         {athlete.academicBackground?.map((edu, index) => (
-                            <div key={index}>
-                                <h3 className="font-semibold">{edu.institution}</h3>
-                                <p className="text-muted-foreground">{edu.degree} - {edu.period}</p>
+                             <div key={index} className="relative pl-5">
+                                <div className="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-muted-foreground"></div>
+                                <h3 className="font-semibold text-base">{edu.institution}</h3>
+                                <p className="text-muted-foreground">{edu.degree}</p>
+                                <p className="text-muted-foreground text-xs font-semibold">{edu.period}</p>
                             </div>
                         ))}
                     </ResumeSection>
-
                 </div>
 
                 {/* Right Column */}
                 <div className="md:col-span-1 space-y-6">
-                    <div>
-                        <h2 className="text-xl font-bold text-primary mb-2 flex items-center">
-                            <Zap className="w-5 h-5 mr-2" />
-                            Key Skills
-                        </h2>
-                        <div className="flex flex-wrap gap-1">
+                    <ResumeSection title="Key Skills" icon={Zap} className="mb-0">
+                        <div className="flex flex-wrap gap-1.5">
                             {athlete.skills?.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
                         </div>
-                    </div>
-                     <div>
-                        <h2 className="text-xl font-bold text-primary mb-2 flex items-center">
-                            <Trophy className="w-5 h-5 mr-2" />
-                            Key Statistics
-                        </h2>
-                        <ul className="space-y-1 text-sm">
+                    </ResumeSection>
+                     <ResumeSection title="Key Statistics" icon={Trophy} className="mb-0">
+                        <ul className="space-y-2 text-sm">
                             {athlete.keyStats?.map(stat => (
-                                <li key={stat.label} className="flex justify-between">
-                                    <span>{stat.label}:</span>
-                                    <span className="font-semibold">{stat.value}</span>
+                                <li key={stat.label} className="flex justify-between items-center">
+                                    <span className="text-muted-foreground">{stat.label}</span>
+                                    <span className="font-bold text-lg text-primary">{stat.value}</span>
                                 </li>
                             ))}
                         </ul>
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold text-primary mb-2 flex items-center">
-                            <Medal className="w-5 h-5 mr-2" />
-                            Achievements
-                        </h2>
-                        <ul className="list-disc list-inside text-sm space-y-1">
+                    </ResumeSection>
+                    <ResumeSection title="Achievements" icon={Medal} className="mb-0">
+                        <ul className="list-disc list-inside space-y-1">
                             {athlete.achievements?.map(ach => <li key={ach}>{ach}</li>)}
                         </ul>
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold text-primary mb-2 flex items-center">
-                            <User className="w-5 h-5 mr-2" />
-                            Physical Attributes
-                        </h2>
-                        <ul className="space-y-1 text-sm">
-                           {athlete.physicalStats?.height && <li>Height: {athlete.physicalStats.height}</li>}
-                           {athlete.physicalStats?.weight && <li>Weight: {athlete.physicalStats.weight}</li>}
-                           {athlete.dominantHandOrFoot && <li>Dominant: {athlete.dominantHandOrFoot}</li>}
-                        </ul>
-                    </div>
+                    </ResumeSection>
+                    <ResumeSection title="Physical Attributes" icon={User} className="mb-0">
+                        <div className="grid grid-cols-2 gap-4">
+                            {athlete.physicalStats?.height && 
+                                <div className="text-center p-2 bg-muted/50 rounded-md">
+                                    <Ruler className="w-5 h-5 mx-auto text-muted-foreground mb-1"/>
+                                    <p className="font-bold text-sm">{athlete.physicalStats.height}</p>
+                                    <p className="text-xs text-muted-foreground">Height</p>
+                                </div>
+                            }
+                           {athlete.physicalStats?.weight && 
+                                <div className="text-center p-2 bg-muted/50 rounded-md">
+                                    <Weight className="w-5 h-5 mx-auto text-muted-foreground mb-1"/>
+                                    <p className="font-bold text-sm">{athlete.physicalStats.weight}</p>
+                                    <p className="text-xs text-muted-foreground">Weight</p>
+                                </div>
+                            }
+                        </div>
+                    </ResumeSection>
                 </div>
             </main>
-             <div className="text-center mt-8 sm:hidden">
-                 <div style={{ background: 'white', padding: '8px', borderRadius: '8px', display: 'inline-block' }}>
-                    <QRCode value={fullUrl} size={100} />
+             {fullUrl && (
+                <div className="text-center mt-8 sm:hidden">
+                    <div className="bg-white p-2 rounded-lg border inline-block">
+                        <QRCode value={fullUrl} size={100} level="L" />
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2 font-semibold flex items-center gap-1 justify-center">
+                        <QrCodeIcon className="w-3 h-3" /> Scan for Live Profile
+                    </p>
                 </div>
-                <p className="text-xs text-muted-foreground mt-2 font-semibold flex items-center gap-1 justify-center">
-                    <QrCodeIcon className="w-3 h-3" /> Scan for Live Profile
-                </p>
-            </div>
+            )}
         </CardContent>
     </Card>
   );
