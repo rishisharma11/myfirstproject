@@ -57,6 +57,9 @@ const mockAthletes: Athlete[] = [
     currentClub: "Real Madrid Femenino", 
     previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }],
     academicBackground: [{ institution: "University of Madrid", degree: "B.Sc. Kinesiology", period: "2019-2023" }],
+    media: [
+        { type: 'video', url: '#', title: 'Top 10 Goals 2023', thumbnailUrl: 'https://placehold.co/400x225.png?v=3' },
+    ],
   },
   {
     id: '3',
@@ -70,6 +73,10 @@ const mockAthletes: Athlete[] = [
     achievements: ['ICC Cricketer of the Year', 'Arjuna Award'],
     skills: ['Cover Drive', 'Flick Shot', 'Captaincy'],
     currentClub: 'Royal Challengers Bangalore',
+    physicalStats: { height: "5'9\"", weight: "150 lbs" },
+    academicBackground: [{ institution: 'Vishal Bharti Public School', degree: 'High School', period: '2006' }],
+    previousExperience: [{ team: "India National Team", period: "2008-Present" }],
+    recruitmentInfo: "Contact: virat.kohli@example.com",
   },
   {
     id: '4',
@@ -82,6 +89,8 @@ const mockAthletes: Athlete[] = [
     bio: 'A legendary figure in tennis, known for her powerful serve and dominant play.',
     achievements: ['23 Grand Slam Singles Titles', '4 Olympic Gold Medals'],
     skills: ['Serve', 'Forehand', 'Mental Toughness'],
+    physicalStats: { height: "5'9\"", weight: "155 lbs" },
+    recruitmentInfo: "Retired from professional tennis.",
   },
   {
     id: '5',
@@ -94,6 +103,7 @@ const mockAthletes: Athlete[] = [
     bio: 'The fastest man in history, holding world records in the 100m, 200m, and 4x100m relay.',
     achievements: ['8 Olympic Gold Medals', '11 World Championship Golds'],
     skills: ['Acceleration', 'Top Speed', 'Showmanship'],
+    recruitmentInfo: "Retired from professional athletics.",
   },
   {
     id: '6',
@@ -106,6 +116,8 @@ const mockAthletes: Athlete[] = [
     bio: 'A trailblazer for Indian badminton, she is a former world number 1 and Olympic medalist.',
     achievements: ['Olympic Bronze Medal', 'Commonwealth Games Gold'],
     skills: ['Net Play', 'Smash', 'Court Coverage'],
+    currentClub: 'Pullela Gopichand Badminton Academy',
+    recruitmentInfo: "Contact: saina.nehwal@example.com",
   },
   {
     id: '7',
@@ -119,6 +131,7 @@ const mockAthletes: Athlete[] = [
     achievements: ['Olympic Gold Medal & MVP', 'World Cup Gold & MVP'],
     skills: ['Spiking', 'Blocking', 'Serving'],
     currentClub: 'Tianjin Bohai Bank',
+    recruitmentInfo: "Contact: zhu.ting@example.com",
   },
   {
     id: '8',
@@ -131,6 +144,7 @@ const mockAthletes: Athlete[] = [
     bio: 'The most decorated Olympian of all time, with a total of 28 medals.',
     achievements: ['23 Olympic Gold Medals', '26 World Championship Golds'],
     skills: ['Butterfly', 'Freestyle', 'Endurance'],
+    recruitmentInfo: "Retired from professional swimming.",
   },
   {
     id: '9',
@@ -143,6 +157,7 @@ const mockAthletes: Athlete[] = [
     bio: 'An Indian freestyle wrestler who competes in the 65-kg weight category. He is a multiple world championship medalist.',
     achievements: ['Olympic Bronze Medal', 'World Championship Silver'],
     skills: ['Leg Attacks', 'Defense', 'Stamina'],
+    recruitmentInfo: "Contact: bajrang.punia@example.com",
   },
   {
     id: '10',
@@ -155,6 +170,7 @@ const mockAthletes: Athlete[] = [
     bio: 'A former UFC featherweight and lightweight double-champion.',
     achievements: ['UFC Featherweight Champion', 'UFC Lightweight Champion'],
     skills: ['Boxing', 'Taekwondo', 'Trash Talk'],
+    recruitmentInfo: "Contact: conor.mcgregor@example.com",
   },
   {
     id: '11',
@@ -167,6 +183,7 @@ const mockAthletes: Athlete[] = [
     bio: 'Widely regarded as the greatest table tennis player of all time.',
     achievements: ['Double Grand Slam winner', '5 Olympic Gold Medals'],
     skills: ['Forehand Loop', 'Footwork', 'Serve'],
+    recruitmentInfo: "Contact: ma.long@example.com",
   },
   {
     id: '12',
@@ -180,6 +197,7 @@ const mockAthletes: Athlete[] = [
     achievements: ['4x World Champion', '2x Mid-Season Invitational Champion'],
     skills: ['Mechanical Skill', 'Game Knowledge', 'Team Leadership'],
     currentClub: 'T1',
+    recruitmentInfo: "Contact: faker@example.com",
   },
   {
     id: '13',
@@ -192,6 +210,7 @@ const mockAthletes: Athlete[] = [
     bio: 'One of the greatest golfers of all time, revolutionizing the sport.',
     achievements: ['15 Major Championships', '82 PGA Tour Wins'],
     skills: ['Driving', 'Iron Play', 'Putting'],
+    recruitmentInfo: "Contact: tiger.woods@example.com",
   },
   {
     id: '14',
@@ -204,6 +223,7 @@ const mockAthletes: Athlete[] = [
     bio: 'The most decorated American gymnast, known for performing incredibly difficult skills.',
     achievements: ['7 Olympic Medals (4 gold)', 'Most World Championship medals (25)'],
     skills: ['Vault', 'Floor Exercise', 'Balance Beam'],
+    recruitmentInfo: "Contact: simone.biles@example.com",
   },
   {
     id: '15',
@@ -217,6 +237,7 @@ const mockAthletes: Athlete[] = [
     achievements: ['2x Tour de France Winner', 'Liège–Bastogne–Liège Winner'],
     skills: ['Climbing', 'Time Trialing', 'Grand Tour Racing'],
     currentClub: 'UAE Team Emirates',
+    recruitmentInfo: "Contact: tadej.pogacar@example.com",
   },
   {
     id: '16',
@@ -229,6 +250,7 @@ const mockAthletes: Athlete[] = [
     bio: 'A Japanese karateka who competes in the kumite category. He is a two-time world champion.',
     achievements: ['2x World Champion', 'Asian Games Gold Medal'],
     skills: ['Speed', 'Timing', 'Gyaku-zuki'],
+    recruitmentInfo: "Contact: ryutaro.araga@example.com",
   },
 ];
 
