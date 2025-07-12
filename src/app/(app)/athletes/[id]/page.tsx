@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useParams } from 'next/navigation';
 import type { Athlete, Experience } from "@/types";
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import Image from "next/image";
@@ -64,15 +65,17 @@ const mockAthletes: Athlete[] = [
   },
 ];
 
-export default function AthleteProfilePage({ params }: { params: { id: string } }) {
+export default function AthleteProfilePage() {
   const { toast } = useToast();
+  const params = useParams();
   const [athlete, setAthlete] = useState<Athlete | null>(null);
   const [summary, setSummary] = useState<AthleteProfileSummaryOutput | null>(null);
   const [isLoadingSummary, setIsLoadingSummary] = useState(false);
   
   useEffect(() => {
-    if (params.id) {
-        const foundAthlete = mockAthletes.find(a => a.id === params.id) || mockAthletes[0]; // Fallback to first athlete if ID not found
+    const athleteId = params.id as string;
+    if (athleteId) {
+        const foundAthlete = mockAthletes.find(a => a.id === athleteId) || mockAthletes[0]; // Fallback to first athlete if ID not found
         setAthlete(foundAthlete);
     }
   }, [params]);
@@ -95,7 +98,7 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
       };
       const result = await athleteProfileSummary(input);
       setSummary(result);
-    } catch (error) {
+    } catch (error) => {
       console.error("Error generating summary:", error);
       toast({
         variant: "destructive",
