@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle, Download, Star, PlusCircle, UserX } from "lucide-react";
+import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle, Download, Star, PlusCircle, UserX, CheckCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -43,6 +43,10 @@ const mockAthletes: Athlete[] = [
     currentClub: "New York Nets", 
     previousExperience: [{ team: "Duke Blue Devils", period: "2020-2022", achievements: ["NCAA Champion 2022"] }, { team: "High School Eagles", period: "2016-2020" }],
     academicBackground: [{ institution: "Duke University", degree: "B.A. in Sports Management", period: "2018-2022" }],
+    certificates: [
+        { name: "Certified Strength and Conditioning Specialist", issuingBody: "NSCA", verified: true },
+        { name: "First Aid & CPR", issuingBody: "Red Cross", verified: true },
+    ],
     media: [
         { type: 'video', url: '#', title: 'Season Highlights 2023', thumbnailUrl: 'https://placehold.co/400x225.png?v=1' },
         { type: 'video', url: '#', title: 'Defensive Plays Compilation', thumbnailUrl: 'https://placehold.co/400x225.png?v=2' },
@@ -127,6 +131,7 @@ const mockAthletes: Athlete[] = [
     bio: 'A trailblazer for Indian badminton, she is a former world number 1 and Olympic medalist.',
     achievements: ['Olympic Bronze Medal', 'Commonwealth Games Gold'],
     skills: ['Net Play', 'Smash', 'Court Coverage'],
+    currentClub: 'Pullela Gopichand Badminton Academy',
   },
   {
     id: '7',
@@ -528,7 +533,7 @@ export default function AthleteProfilePage() {
                             </div>
                         )}
                         {athlete.academicBackground && athlete.academicBackground.length > 0 && (
-                            <div>
+                             <div className="mb-6">
                             <h3 className="font-semibold text-lg mb-2 flex items-center">
                                 <GraduationCap className="w-5 h-5 mr-2 text-accent"/>
                                 Academic Background
@@ -543,6 +548,23 @@ export default function AthleteProfilePage() {
                                 </li>
                                 ))}
                             </ul>
+                            </div>
+                        )}
+                        {athlete.certificates && athlete.certificates.length > 0 && (
+                            <div>
+                                <h3 className="font-semibold text-lg mb-2 flex items-center">
+                                    <CheckCircle className="w-5 h-5 mr-2 text-accent"/>
+                                    Certifications
+                                </h3>
+                                <ul className="space-y-2">
+                                    {athlete.certificates.map((cert, index) => (
+                                        <li key={index} className="flex items-center gap-2 text-sm">
+                                            {cert.verified ? <CheckCircle className="w-4 h-4 text-green-500" /> : <div className="w-4 h-4" />}
+                                            <span className="font-medium">{cert.name}</span>
+                                            <span className="text-muted-foreground">- {cert.issuingBody}</span>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         )}
                         </CardContent>
@@ -672,5 +694,3 @@ export default function AthleteProfilePage() {
     </div>
   );
 }
-
-    

@@ -6,7 +6,7 @@ import type { Athlete } from '@/types';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode as QrCodeIcon, Ruler, Weight, Calendar } from 'lucide-react';
+import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode as QrCodeIcon, Ruler, Weight, Calendar, CheckCircle } from 'lucide-react';
 import QRCode from "react-qr-code";
 import { cn } from '@/lib/utils';
 
@@ -122,6 +122,21 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                             {athlete.achievements?.map(ach => <li key={ach}>{ach}</li>)}
                         </ul>
                     </ResumeSection>
+                    {athlete.certificates && athlete.certificates.length > 0 && (
+                        <ResumeSection title="Certifications" icon={CheckCircle} className="mb-0">
+                            <ul className="space-y-2">
+                                {athlete.certificates.map((cert, index) => (
+                                    <li key={index} className="flex items-start gap-2">
+                                        <CheckCircle className={`w-4 h-4 mt-0.5 shrink-0 ${cert.verified ? 'text-green-500' : 'text-muted-foreground'}`} />
+                                        <div>
+                                            <p className="font-semibold leading-tight">{cert.name}</p>
+                                            <p className="text-xs text-muted-foreground">{cert.issuingBody}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </ResumeSection>
+                    )}
                     <ResumeSection title="Physical Attributes" icon={User} className="mb-0">
                         <div className="grid grid-cols-2 gap-4">
                             {athlete.physicalStats?.height && 

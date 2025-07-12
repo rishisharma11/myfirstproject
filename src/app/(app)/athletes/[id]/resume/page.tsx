@@ -35,6 +35,10 @@ const mockAthletes: Athlete[] = [
     currentClub: "New York Nets", 
     previousExperience: [{ team: "Duke Blue Devils", period: "2020-2022", achievements: ["NCAA Champion 2022"] }, { team: "High School Eagles", period: "2016-2020" }],
     academicBackground: [{ institution: "Duke University", degree: "B.A. in Sports Management", period: "2018-2022" }],
+    certificates: [
+        { name: "Certified Strength and Conditioning Specialist", issuingBody: "NSCA", verified: true },
+        { name: "First Aid & CPR", issuingBody: "Red Cross", verified: true },
+    ],
     media: [
         { type: 'video', url: '#', title: 'Season Highlights 2023', thumbnailUrl: 'https://placehold.co/400x225.png?v=1' },
         { type: 'video', url: '#', title: 'Defensive Plays Compilation', thumbnailUrl: 'https://placehold.co/400x225.png?v=2' },

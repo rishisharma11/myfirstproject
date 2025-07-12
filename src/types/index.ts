@@ -141,9 +141,26 @@ export interface Product {
   aiHint?: string;
   rating?: number;
   reviewCount?: number;
+  creditPointOffer?: {
+    pointsRequired: number;
+    discountPercentage: number;
+  };
 }
 
-export type CartItem = Product & { quantity: number };
+export interface Order {
+  id: string;
+  date: Date;
+  items: {
+    id: string;
+    name: string;
+    quantity: number;
+    price: number;
+    imageUrl: string;
+  }[];
+  total: number;
+  status: 'Processing' | 'Shipped' | 'Delivered';
+  estimatedDelivery: Date;
+}
 
 export interface Trial {
   id: string;
@@ -178,4 +195,114 @@ export interface Sponsorship {
   sports: string[];
   region: string;
   url: string;
+}
+
+export interface Scholarship {
+  id: string;
+  title: string;
+  provider: string;
+  amount: number;
+  description: string;
+  eligibility: string[];
+  sports: string[];
+  region: string;
+  url: string;
+  type: 'Athletic' | 'Academic' | 'Community';
+}
+
+export interface LearningResource {
+  id: string;
+  title: string;
+  description: string;
+  type: 'Webinar' | 'Article' | 'Course' | 'Tutorial';
+  category: string;
+  author: string;
+  imageUrl: string;
+  aiHint?: string;
+  url: string;
+  duration?: number;
+}
+
+export interface Heatmap {
+  id: string;
+  label: string;
+  imageUrl: string;
+  aiHint?: string;
+}
+
+export interface PlayerWeight {
+  name: string;
+  value: number;
+  fill: string;
+}
+
+export interface ScoringEfficiency {
+  goals: number;
+  segments: number;
+  goalRate: string;
+}
+
+export interface PlayerPosition {
+    id: number;
+    x: number;
+    y: number;
+}
+
+export interface MatchReplayFrame {
+    timestamp: number;
+    players: PlayerPosition[];
+}
+
+export interface MatchReplayData {
+    id: string;
+    totalDuration: number;
+    frames: MatchReplayFrame[];
+}
+
+export interface PitchData {
+  players: PlayerPosition[];
+  connections: { from: number; to: number }[];
+}
+
+export interface PlayerAnalyticsData {
+  id: string;
+  name: string;
+  position: string;
+  imageUrl: string;
+  totalDistance: number;
+  maxSpeed: number;
+  sprints: number;
+  passAccuracy: number;
+  steps?: number;
+  bpm?: number;
+  kcal?: number;
+  tackles?: number;
+  fouls?: number;
+}
+
+
+export interface TacticalPattern {
+  id: string;
+  name: string;
+  pitchData: PitchData;
+  playerWeights: PlayerWeight[];
+  scoringEfficiency: ScoringEfficiency;
+  spatialDistributionHeatmaps: Heatmap[];
+  playerAnalytics: PlayerAnalyticsData[];
+  matchReplay?: MatchReplayData;
+}
+
+export interface TeamTactics {
+  id: string;
+  name: string;
+  patterns: TacticalPattern[];
+}
+
+export interface Match {
+  id: string;
+  title: string;
+  league: string;
+  date: Date;
+  homeTeamTactics: TeamTactics;
+  awayTeamTactics: TeamTactics;
 }
