@@ -2,6 +2,16 @@
 
 import type { LucideIcon } from 'lucide-react';
 
+export type UserRole = 
+  | 'Athlete'
+  | 'Coach / Trainer'
+  | 'Scout / Agent'
+  | 'Team Manager / Recruiter'
+  | 'Medical Staff / Sports Scientist'
+  | 'Academy / Club'
+  | 'Sponsor / Brand'
+  | 'Fan';
+
 export interface Experience {
   team: string;
   period: string;
@@ -11,6 +21,7 @@ export interface Experience {
 export interface Athlete {
   id: string;
   name: string;
+  role?: UserRole; // Role can be optional for general athlete profiles
   sport: string;
   profilePictureUrl: string;
   location: string;

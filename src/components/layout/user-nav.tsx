@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -31,6 +32,9 @@ export function UserNav() {
             <p className="text-sm font-medium leading-none">SpotIn User</p>
             <p className="text-xs leading-none text-muted-foreground">
               user@example.com
+            </p>
+            <p className="text-xs leading-none text-accent font-medium pt-1">
+              Athlete
             </p>
           </div>
         </DropdownMenuLabel>

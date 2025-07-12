@@ -18,6 +18,7 @@ import { PostCard } from '@/components/newsfeed/news-card';
 const mockUserAsAthlete: Athlete = {
   id: "user-01",
   name: "SpotIn User",
+  role: "Athlete",
   sport: "Decathlon",
   profilePictureUrl: "https://placehold.co/100x100.png",
   location: "Cyberspace",
