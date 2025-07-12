@@ -6,10 +6,11 @@ import { useParams } from 'next/navigation';
 import type { Athlete, Experience, MediaItem } from "@/types";
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import Image from "next/image";
+import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle } from "lucide-react";
+import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -176,7 +177,13 @@ export default function AthleteProfilePage() {
                 <MapPin className="w-4 h-4 mr-1.5" /> {athlete.location}
               </p>
             </div>
-            <div className="mt-4 md:mt-0">
+            <div className="mt-4 md:mt-0 flex flex-col sm:flex-row gap-2">
+               <Button asChild variant="outline">
+                <Link href={`/athletes/${athlete.id}/resume`}>
+                  <Download className="mr-2 h-4 w-4" />
+                  Download Resume
+                </Link>
+              </Button>
               <Button onClick={handleGenerateSummary} disabled={isLoadingSummary}>
                 {isLoadingSummary ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
