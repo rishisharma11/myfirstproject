@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -11,36 +12,55 @@ import { Card, CardContent } from '@/components/ui/card';
 
 // Mock data for athletes
 const mockAthletes: Athlete[] = [
-  { id: "1", name: "Alex Johnson", sport: "Basketball", profilePictureUrl: "https://placehold.co/400x300.png?a=1", location: "New York, USA", keyStats: [{ label: "Points/Game", value: 25.5 }] },
-  { id: "2", name: "Maria Rodriguez", sport: "Soccer", profilePictureUrl: "https://placehold.co/400x300.png?a=2", location: "Madrid, Spain", keyStats: [{ label: "Goals", value: 18 }] },
-  { id: "3", name: "Kenji Tanaka", sport: "Swimming", profilePictureUrl: "https://placehold.co/400x300.png?a=3", location: "Tokyo, Japan", keyStats: [{ label: "100m Freestyle", value: "48.5s" }] },
-  { id: "4", name: "Chloe Dubois", sport: "Tennis", profilePictureUrl: "https://placehold.co/400x300.png?a=4", location: "Paris, France", keyStats: [{ label: "WTA Ranking", value: 32 }] },
-  { id: "5", name: "David Miller", sport: "American Football", profilePictureUrl: "https://placehold.co/400x300.png?a=5", location: "Texas, USA", keyStats: [{ label: "Passing Yards", value: 3200 }] },
-  { id: "6", name: "Aisha Khan", sport: "Cricket", profilePictureUrl: "https://placehold.co/400x300.png?a=6", location: "Mumbai, India", keyStats: [{ label: "Batting Avg", value: 45.7 }] },
+  { id: "1", name: "Alex Johnson", sport: "Basketball", position: "Point Guard", profilePictureUrl: "https://placehold.co/400x300.png?a=1", location: "New York, USA", keyStats: [{ label: "Points/Game", value: 25.5 }] },
+  { id: "2", name: "Maria Rodriguez", sport: "Soccer", position: "Striker", profilePictureUrl: "https://placehold.co/400x300.png?a=2", location: "Madrid, Spain", keyStats: [{ label: "Goals", value: 18 }] },
+  { id: "3", name: "Kenji Tanaka", sport: "Swimming", position: "Freestyle", profilePictureUrl: "https://placehold.co/400x300.png?a=3", location: "Tokyo, Japan", keyStats: [{ label: "100m Freestyle", value: "48.5s" }] },
+  { id: "4", name: "Chloe Dubois", sport: "Tennis", position: "Right-handed", profilePictureUrl: "https://placehold.co/400x300.png?a=4", location: "Paris, France", keyStats: [{ label: "WTA Ranking", value: 32 }] },
+  { id: "5", name: "David Miller", sport: "American Football", position: "Quarterback", profilePictureUrl: "https://placehold.co/400x300.png?a=5", location: "Texas, USA", keyStats: [{ label: "Passing Yards", value: 3200 }] },
+  { id: "6", name: "Aisha Khan", sport: "Cricket", position: "Batsman", profilePictureUrl: "https://placehold.co/400x300.png?a=6", location: "Mumbai, India", keyStats: [{ label: "Batting Avg", value: 45.7 }] },
 ];
 
 const sports = ["All", "Basketball", "Soccer", "Swimming", "Tennis", "American Football", "Cricket"];
 const locations = ["All", "New York, USA", "Madrid, Spain", "Tokyo, Japan", "Paris, France", "Texas, USA", "Mumbai, India"];
+const positionsBySport: Record<string, string[]> = {
+  All: [],
+  Basketball: ["All", "Point Guard", "Shooting Guard", "Center"],
+  Soccer: ["All", "Striker", "Midfielder", "Defender", "Goalkeeper"],
+  "American Football": ["All", "Quarterback", "Wide Receiver", "Running Back"],
+  Cricket: ["All", "Batsman", "Bowler", "All-rounder"],
+  Tennis: ["All", "Right-handed", "Left-handed"],
+  Swimming: ["All", "Freestyle", "Breaststroke", "Butterfly"],
+};
 
 
 export default function AthleteDiscoveryPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSport, setSelectedSport] = useState("All");
   const [selectedLocation, setSelectedLocation] = useState("All");
+  const [selectedPosition, setSelectedPosition] = useState("All");
+
+  const handleSportChange = (sport: string) => {
+    setSelectedSport(sport);
+    setSelectedPosition("All"); // Reset position when sport changes
+  };
 
   const filteredAthletes = useMemo(() => {
     return mockAthletes.filter(athlete =>
       athlete.name.toLowerCase().includes(searchTerm.toLowerCase()) &&
       (selectedSport === "All" || athlete.sport === selectedSport) &&
-      (selectedLocation === "All" || athlete.location === selectedLocation)
+      (selectedLocation === "All" || athlete.location === selectedLocation) &&
+      (selectedPosition === "All" || athlete.position === selectedPosition)
     );
-  }, [searchTerm, selectedSport, selectedLocation]);
+  }, [searchTerm, selectedSport, selectedLocation, selectedPosition]);
 
   const resetFilters = () => {
     setSearchTerm("");
     setSelectedSport("All");
     setSelectedLocation("All");
+    setSelectedPosition("All");
   };
+
+  const availablePositions = positionsBySport[selectedSport] || [];
 
   return (
     <div className="space-y-8">
@@ -50,7 +70,7 @@ export default function AthleteDiscoveryPage() {
         
         <Card className="p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-4">
               <label htmlFor="search-athlete" className="block text-sm font-medium text-foreground mb-1">Search by Name</label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
@@ -66,12 +86,23 @@ export default function AthleteDiscoveryPage() {
             </div>
             <div>
               <label htmlFor="filter-sport" className="block text-sm font-medium text-foreground mb-1">Sport</label>
-              <Select value={selectedSport} onValueChange={setSelectedSport}>
+              <Select value={selectedSport} onValueChange={handleSportChange}>
                 <SelectTrigger id="filter-sport">
                   <SelectValue placeholder="Select sport" />
                 </SelectTrigger>
                 <SelectContent>
                   {sports.map(sport => <SelectItem key={sport} value={sport}>{sport}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+             <div>
+              <label htmlFor="filter-position" className="block text-sm font-medium text-foreground mb-1">Position</label>
+              <Select value={selectedPosition} onValueChange={setSelectedPosition} disabled={availablePositions.length === 0}>
+                <SelectTrigger id="filter-position">
+                  <SelectValue placeholder="Select position" />
+                </SelectTrigger>
+                <SelectContent>
+                  {availablePositions.map(position => <SelectItem key={position} value={position}>{position}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
@@ -86,8 +117,8 @@ export default function AthleteDiscoveryPage() {
                 </SelectContent>
               </Select>
             </div>
-             {(searchTerm || selectedSport !== "All" || selectedLocation !== "All") && (
-                <Button onClick={resetFilters} variant="outline" className="w-full lg:w-auto">
+             {(searchTerm || selectedSport !== "All" || selectedLocation !== "All" || selectedPosition !== "All") && (
+                <Button onClick={resetFilters} variant="outline" className="w-full">
                   <XIcon className="mr-2 h-4 w-4" /> Reset Filters
                 </Button>
               )}
