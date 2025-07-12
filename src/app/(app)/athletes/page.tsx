@@ -9,26 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from '@/components/ui/button';
 import { Search, SlidersHorizontal, XIcon } from "lucide-react";
 import { Card, CardContent } from '@/components/ui/card';
+import { mockAthletes } from '@/lib/mock-data';
 
-// Mock data for athletes
-const mockAthletes: Athlete[] = [
-  { id: "1", name: "Alex Johnson", sport: "Basketball", position: "Point Guard", profilePictureUrl: "https://placehold.co/400x300.png?a=1", location: "New York, USA", keyStats: [{ label: "Points/Game", value: 25.5 }] },
-  { id: "2", name: "Maria Rodriguez", sport: "Soccer", position: "Striker", profilePictureUrl: "https://placehold.co/400x300.png?a=2", location: "Madrid, Spain", keyStats: [{ label: "Goals", value: 18 }] },
-  { id: "3", name: "Virat Kohli", sport: "Cricket", position: "Batsman", profilePictureUrl: "https://placehold.co/400x300.png?a=11", location: "Delhi, India", keyStats: [{ label: "Batting Avg", value: 59.3 }] },
-  { id: "4", name: "Serena Williams", sport: "Tennis", position: "Right-handed", profilePictureUrl: "https://placehold.co/400x300.png?a=12", location: "Florida, USA", keyStats: [{ label: "Grand Slams", value: 23 }] },
-  { id: "5", name: "Usain Bolt", sport: "Athletics", position: "Sprinter", profilePictureUrl: "https://placehold.co/400x300.png?a=13", location: "Kingston, Jamaica", keyStats: [{ label: "100m Record", value: "9.58s" }] },
-  { id: "6", name: "Saina Nehwal", sport: "Badminton", position: "Right-handed", profilePictureUrl: "https://placehold.co/400x300.png?a=14", location: "Hyderabad, India", keyStats: [{ label: "Career Titles", value: 24 }] },
-  { id: "7", name: "Zhu Ting", sport: "Volleyball", position: "Outside Hitter", profilePictureUrl: "https://placehold.co/400x300.png?a=15", location: "Henan, China", keyStats: [{ label: "Spike Height", value: "3.30m" }] },
-  { id: "8", name: "Michael Phelps", sport: "Swimming", position: "All-rounder", profilePictureUrl: "https://placehold.co/400x300.png?a=16", location: "Baltimore, USA", keyStats: [{ label: "Olympic Medals", value: 28 }] },
-  { id: "9", name: "Bajrang Punia", sport: "Wrestling", position: "65kg Freestyle", profilePictureUrl: "https://placehold.co/400x300.png?a=17", location: "Haryana, India", keyStats: [{ label: "World Rank", value: 1 }] },
-  { id: "10", name: "Conor McGregor", sport: "MMA", position: "Lightweight", profilePictureUrl: "https://placehold.co/400x300.png?a=18", location: "Dublin, Ireland", keyStats: [{ label: "Knockouts", value: 19 }] },
-  { id: "11", name: "Ma Long", sport: "Table Tennis", position: "Right-handed", profilePictureUrl: "https://placehold.co/400x300.png?a=19", location: "Anshan, China", keyStats: [{ label: "Olympic Golds", value: 5 }] },
-  { id: "12", name: "Faker", sport: "Esports", position: "Mid Laner", profilePictureUrl: "https://placehold.co/400x300.png?a=20", location: "Seoul, South Korea", keyStats: [{ label: "World Titles", value: 4 }] },
-  { id: "13", name: "Tiger Woods", sport: "Golf", position: "Pro Golfer", profilePictureUrl: "https://placehold.co/400x300.png?a=21", location: "Florida, USA", keyStats: [{ label: "Major Wins", value: 15 }] },
-  { id: "14", name: "Simone Biles", sport: "Gymnastics", position: "All-around", profilePictureUrl: "https://placehold.co/400x300.png?a=22", location: "Texas, USA", keyStats: [{ label: "Olympic Medals", value: 7 }] },
-  { id: "15", name: "Tadej Pogačar", sport: "Cycling", position: "Road Racer", profilePictureUrl: "https://placehold.co/400x300.png?a=23", location: "Klanec, Slovenia", keyStats: [{ label: "Tour de France Wins", value: 2 }] },
-  { id: "16", name: "Ryutaro Araga", sport: "Karate", position: "Kumite", profilePictureUrl: "https://placehold.co/400x300.png?a=24", location: "Kyoto, Japan", keyStats: [{ label: "World Titles", value: 2 }] },
-];
 
 const sports = ["All", ...new Set(mockAthletes.map(a => a.sport))];
 const locations = ["All", ...new Set(mockAthletes.map(a => a.location))];
