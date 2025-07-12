@@ -2,6 +2,7 @@
 
 
 
+
 import type { LucideIcon } from 'lucide-react';
 
 export type UserRole = 
@@ -322,4 +323,17 @@ export interface Match {
   date: Date;
   homeTeamTactics: TeamTactics;
   awayTeamTactics: TeamTactics;
+}
+
+export interface LearningResource {
+  id: string;
+  title: string;
+  description: string;
+  type: 'Webinar' | 'Tutorial' | 'Article' | 'Course';
+  category: 'Performance' | 'Branding' | 'Fitness' | 'Career' | 'Mental Wellness';
+  author: string;
+  imageUrl: string;
+  url: string;
+  aiHint?: string;
+  duration?: number; // in minutes
 }
