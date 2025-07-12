@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { User, BarChart3, Calendar, Compass, Sparkles, Newspaper } from 'lucide-react';
+import { User, BarChart3, Calendar, Compass, Sparkles, Newspaper, UserPlus, Briefcase, Network as NetworkIcon } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { format } from 'date-fns';
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
@@ -48,6 +48,12 @@ const allMockPosts: Post[] = [
 const mockUpcomingEvents: CalendarEvent[] = [
   { id: "1", title: "Morning Practice Session", date: new Date(2024, 7, 15, 9, 0, 0), description: "Focus on drills and team strategy.", type: "practice" },
   { id: "2", title: "Game vs. Rivals", date: new Date(2024, 7, 17, 15, 0, 0), description: "Championship qualifying match.", type: "game" },
+];
+
+const mockRecommendations = [
+  { type: 'athlete', name: 'Maria Rodriguez', description: 'Top-ranked striker in your region.', href: '/athletes/2', icon: UserPlus },
+  { type: 'coach', name: 'Coach Ava Johnson', description: 'Specializes in strength & conditioning for your sport.', href: '/network', icon: NetworkIcon },
+  { type: 'opportunity', name: 'Pro Basketball Player', description: 'New York Nets are hiring for your position.', href: '/recruitment', icon: Briefcase },
 ];
 
 
@@ -137,7 +143,34 @@ export default function DashboardPage() {
             </section>
         </div>
         <div className="lg:col-span-1 space-y-8 sticky top-24">
-            {/* Quick Stats */}
+            {/* Recommendations */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-headline text-xl flex items-center gap-2">
+                  <Sparkles className="text-primary"/>Recommended For You
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-4">
+                  {mockRecommendations.map(rec => (
+                    <li key={rec.name} className="flex items-start gap-4">
+                      <div className="bg-accent/20 p-2 rounded-full">
+                         <rec.icon className="w-5 h-5 text-accent" />
+                      </div>
+                      <div className="flex-1">
+                          <p className="font-semibold">{rec.name}</p>
+                          <p className="text-sm text-muted-foreground">{rec.description}</p>
+                      </div>
+                      <Button asChild size="sm" variant="outline">
+                        <Link href={rec.href}>View</Link>
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Key Stats */}
             <Card>
             <CardHeader>
                 <CardTitle className="font-headline text-xl flex items-center gap-2"><BarChart3 className="text-primary"/>Key Stats</CardTitle>
