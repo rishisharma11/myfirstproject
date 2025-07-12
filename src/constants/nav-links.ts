@@ -28,6 +28,12 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname.startsWith('/community'),
   },
   {
+    href: '/leaderboards',
+    label: 'Leaderboards',
+    icon: TrendingUp,
+    isActive: (pathname) => pathname.startsWith('/leaderboards'),
+  },
+  {
     href: '/athletes',
     label: 'Athlete Profiles',
     icon: Users,
