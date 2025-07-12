@@ -49,7 +49,7 @@ export default function CoachNetworkPage() {
             <Network className="w-10 h-10 mr-3" />
             Coach & Mentor Network
         </h1>
-        <p className="text-muted-foreground mb-6">Find experienced professionals to elevate your game.</p>
+        <p className="text-muted-foreground mb-6">Find experienced professionals and mentors to elevate your game.</p>
         
         <Card className="p-6 mb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
