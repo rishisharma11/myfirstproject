@@ -1,3 +1,4 @@
+
 import type { NavLink } from '@/types';
 import { LayoutDashboard, Users, User, HeartPulse, Briefcase, ClipboardList, Store, CalendarDays, Network, Handshake, Trophy, Newspaper, GraduationCap, Package, Settings, LayoutGrid, Compass, TrendingUp, Home } from 'lucide-react';
 
@@ -34,8 +35,8 @@ export const navLinks: NavLink[] = [
   },
   {
     href: '/performance',
-    label: 'Performance & Analytics',
-    icon: TrendingUp,
+    label: 'Performance & Wellness',
+    icon: HeartPulse,
     isActive: (pathname) => pathname === '/performance',
   },
   {
@@ -99,3 +100,5 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname.startsWith('/settings'),
   }
 ];
+
+    

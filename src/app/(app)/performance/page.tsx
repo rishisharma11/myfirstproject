@@ -121,7 +121,7 @@ export default function PerformancePage() {
       setUploadedFiles(prev => [...prev, ...newFiles]);
       toast({
         title: "File(s) Uploaded",
-        description: `${newFiles.length} report(s) have been added.`,
+        description: `${newFiles.length} document(s) have been added.`,
       });
     }
   };
@@ -167,9 +167,9 @@ export default function PerformancePage() {
     <div className="space-y-8">
       <section>
         <h1 className="font-headline text-4xl font-bold mb-2 text-primary flex items-center">
-          <TrendingUp className="w-10 h-10 mr-3" /> Performance & Analytics
+          <HeartPulse className="w-10 h-10 mr-3" /> Performance & Wellness
         </h1>
-        <p className="text-muted-foreground mb-6">Track match stats, log workouts, and analyze your progress.</p>
+        <p className="text-muted-foreground mb-6">Track workouts, log match stats, and manage your health records.</p>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -177,7 +177,7 @@ export default function PerformancePage() {
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="font-headline text-2xl flex items-center">
-              <PlusCircle className="w-7 h-7 mr-2 text-accent" /> Log Game or Match
+              <BarChart3 className="w-7 h-7 mr-2 text-accent" /> Log Game or Match
             </CardTitle>
             <CardDescription>Record your performance in competitive events.</CardDescription>
           </CardHeader>
@@ -241,7 +241,7 @@ export default function PerformancePage() {
         <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="font-headline text-2xl flex items-center">
-              <HeartPulse className="w-7 h-7 mr-2 text-accent" /> Log Training & Activity
+              <TrendingUp className="w-7 h-7 mr-2 text-accent" /> Log Training & Activity
             </CardTitle>
             <CardDescription>Record your workouts and physical activities here.</CardDescription>
           </CardHeader>
@@ -336,9 +336,9 @@ export default function PerformancePage() {
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline text-2xl flex items-center">
-            <Upload className="w-7 h-7 mr-2 text-accent" /> Upload Performance Reports
+            <Upload className="w-7 h-7 mr-2 text-accent" /> Upload Medical & Performance Records
           </CardTitle>
-          <CardDescription>Store coach feedback, analysis files, or video clips.</CardDescription>
+          <CardDescription>Store coach feedback, medical reports, physio notes, or analysis files.</CardDescription>
         </CardHeader>
         <CardContent>
             <div className="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed rounded-lg">
