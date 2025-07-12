@@ -266,9 +266,9 @@ export default function TacticsPage() {
       <section>
         <h1 className="font-headline text-4xl font-bold mb-2 text-primary flex items-center">
             <LayoutGrid className="w-10 h-10 mr-3" />
-            Soccer Tactic Analysis
+            Intelligent Performance Tracking
         </h1>
-        <p className="text-muted-foreground mb-6">Visualize tactical patterns, player analytics, and match data.</p>
+        <p className="text-muted-foreground mb-6">Visualize tactical patterns, player analytics, and match data with AI-driven video analysis.</p>
       </section>
 
       <div className="flex flex-col md:flex-row gap-8">
@@ -458,5 +458,3 @@ export default function TacticsPage() {
     </div>
   );
 }
-
-    

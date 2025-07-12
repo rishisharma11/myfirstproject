@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -23,6 +24,8 @@ const metrics = [
   { value: 'passAccuracy', label: 'Pass Accuracy (%)' },
   { value: 'tackles', label: 'Tackles' },
   { value: 'fouls', label: 'Fouls' },
+  { value: 'steps', label: 'Total Steps' },
+  { value: 'kcal', label: 'Calories Burned (kcal)' },
 ] as const;
 
 type MetricKey = typeof metrics[number]['value'];
@@ -96,5 +99,3 @@ export default function PlayerComparisonChart({ data }: PlayerComparisonChartPro
     </Card>
   );
 }
-
-    

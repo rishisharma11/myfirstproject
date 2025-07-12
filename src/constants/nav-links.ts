@@ -65,7 +65,7 @@ export const navLinks: NavLink[] = [
   },
   {
     href: '/tactics',
-    label: 'Tactical Analysis',
+    label: 'Performance Tracking',
     icon: LayoutGrid,
     isActive: (pathname) => pathname.startsWith('/tactics'),
   },
@@ -106,5 +106,3 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname.startsWith('/settings'),
   }
 ];
-
-    
