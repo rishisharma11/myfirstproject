@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -74,7 +75,7 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
         const foundAthlete = mockAthletes.find(a => a.id === params.id) || mockAthletes[0]; // Fallback to first athlete if ID not found
         setAthlete(foundAthlete);
     }
-  }, [params.id]);
+  }, [params]);
 
   const handleGenerateSummary = async () => {
     if (!athlete) return;
