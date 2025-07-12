@@ -3,13 +3,13 @@
 
 import { useState, useEffect } from "react";
 import { useParams } from 'next/navigation';
-import type { Athlete, Experience } from "@/types";
+import type { Athlete, Experience, MediaItem } from "@/types";
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar } from "lucide-react";
+import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -39,7 +39,8 @@ const mockAthletes: Athlete[] = [
     academicBackground: [{ institution: "Duke University", degree: "B.A. in Sports Management", period: "2018-2022" }],
     media: [
         { type: 'video', url: '#', title: 'Season Highlights 2023', thumbnailUrl: 'https://placehold.co/400x225.png?v=1' },
-        { type: 'video', url: '#', title: 'Defensive Plays Compilation', thumbnailUrl: 'https://placehold.co/400x225.png?v=2' }
+        { type: 'video', url: '#', title: 'Defensive Plays Compilation', thumbnailUrl: 'https://placehold.co/400x225.png?v=2' },
+        { type: 'image', url: '#', title: 'Championship Winning Shot', thumbnailUrl: 'https://placehold.co/400x225.png?i=1' }
     ],
     languages: ["English", "Spanish"]
   },
@@ -64,6 +65,33 @@ const mockAthletes: Athlete[] = [
     previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }] 
   },
 ];
+
+const MediaCard = ({ mediaItem }: { mediaItem: MediaItem }) => (
+    <a href={mediaItem.url} target="_blank" rel="noopener noreferrer" className="block group">
+        <Card className="overflow-hidden h-full">
+            <CardContent className="p-0">
+                <div className="relative aspect-video">
+                    <Image
+                        src={mediaItem.thumbnailUrl || mediaItem.url}
+                        alt={mediaItem.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        data-ai-hint={mediaItem.type === 'video' ? 'video thumbnail' : 'action shot'}
+                    />
+                    {mediaItem.type === 'video' && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                            <PlayCircle className="w-12 h-12 text-white/80 group-hover:text-white transition-colors" />
+                        </div>
+                    )}
+                </div>
+                <div className="p-3">
+                    <p className="font-medium text-sm truncate group-hover:text-primary transition-colors">{mediaItem.title}</p>
+                </div>
+            </CardContent>
+        </Card>
+    </a>
+);
+
 
 export default function AthleteProfilePage() {
   const { toast } = useToast();
@@ -194,120 +222,140 @@ export default function AthleteProfilePage() {
         </TabsList>
 
         <TabsContent value="overview">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Biography</CardTitle>
-            </CardHeader>
-            <CardContent className="text-foreground/90 space-y-4">
-              <p>{athlete.bio || "No biography available."}</p>
-              {athlete.skills && athlete.skills.length > 0 && (
-                <div>
-                  <h3 className="font-semibold text-lg mb-2 flex items-center"><Zap className="w-5 h-5 mr-2 text-primary"/>Key Skills</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {athlete.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
-                  </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+            <div className="space-y-6">
+                <Card>
+                    <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Biography</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-foreground/90 space-y-4">
+                    <p>{athlete.bio || "No biography available."}</p>
+                    {athlete.skills && athlete.skills.length > 0 && (
+                        <div>
+                        <h3 className="font-semibold text-lg mb-2 flex items-center"><Zap className="w-5 h-5 mr-2 text-primary"/>Key Skills</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {athlete.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+                        </div>
+                        </div>
+                    )}
+                    </CardContent>
+                </Card>
 
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Physical Attributes</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                    {athlete.physicalStats?.height && (
-                        <div>
-                            <Ruler className="w-8 h-8 mx-auto text-primary mb-2" />
-                            <p className="font-semibold text-lg">{athlete.physicalStats.height}</p>
-                            <p className="text-sm text-muted-foreground">Height</p>
+                <Card>
+                    <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Physical Attributes</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                            {athlete.physicalStats?.height && (
+                                <div>
+                                    <Ruler className="w-8 h-8 mx-auto text-primary mb-2" />
+                                    <p className="font-semibold text-lg">{athlete.physicalStats.height}</p>
+                                    <p className="text-sm text-muted-foreground">Height</p>
+                                </div>
+                            )}
+                            {athlete.physicalStats?.weight && (
+                                <div>
+                                    <Weight className="w-8 h-8 mx-auto text-primary mb-2" />
+                                    <p className="font-semibold text-lg">{athlete.physicalStats.weight}</p>
+                                    <p className="text-sm text-muted-foreground">Weight</p>
+                                </div>
+                            )}
+                            {athlete.dominantHandOrFoot && (
+                                <div>
+                                <Zap className="w-8 h-8 mx-auto text-primary mb-2" />
+                                <p className="font-semibold text-lg">{athlete.dominantHandOrFoot}</p>
+                                <p className="text-sm text-muted-foreground">Dominant</p>
+                                </div>
+                            )}
+                            {athlete.age && (
+                                <div>
+                                <Calendar className="w-8 h-8 mx-auto text-primary mb-2" />
+                                <p className="font-semibold text-lg">{athlete.age}</p>
+                                <p className="text-sm text-muted-foreground">Years Old</p>
+                                </div>
+                            )}
+                        </div>
+                    </CardContent>
+                </Card>
+                
+                <Card>
+                    <CardHeader>
+                    <CardTitle className="font-headline text-2xl flex items-center">
+                        <History className="w-6 h-6 mr-2 text-primary" />
+                        Career & Education
+                    </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                    {athlete.currentClub && (
+                        <div className="mb-6">
+                        <h3 className="font-semibold text-lg mb-2 flex items-center">
+                            <Building className="w-5 h-5 mr-2 text-accent"/>
+                            Current Club
+                        </h3>
+                        <p className="text-foreground/90">{athlete.currentClub}</p>
                         </div>
                     )}
-                    {athlete.physicalStats?.weight && (
-                        <div>
-                            <Weight className="w-8 h-8 mx-auto text-primary mb-2" />
-                            <p className="font-semibold text-lg">{athlete.physicalStats.weight}</p>
-                            <p className="text-sm text-muted-foreground">Weight</p>
+                    {athlete.previousExperience && athlete.previousExperience.length > 0 && (
+                        <div className="mb-6">
+                        <h3 className="font-semibold text-lg mb-2 flex items-center">
+                            <History className="w-5 h-5 mr-2 text-accent"/>
+                            Previous Teams
+                        </h3>
+                        <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
+                            {athlete.previousExperience.map((exp, index) => (
+                            <li key={index} className="relative">
+                                <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
+                                <p className="font-medium text-foreground">{exp.team}</p>
+                                <p className="text-sm text-muted-foreground">{exp.period}</p>
+                                {exp.achievements && exp.achievements.length > 0 && (
+                                    <ul className="list-disc list-inside text-sm text-muted-foreground mt-1 pl-1">
+                                        {exp.achievements.map((ach, i) => <li key={i}>{ach}</li>)}
+                                    </ul>
+                                )}
+                            </li>
+                            ))}
+                        </ul>
                         </div>
                     )}
-                    {athlete.dominantHandOrFoot && (
+                    {athlete.academicBackground && athlete.academicBackground.length > 0 && (
                         <div>
-                           <Zap className="w-8 h-8 mx-auto text-primary mb-2" />
-                           <p className="font-semibold text-lg">{athlete.dominantHandOrFoot}</p>
-                           <p className="text-sm text-muted-foreground">Dominant</p>
+                        <h3 className="font-semibold text-lg mb-2 flex items-center">
+                            <GraduationCap className="w-5 h-5 mr-2 text-accent"/>
+                            Academic Background
+                        </h3>
+                        <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
+                            {athlete.academicBackground.map((edu, index) => (
+                            <li key={index} className="relative">
+                                <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
+                                <p className="font-medium text-foreground">{edu.institution}</p>
+                                <p className="text-sm text-muted-foreground">{edu.degree}</p>
+                                <p className="text-xs text-muted-foreground">{edu.period}</p>
+                            </li>
+                            ))}
+                        </ul>
                         </div>
                     )}
-                     {athlete.age && (
-                        <div>
-                           <Calendar className="w-8 h-8 mx-auto text-primary mb-2" />
-                           <p className="font-semibold text-lg">{athlete.age}</p>
-                           <p className="text-sm text-muted-foreground">Years Old</p>
-                        </div>
-                    )}
-                </div>
-            </CardContent>
-          </Card>
-          
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl flex items-center">
-                <History className="w-6 h-6 mr-2 text-primary" />
-                Career & Education
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {athlete.currentClub && (
-                <div className="mb-6">
-                  <h3 className="font-semibold text-lg mb-2 flex items-center">
-                    <Building className="w-5 h-5 mr-2 text-accent"/>
-                    Current Club
-                  </h3>
-                  <p className="text-foreground/90">{athlete.currentClub}</p>
-                </div>
-              )}
-              {athlete.previousExperience && athlete.previousExperience.length > 0 && (
-                <div className="mb-6">
-                  <h3 className="font-semibold text-lg mb-2 flex items-center">
-                    <History className="w-5 h-5 mr-2 text-accent"/>
-                    Previous Teams
-                  </h3>
-                  <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
-                    {athlete.previousExperience.map((exp, index) => (
-                      <li key={index} className="relative">
-                        <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
-                        <p className="font-medium text-foreground">{exp.team}</p>
-                        <p className="text-sm text-muted-foreground">{exp.period}</p>
-                        {exp.achievements && exp.achievements.length > 0 && (
-                            <ul className="list-disc list-inside text-sm text-muted-foreground mt-1 pl-1">
-                                {exp.achievements.map((ach, i) => <li key={i}>{ach}</li>)}
-                            </ul>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-               {athlete.academicBackground && athlete.academicBackground.length > 0 && (
-                <div>
-                  <h3 className="font-semibold text-lg mb-2 flex items-center">
-                    <GraduationCap className="w-5 h-5 mr-2 text-accent"/>
-                    Academic Background
-                  </h3>
-                  <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
-                    {athlete.academicBackground.map((edu, index) => (
-                      <li key={index} className="relative">
-                        <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
-                        <p className="font-medium text-foreground">{edu.institution}</p>
-                        <p className="text-sm text-muted-foreground">{edu.degree}</p>
-                        <p className="text-xs text-muted-foreground">{edu.period}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+                    </CardContent>
+                </Card>
+
+                {athlete.media && athlete.media.length > 0 && (
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <Film className="w-6 h-6 mr-2 text-primary" />
+                                Media & Highlights
+                            </CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {athlete.media.map((item) => (
+                                    <MediaCard key={item.title} mediaItem={item} />
+                                ))}
+                            </div>
+                        </CardContent>
+                    </Card>
+                )}
+            </div>
         </TabsContent>
 
         <TabsContent value="stats">
