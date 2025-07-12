@@ -30,7 +30,7 @@ const mockActivities: FitnessActivity[] = [
 
 const mockGameLogs: GameLog[] = [
     { id: "gl1", date: new Date(2024, 6, 25), opponent: "Rival Team", outcome: "Win", stats: [{ name: "Goals", value: 2 }, { name: "Assists", value: 1 }] },
-    { id: "gl2", date: new Date(2024, 6, 18), opponent: "City FC", outcome: "Draw", stats: [{ name: "Tackles", value: 5 }, { name: "Pass Accuracy", value: 88 }] },
+    { id: "gl2", date: new Date(2024, 6, 18), opponent: "City FC", outcome: "Draw", stats: [{ name: "Tackles", value: 5 }, { name: "Pass Accuracy", value: 88 }, { name: "Goals", value: 0 }] },
     { id: "gl3", date: new Date(2024, 6, 11), opponent: "Old Boys", outcome: "Win", stats: [{ name: "Goals", value: 1 }, { name: "Shots on Target", value: 4 }] },
 ];
 
@@ -291,7 +291,7 @@ export default function PerformancePage() {
       </div>
       
        <Card className="shadow-lg">
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <CardTitle className="font-headline text-2xl flex items-center">
               <LineChart className="w-7 h-7 mr-2 text-accent" /> Performance Trend Analysis
@@ -299,7 +299,8 @@ export default function PerformancePage() {
             <CardDescription>Visualize your game statistics over time.</CardDescription>
           </div>
            {Object.keys(performanceChartData).length > 0 && (
-            <div className="w-[200px]">
+            <div className="w-full sm:w-[200px]">
+               <Label>Select Metric</Label>
               <Select value={selectedMetric} onValueChange={setSelectedMetric}>
                   <SelectTrigger><SelectValue placeholder="Select Metric"/></SelectTrigger>
                   <SelectContent>
@@ -349,7 +350,7 @@ export default function PerformancePage() {
                     onChange={handleFileUpload}
                     className="hidden"
                 />
-                <Button onClick={() => fileInputRef.current?.click()}>
+                <Button onClick={() => fileInput.current?.click()}>
                     <Upload className="mr-2 h-4 w-4" /> Select Files to Upload
                 </Button>
                 <p className="mt-2 text-xs text-muted-foreground">PDF, DOCX, MP4, MOV up to 50MB</p>
@@ -379,5 +380,3 @@ export default function PerformancePage() {
     </div>
   );
 }
-
-    
