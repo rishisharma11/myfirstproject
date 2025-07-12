@@ -18,11 +18,35 @@ export interface Experience {
   achievements?: string[];
 }
 
+export interface AcademicRecord {
+  institution: string;
+  degree?: string;
+  period: string;
+}
+
+export interface MediaItem {
+    url: string;
+    title: string;
+    type: 'video' | 'image';
+    thumbnailUrl?: string;
+}
+
+export interface Certificate {
+    name: string;
+    issuingBody: string;
+    url?: string;
+    verified: boolean;
+}
+
 export interface Athlete {
   id: string;
   name: string;
   role?: UserRole; // Role can be optional for general athlete profiles
   sport: string;
+  position?: string;
+  category?: string; // e.g., Junior, Senior, Para
+  age?: number;
+  gender?: 'Male' | 'Female' | 'Other';
   profilePictureUrl: string;
   location: string;
   keyStats: {
@@ -30,7 +54,22 @@ export interface Athlete {
     value: string | number;
   }[];
   bio?: string;
+  physicalStats?: {
+    height: string; // e.g., "6'2\""
+    weight: string; // e.g., "195 lbs"
+  };
+  dominantHandOrFoot?: 'Left' | 'Right' | 'Ambidextrous';
   achievements?: string[];
+  academicBackground?: AcademicRecord[];
+  media?: MediaItem[];
+  certificates?: Certificate[];
+  injuryHistory?: {
+    injury: string;
+    date: Date;
+    severity: 'Minor' | 'Moderate' | 'Severe';
+  }[]; // Should be private
+  languages?: string[];
+  availability?: string; // e.g., "Available for contracts", "Seeking trials"
   recruitmentInfo?: string;
   skills?: string[];
   currentClub?: string;

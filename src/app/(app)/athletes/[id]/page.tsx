@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, History, Info, Loader2, MapPin, Medal, Sparkles, Zap } from "lucide-react";
+import { BarChart3, Briefcase, Building, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -15,8 +15,52 @@ import { Label } from "@/components/ui/label";
 
 // Mock data for a single athlete
 const mockAthletes: Athlete[] = [
-  { id: "1", name: "Alex Johnson", sport: "Basketball", profilePictureUrl: "https://placehold.co/400x300.png?a=1", location: "New York, USA", keyStats: [{ label: "Points/Game", value: 25.5 }, { label: "Rebounds", value: 10.2 }, { label: "Assists", value: 5.1 }], bio: "Dynamic point guard with a high basketball IQ and exceptional court vision. Proven leader on and off the court, consistently elevating team performance. Seeking opportunities at the professional level.", achievements: ["MVP Season 2023", "Championship Winner 2022", "All-Star Team 2021-2023"], recruitmentInfo: "Agent: ProSports Agency, Contact: agent@prosports.com. Open to offers from NBA and EuroLeague.", skills: ["Shooting", "Passing", "Dribbling", "Defense", "Leadership"], currentClub: "New York Nets", previousExperience: [{ team: "Duke Blue Devils", period: "2020-2022", achievements: ["NCAA Champion 2022"] }, { team: "High School Eagles", period: "2016-2020" }] },
-  { id: "2", name: "Maria Rodriguez", sport: "Soccer", profilePictureUrl: "https://placehold.co/400x300.png?a=2", location: "Madrid, Spain", keyStats: [{ label: "Goals", value: 18 }, { label: "Assists", value: 12 }], bio: "Prolific striker known for her speed, agility, and clinical finishing. A team player with a strong work ethic, Maria has consistently been a top scorer in her league. Aiming for a top-tier European club.", achievements: ["Golden Boot Winner 2023", "League Champion 2022, 2023"], recruitmentInfo: "Available for transfer. Contact: maria.r@example.com", skills: ["Finishing", "Speed", "Dribbling", "Off-ball movement"], currentClub: "Real Madrid Femenino", previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }] },
+  { 
+    id: "1", 
+    name: "Alex Johnson", 
+    sport: "Basketball", 
+    position: "Point Guard",
+    category: "Senior",
+    age: 24,
+    gender: "Male",
+    profilePictureUrl: "https://placehold.co/400x300.png?a=1", 
+    location: "New York, USA", 
+    physicalStats: { height: "6'3\"", weight: "195 lbs" },
+    dominantHandOrFoot: "Right",
+    keyStats: [{ label: "Points/Game", value: 25.5 }, { label: "Rebounds", value: 10.2 }, { label: "Assists", value: 5.1 }], 
+    bio: "Dynamic point guard with a high basketball IQ and exceptional court vision. Proven leader on and off the court, consistently elevating team performance. Seeking opportunities at the professional level.", 
+    achievements: ["MVP Season 2023", "Championship Winner 2022", "All-Star Team 2021-2023"], 
+    recruitmentInfo: "Agent: ProSports Agency, Contact: agent@prosports.com. Open to offers from NBA and EuroLeague.", 
+    skills: ["Shooting", "Passing", "Dribbling", "Defense", "Leadership"], 
+    currentClub: "New York Nets", 
+    previousExperience: [{ team: "Duke Blue Devils", period: "2020-2022", achievements: ["NCAA Champion 2022"] }, { team: "High School Eagles", period: "2016-2020" }],
+    academicBackground: [{ institution: "Duke University", degree: "B.A. in Sports Management", period: "2018-2022" }],
+    media: [
+        { type: 'video', url: '#', title: 'Season Highlights 2023', thumbnailUrl: 'https://placehold.co/400x225.png?v=1' },
+        { type: 'video', url: '#', title: 'Defensive Plays Compilation', thumbnailUrl: 'https://placehold.co/400x225.png?v=2' }
+    ],
+    languages: ["English", "Spanish"]
+  },
+  { 
+    id: "2", 
+    name: "Maria Rodriguez", 
+    sport: "Soccer", 
+    position: "Striker",
+    category: "Senior",
+    age: 22,
+    gender: "Female",
+    profilePictureUrl: "https://placehold.co/400x300.png?a=2", 
+    location: "Madrid, Spain", 
+    physicalStats: { height: "5'7\"", weight: "140 lbs" },
+    dominantHandOrFoot: "Right",
+    keyStats: [{ label: "Goals", value: 18 }, { label: "Assists", value: 12 }], 
+    bio: "Prolific striker known for her speed, agility, and clinical finishing. A team player with a strong work ethic, Maria has consistently been a top scorer in her league. Aiming for a top-tier European club.", 
+    achievements: ["Golden Boot Winner 2023", "League Champion 2022, 2023"], 
+    recruitmentInfo: "Available for transfer. Contact: maria.r@example.com", 
+    skills: ["Finishing", "Speed", "Dribbling", "Off-ball movement"], 
+    currentClub: "Real Madrid Femenino", 
+    previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }] 
+  },
 ];
 
 export default function AthleteProfilePage({ params }: { params: { id: string } }) {
@@ -89,7 +133,11 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
           <div className="md:flex justify-between items-start">
             <div>
               <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">{athlete.name}</h1>
-              <Badge variant="default" className="mt-1 text-sm bg-accent text-accent-foreground">{athlete.sport}</Badge>
+              <div className="flex flex-wrap items-center gap-2 mt-1">
+                 <Badge variant="default" className="text-sm bg-accent text-accent-foreground">{athlete.sport}</Badge>
+                 {athlete.position && <Badge variant="secondary">{athlete.position}</Badge>}
+                 {athlete.category && <Badge variant="outline">{athlete.category}</Badge>}
+              </div>
               <p className="text-muted-foreground flex items-center mt-2">
                 <MapPin className="w-4 h-4 mr-1.5" /> {athlete.location}
               </p>
@@ -156,12 +204,50 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
               )}
             </CardContent>
           </Card>
+
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl">Physical Attributes</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    {athlete.physicalStats?.height && (
+                        <div>
+                            <Ruler className="w-8 h-8 mx-auto text-primary mb-2" />
+                            <p className="font-semibold text-lg">{athlete.physicalStats.height}</p>
+                            <p className="text-sm text-muted-foreground">Height</p>
+                        </div>
+                    )}
+                    {athlete.physicalStats?.weight && (
+                        <div>
+                            <Weight className="w-8 h-8 mx-auto text-primary mb-2" />
+                            <p className="font-semibold text-lg">{athlete.physicalStats.weight}</p>
+                            <p className="text-sm text-muted-foreground">Weight</p>
+                        </div>
+                    )}
+                    {athlete.dominantHandOrFoot && (
+                        <div>
+                           <Zap className="w-8 h-8 mx-auto text-primary mb-2" />
+                           <p className="font-semibold text-lg">{athlete.dominantHandOrFoot}</p>
+                           <p className="text-sm text-muted-foreground">Dominant</p>
+                        </div>
+                    )}
+                     {athlete.age && (
+                        <div>
+                           <Calendar className="w-8 h-8 mx-auto text-primary mb-2" />
+                           <p className="font-semibold text-lg">{athlete.age}</p>
+                           <p className="text-sm text-muted-foreground">Years Old</p>
+                        </div>
+                    )}
+                </div>
+            </CardContent>
+          </Card>
           
           <Card className="mt-6">
             <CardHeader>
               <CardTitle className="font-headline text-2xl flex items-center">
                 <History className="w-6 h-6 mr-2 text-primary" />
-                Career History
+                Career & Education
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -175,7 +261,7 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
                 </div>
               )}
               {athlete.previousExperience && athlete.previousExperience.length > 0 && (
-                <div>
+                <div className="mb-6">
                   <h3 className="font-semibold text-lg mb-2 flex items-center">
                     <History className="w-5 h-5 mr-2 text-accent"/>
                     Previous Teams
@@ -196,8 +282,23 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
                   </ul>
                 </div>
               )}
-              {(!athlete.currentClub && (!athlete.previousExperience || athlete.previousExperience.length === 0)) && (
-                <p className="text-muted-foreground">No career history available.</p>
+               {athlete.academicBackground && athlete.academicBackground.length > 0 && (
+                <div>
+                  <h3 className="font-semibold text-lg mb-2 flex items-center">
+                    <GraduationCap className="w-5 h-5 mr-2 text-accent"/>
+                    Academic Background
+                  </h3>
+                  <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
+                    {athlete.academicBackground.map((edu, index) => (
+                      <li key={index} className="relative">
+                        <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
+                        <p className="font-medium text-foreground">{edu.institution}</p>
+                        <p className="text-sm text-muted-foreground">{edu.degree}</p>
+                        <p className="text-xs text-muted-foreground">{edu.period}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </CardContent>
           </Card>
