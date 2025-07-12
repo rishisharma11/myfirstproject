@@ -71,6 +71,65 @@ export const mockAthletes: Athlete[] = [
   },
   {
     id: '3',
+    name: 'Kenji Tanaka',
+    sport: 'Swimming',
+    position: 'Freestyle',
+    profilePictureUrl: 'https://placehold.co/400x300.png?a=3',
+    location: 'Tokyo, Japan',
+    keyStats: [{ label: '100m Freestyle', value: '48.5s' }],
+    bio: 'An Olympic-level swimmer specializing in freestyle, known for his powerful start and endurance.',
+    achievements: ['National Champion 2023', 'Asian Games Silver Medalist'],
+    skills: ['Flip Turns', 'Breathing Technique', 'Endurance'],
+    currentClub: 'Tokyo Swim Club',
+    academicBackground: [{ institution: 'Waseda University', degree: 'B.Sc. Sports Science', period: '2020-2024' }],
+    recruitmentInfo: 'Seeking international representation. Contact: kenji.t@example.com'
+  },
+  {
+    id: '4',
+    name: 'Chloe Dubois',
+    sport: 'Tennis',
+    position: 'Right-handed',
+    profilePictureUrl: 'https://placehold.co/400x300.png?a=4',
+    location: 'Paris, France',
+    keyStats: [{ label: 'WTA Ranking', value: 32 }, { label: 'Aces This Season', value: 150 }],
+    bio: 'A rising star in the WTA tour, known for her powerful forehand and aggressive baseline play.',
+    achievements: ['French Open Quarterfinalist', 'Lyon Open Champion'],
+    skills: ['Forehand', 'Serve', 'Court Coverage'],
+    recruitmentInfo: 'Contact agent for inquiries.',
+    academicBackground: [{ institution: 'Sorbonne University', degree: 'B.A. History of Art', period: '2019-2023' }]
+  },
+  {
+    id: '5',
+    name: 'David Miller',
+    sport: 'American Football',
+    position: 'Quarterback',
+    profilePictureUrl: 'https://placehold.co/400x300.png?a=5',
+    location: 'Texas, USA',
+    keyStats: [{ label: 'Passing Yards', value: 3200 }, { label: 'Touchdowns', value: 28 }],
+    bio: 'A strong-armed quarterback with a knack for making plays under pressure.',
+    achievements: ['State Champion 2022', 'Conference Player of the Year'],
+    skills: ['Arm Strength', 'Pocket Presence', 'Play-action'],
+    currentClub: 'Texas Tech Raiders',
+    recruitmentInfo: 'Draft eligible in 2025.',
+    academicBackground: [{ institution: 'Texas Tech University', degree: 'B.B.A. Business Administration', period: '2021-2025' }]
+  },
+  {
+    id: '6',
+    name: 'Aisha Khan',
+    sport: 'Cricket',
+    position: 'Batsman',
+    profilePictureUrl: 'https://placehold.co/400x300.png?a=6',
+    location: 'Mumbai, India',
+    keyStats: [{ label: 'Batting Avg', value: 45.7 }, { label: 'High Score', value: 142 }],
+    bio: 'An elegant and aggressive top-order batsman, known for her timing and shot selection.',
+    achievements: ['Player of the Tournament 2023', 'National Team Debut 2022'],
+    skills: ['Cover Drive', 'Pull Shot', 'Spin Play'],
+    currentClub: 'Mumbai Indians (WPL)',
+    recruitmentInfo: 'Available for international leagues.',
+    academicBackground: [{ institution: 'University of Mumbai', degree: 'B.Com', period: '2020-2023' }]
+  },
+  {
+    id: '7',
     name: 'Virat Kohli',
     sport: 'Cricket',
     position: 'Batsman',
@@ -89,7 +148,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '4',
+    id: '8',
     name: 'Serena Williams',
     sport: 'Tennis',
     position: 'Right-handed',
@@ -105,7 +164,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '5',
+    id: '9',
     name: 'Usain Bolt',
     sport: 'Athletics',
     position: 'Sprinter',
@@ -121,7 +180,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '6',
+    id: '10',
     name: 'Saina Nehwal',
     sport: 'Badminton',
     position: 'Right-handed',
@@ -138,7 +197,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '7',
+    id: '11',
     name: 'Zhu Ting',
     sport: 'Volleyball',
     position: 'Outside Hitter',
@@ -155,7 +214,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '8',
+    id: '12',
     name: 'Michael Phelps',
     sport: 'Swimming',
     position: 'All-rounder',
@@ -171,7 +230,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '9',
+    id: '13',
     name: 'Bajrang Punia',
     sport: 'Wrestling',
     position: '65kg Freestyle',
@@ -187,7 +246,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '10',
+    id: '14',
     name: 'Conor McGregor',
     sport: 'MMA',
     position: 'Lightweight',
@@ -203,7 +262,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '11',
+    id: '15',
     name: 'Ma Long',
     sport: 'Table Tennis',
     position: 'Right-handed',
@@ -219,7 +278,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '12',
+    id: '16',
     name: 'Faker',
     sport: 'Esports',
     position: 'Mid Laner',
@@ -236,7 +295,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '13',
+    id: '17',
     name: 'Tiger Woods',
     sport: 'Golf',
     position: 'Pro Golfer',
@@ -252,7 +311,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '14',
+    id: '18',
     name: 'Simone Biles',
     sport: 'Gymnastics',
     position: 'All-around',
@@ -268,7 +327,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '15',
+    id: '19',
     name: 'Tadej Pogačar',
     sport: 'Cycling',
     position: 'Road Racer',
@@ -285,7 +344,7 @@ export const mockAthletes: Athlete[] = [
     certificates: [],
   },
   {
-    id: '16',
+    id: '20',
     name: 'Ryutaro Araga',
     sport: 'Karate',
     position: 'Kumite',
