@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BarChart3, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle, LineChart, TrendingUp, Upload, FileText, Trash2, X, Running, Bike, Dumbbell, Star, Droplets, Footprints, BrainCircuit } from "lucide-react";
+import { BarChart3, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle, LineChart, TrendingUp, Upload, FileText, Trash2, X, PersonStanding, Bike, Dumbbell, Star, Droplets, Footprints, BrainCircuit } from "lucide-react";
 import { format, subDays } from 'date-fns';
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
@@ -38,7 +38,7 @@ const mockGameLogs: GameLog[] = [
 const activityTypes = ["Running", "Cycling", "Weight Training", "Swimming", "Walking", "Yoga", "HIIT", "Other"];
 
 const activityIcons = {
-  "Running": <Running className="w-5 h-5" />,
+  "Running": <PersonStanding className="w-5 h-5" />,
   "Cycling": <Bike className="w-5 h-5" />,
   "Weight Training": <Dumbbell className="w-5 h-5" />,
   "Swimming": <Droplets className="w-5 h-5" />,
