@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Calendar, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight } from "lucide-react";
+import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -68,12 +68,13 @@ export default function AthleteProfilePage({ params }: { params: { id: string } 
   const [athlete, setAthlete] = useState<Athlete | null>(null);
   const [summary, setSummary] = useState<AthleteProfileSummaryOutput | null>(null);
   const [isLoadingSummary, setIsLoadingSummary] = useState(false);
-  const athleteId = params.id;
-
+  
   useEffect(() => {
-    const foundAthlete = mockAthletes.find(a => a.id === athleteId) || mockAthletes[0]; // Fallback to first athlete if ID not found
-    setAthlete(foundAthlete);
-  }, [athleteId]);
+    if (params.id) {
+        const foundAthlete = mockAthletes.find(a => a.id === params.id) || mockAthletes[0]; // Fallback to first athlete if ID not found
+        setAthlete(foundAthlete);
+    }
+  }, [params.id]);
 
   const handleGenerateSummary = async () => {
     if (!athlete) return;
