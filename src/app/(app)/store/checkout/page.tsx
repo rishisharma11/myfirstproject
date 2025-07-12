@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -15,7 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { ArrowLeft, Lock, ShoppingBag, Loader2, QrCode } from 'lucide-react';
+import { ArrowLeft, Lock, ShoppingBag, Loader2, QrCode, Star } from 'lucide-react';
 import {
   Accordion,
   AccordionContent,
@@ -42,6 +43,9 @@ const checkoutSchema = z.object({
 
 type CheckoutFormData = z.infer<typeof checkoutSchema>;
 
+// MOCK DATA - In a real app, this would come from user data
+const MOCK_USER_CREDIT_POINTS = 1250; 
+
 const MOCK_SHIPPING_COST = 5.00;
 const MOCK_TAX_RATE = 0.08; // 8%
 const VALID_DISCOUNT_CODE = "PRO20";
@@ -53,6 +57,8 @@ export default function CheckoutPage() {
   const [discountCode, setDiscountCode] = useState('');
   const [discount, setDiscount] = useState(0);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [creditDiscount, setCreditDiscount] = useState(0);
+  const [creditsApplied, setCreditsApplied] = useState(false);
 
   const form = useForm<CheckoutFormData>({
     resolver: zodResolver(checkoutSchema),
@@ -69,8 +75,17 @@ export default function CheckoutPage() {
   });
   
   const subtotal = total;
-  const taxes = useMemo(() => (subtotal - discount) * MOCK_TAX_RATE, [subtotal, discount]);
-  const finalTotal = useMemo(() => subtotal - discount + MOCK_SHIPPING_COST + taxes, [subtotal, discount, taxes]);
+  const taxes = useMemo(() => (subtotal - discount - creditDiscount) * MOCK_TAX_RATE, [subtotal, discount, creditDiscount]);
+  const finalTotal = useMemo(() => subtotal - discount - creditDiscount + MOCK_SHIPPING_COST + taxes, [subtotal, discount, creditDiscount, taxes]);
+
+  const creditOffer = useMemo(() => {
+    return items.map(item => item.creditPointOffer).find(offer => offer !== undefined);
+  }, [items]);
+
+  const canApplyCredits = useMemo(() => {
+    return creditOffer && MOCK_USER_CREDIT_POINTS >= creditOffer.pointsRequired;
+  }, [creditOffer]);
+
 
   const handleApplyDiscount = () => {
     if (discountCode.toUpperCase() === VALID_DISCOUNT_CODE) {
@@ -88,6 +103,18 @@ export default function CheckoutPage() {
       });
     }
   };
+  
+  const handleApplyCredits = () => {
+    if (!canApplyCredits || !creditOffer) return;
+    const discountAmount = subtotal * (creditOffer.discountPercentage / 100);
+    setCreditDiscount(discountAmount);
+    setCreditsApplied(true);
+    toast({
+      title: "Credits Redeemed!",
+      description: `${creditOffer.pointsRequired} points used for a ${creditOffer.discountPercentage}% discount.`,
+    });
+  };
+
 
   const onSubmit = (data: CheckoutFormData) => {
     setIsProcessing(true);
@@ -287,6 +314,21 @@ export default function CheckoutPage() {
                 </div>
               </div>
               
+               {canApplyCredits && (
+                <div>
+                    <Label>Credit Point Offer</Label>
+                    <div className="mt-1 p-3 bg-primary/10 rounded-lg border border-primary/20">
+                        <div className="flex justify-between items-center">
+                            <div>
+                                <p className="font-semibold text-primary flex items-center gap-1.5"><Star className="w-4 h-4" /> Credit Offer</p>
+                                <p className="text-sm text-muted-foreground">Use {creditOffer?.pointsRequired} points for {creditOffer?.discountPercentage}% off</p>
+                            </div>
+                            <Button size="sm" onClick={handleApplyCredits} disabled={creditsApplied}>Apply</Button>
+                        </div>
+                    </div>
+                </div>
+              )}
+              
               <Separator />
 
               <div className="space-y-2 text-sm">
@@ -295,9 +337,15 @@ export default function CheckoutPage() {
                   <span>${subtotal.toFixed(2)}</span>
                 </div>
                 {discount > 0 && (
-                  <div className="flex justify-between text-green-600">
+                  <div className="flex justify-between text-green-600 dark:text-green-400">
                     <span className="text-muted-foreground">Discount (20%)</span>
                     <span>-${discount.toFixed(2)}</span>
+                  </div>
+                )}
+                {creditDiscount > 0 && (
+                  <div className="flex justify-between text-green-600 dark:text-green-400">
+                    <span className="text-muted-foreground">Credit Discount ({creditOffer?.discountPercentage}%)</span>
+                    <span>-${creditDiscount.toFixed(2)}</span>
                   </div>
                 )}
                  <div className="flex justify-between">

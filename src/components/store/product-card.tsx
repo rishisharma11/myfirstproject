@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { Product } from "@/types";
@@ -45,6 +46,11 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="absolute top-2 right-2 z-10 flex flex-col items-end gap-1">
           {product.originalPrice && (
             <Badge variant="destructive">SALE</Badge>
+          )}
+          {product.creditPointOffer && (
+             <Badge variant="default" className="bg-yellow-500 text-black hover:bg-yellow-500/90">
+                <Star className="w-3 h-3 mr-1" /> Credit Offer
+            </Badge>
           )}
         </div>
         <Image

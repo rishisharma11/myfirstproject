@@ -8,7 +8,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Camera, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap, PlusCircle, X, Edit, Trash2, ImagePlus } from "lucide-react";
+import { BarChart3, Briefcase, Building, Camera, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap, PlusCircle, X, Edit, Trash2, ImagePlus, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -26,6 +26,7 @@ const mockUserAsAthlete: Athlete = {
   sport: "Decathlon",
   profilePictureUrl: "https://placehold.co/100x100.png",
   location: "Cyberspace",
+  creditPoints: 1250,
   keyStats: [
     { label: "Profiles Viewed", value: 128 },
     { label: "Activities Logged", value: 42 },
@@ -383,203 +384,224 @@ export default function UserProfilePage() {
       </Card>
       
       <CreatePost user={athlete} onPost={handleCreatePost} />
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="md:col-span-2">
+            <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-6">
+                <TabsTrigger value="overview"><Info className="w-4 h-4 mr-2" />Overview</TabsTrigger>
+                <TabsTrigger value="stats"><BarChart3 className="w-4 h-4 mr-2" />Stats</TabsTrigger>
+                <TabsTrigger value="achievements"><Medal className="w-4 h-4 mr-2" />Achievements</TabsTrigger>
+                <TabsTrigger value="recruitment"><Briefcase className="w-4 h-4 mr-2" />Recruitment</TabsTrigger>
+                </TabsList>
 
-      <Tabs defaultValue="overview" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-6">
-          <TabsTrigger value="overview"><Info className="w-4 h-4 mr-2" />Overview</TabsTrigger>
-          <TabsTrigger value="stats"><BarChart3 className="w-4 h-4 mr-2" />Stats</TabsTrigger>
-          <TabsTrigger value="achievements"><Medal className="w-4 h-4 mr-2" />Achievements</TabsTrigger>
-          <TabsTrigger value="recruitment"><Briefcase className="w-4 h-4 mr-2" />Recruitment</TabsTrigger>
-        </TabsList>
+                <TabsContent value="overview">
+                <Card>
+                    <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Biography</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-foreground/90 space-y-4">
+                    <p>{athlete.bio || "No biography available."}</p>
+                    {athlete.skills && athlete.skills.length > 0 && (
+                        <div>
+                        <h3 className="font-semibold text-lg mb-2 flex items-center"><Zap className="w-5 h-5 mr-2 text-primary"/>Key Skills</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {athlete.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+                        </div>
+                        </div>
+                    )}
+                    </CardContent>
+                </Card>
+                
+                <Card className="mt-6">
+                    <CardHeader>
+                        <div className="flex justify-between items-center">
+                            <CardTitle className="font-headline text-2xl flex items-center">
+                                <History className="w-6 h-6 mr-2 text-primary" />
+                                Career History
+                            </CardTitle>
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button variant="outline" size="sm"><PlusCircle className="mr-2 h-4 w-4" /> Add</Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>Add Career Experience</DialogTitle>
+                                        <DialogDescription>Detail a past team or club experience.</DialogDescription>
+                                    </DialogHeader>
+                                    <div className="space-y-4 py-4">
+                                        <Input placeholder="Team Name" value={newExperience.team} onChange={(e) => setNewExperience({...newExperience, team: e.target.value})} />
+                                        <Input placeholder="Period (e.g., 2022-2024)" value={newExperience.period} onChange={(e) => setNewExperience({...newExperience, period: e.target.value})} />
+                                        <Textarea placeholder="Key achievements (comma-separated)" value={newExperience.achievements} onChange={(e) => setNewExperience({...newExperience, achievements: e.target.value})} />
+                                    </div>
+                                    <DialogFooter>
+                                        <DialogClose asChild>
+                                            <Button type="button" onClick={handleAddExperience}>Add Experience</Button>
+                                        </DialogClose>
+                                    </DialogFooter>
+                                </DialogContent>
+                            </Dialog>
+                        </div>
+                    </CardHeader>
+                    <CardContent>
+                    {athlete.currentClub && (
+                        <div className="mb-6">
+                        <div className="flex justify-between items-center mb-2">
+                            <h3 className="font-semibold text-lg flex items-center">
+                                <Building className="w-5 h-5 mr-2 text-accent"/>
+                                Current Team
+                            </h3>
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setEditingClub(athlete.currentClub || "")}><Edit className="h-4 w-4"/></Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>Edit Current Team</DialogTitle>
+                                    </DialogHeader>
+                                    <div className="py-4">
+                                        <Input value={editingClub} onChange={(e) => setEditingClub(e.target.value)} />
+                                    </div>
+                                    <DialogFooter>
+                                        <DialogClose asChild>
+                                            <Button type="button" onClick={handleUpdateClub}>Save Changes</Button>
+                                        </DialogClose>
+                                    </DialogFooter>
+                                </DialogContent>
+                            </Dialog>
+                        </div>
+                        <p className="text-foreground/90">{athlete.currentClub}</p>
+                        </div>
+                    )}
+                    {athlete.previousExperience && athlete.previousExperience.length > 0 && (
+                        <div>
+                        <h3 className="font-semibold text-lg mb-2 flex items-center">
+                            <History className="w-5 h-5 mr-2 text-accent"/>
+                            Previous Teams
+                        </h3>
+                        <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
+                            {athlete.previousExperience.map((exp, index) => (
+                            <li key={index} className="relative group">
+                                <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
+                                <Button variant="ghost" size="icon" className="absolute top-0 right-0 h-6 w-6 opacity-0 group-hover:opacity-100" onClick={() => handleRemoveExperience(index)}>
+                                    <Trash2 className="h-4 w-4 text-destructive"/>
+                                </Button>
+                                <p className="font-medium text-foreground">{exp.team}</p>
+                                <p className="text-sm text-muted-foreground">{exp.period}</p>
+                                {exp.achievements && exp.achievements.length > 0 && (
+                                    <ul className="list-disc list-inside text-sm text-muted-foreground mt-1 pl-1">
+                                        {exp.achievements.map((ach, i) => <li key={i}>{ach}</li>)}
+                                    </ul>
+                                )}
+                            </li>
+                            ))}
+                        </ul>
+                        </div>
+                    )}
+                    {(!athlete.currentClub && (!athlete.previousExperience || athlete.previousExperience.length === 0)) && (
+                        <p className="text-muted-foreground">No career history available.</p>
+                    )}
+                    </CardContent>
+                </Card>
+                </TabsContent>
 
-        <TabsContent value="overview">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Biography</CardTitle>
-            </CardHeader>
-            <CardContent className="text-foreground/90 space-y-4">
-              <p>{athlete.bio || "No biography available."}</p>
-              {athlete.skills && athlete.skills.length > 0 && (
-                <div>
-                  <h3 className="font-semibold text-lg mb-2 flex items-center"><Zap className="w-5 h-5 mr-2 text-primary"/>Key Skills</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {athlete.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
-                  </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-          
-          <Card className="mt-6">
-            <CardHeader>
-                <div className="flex justify-between items-center">
-                    <CardTitle className="font-headline text-2xl flex items-center">
-                        <History className="w-6 h-6 mr-2 text-primary" />
-                        Career History
-                    </CardTitle>
-                    <Dialog>
-                        <DialogTrigger asChild>
-                             <Button variant="outline" size="sm"><PlusCircle className="mr-2 h-4 w-4" /> Add</Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                            <DialogHeader>
-                                <DialogTitle>Add Career Experience</DialogTitle>
-                                <DialogDescription>Detail a past team or club experience.</DialogDescription>
-                            </DialogHeader>
-                            <div className="space-y-4 py-4">
-                                <Input placeholder="Team Name" value={newExperience.team} onChange={(e) => setNewExperience({...newExperience, team: e.target.value})} />
-                                <Input placeholder="Period (e.g., 2022-2024)" value={newExperience.period} onChange={(e) => setNewExperience({...newExperience, period: e.target.value})} />
-                                <Textarea placeholder="Key achievements (comma-separated)" value={newExperience.achievements} onChange={(e) => setNewExperience({...newExperience, achievements: e.target.value})} />
+                <TabsContent value="stats">
+                <Card>
+                    <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Key Statistics</CardTitle>
+                    <CardDescription>Performance metrics and highlights.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                    {athlete.keyStats && athlete.keyStats.length > 0 ? (
+                        <ul className="space-y-3">
+                        {athlete.keyStats.map(stat => (
+                            <li key={stat.label} className="flex justify-between items-center p-3 bg-muted/50 rounded-md">
+                            <span className="font-medium text-foreground">{stat.label}</span>
+                            <span className="text-primary font-semibold text-lg">{stat.value}</span>
+                            </li>
+                        ))}
+                        </ul>
+                    ) : (
+                        <p className="text-muted-foreground">No key statistics available.</p>
+                    )}
+                    </CardContent>
+                </Card>
+                </TabsContent>
+
+                <TabsContent value="achievements">
+                    <Card>
+                        <CardHeader>
+                            <div className="flex justify-between items-center">
+                                <CardTitle className="font-headline text-2xl">Achievements & Awards</CardTitle>
+                                <Dialog>
+                                    <DialogTrigger asChild>
+                                        <Button variant="outline" size="sm"><PlusCircle className="mr-2 h-4 w-4" /> Add</Button>
+                                    </DialogTrigger>
+                                    <DialogContent>
+                                        <DialogHeader>
+                                            <DialogTitle>Add New Achievement</DialogTitle>
+                                        </DialogHeader>
+                                        <div className="py-4">
+                                            <Input placeholder="e.g., MVP Season 2024" value={newAchievement} onChange={(e) => setNewAchievement(e.target.value)} />
+                                        </div>
+                                        <DialogFooter>
+                                            <DialogClose asChild>
+                                                <Button type="button" onClick={handleAddAchievement}>Add Achievement</Button>
+                                            </DialogClose>
+                                        </DialogFooter>
+                                    </DialogContent>
+                                </Dialog>
                             </div>
-                            <DialogFooter>
-                                <DialogClose asChild>
-                                    <Button type="button" onClick={handleAddExperience}>Add Experience</Button>
-                                </DialogClose>
-                            </DialogFooter>
-                        </DialogContent>
-                    </Dialog>
-                </div>
-            </CardHeader>
-            <CardContent>
-              {athlete.currentClub && (
-                <div className="mb-6">
-                  <div className="flex justify-between items-center mb-2">
-                    <h3 className="font-semibold text-lg flex items-center">
-                        <Building className="w-5 h-5 mr-2 text-accent"/>
-                        Current Team
-                    </h3>
-                    <Dialog>
-                        <DialogTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setEditingClub(athlete.currentClub || "")}><Edit className="h-4 w-4"/></Button>
-                        </DialogTrigger>
-                         <DialogContent>
-                            <DialogHeader>
-                                <DialogTitle>Edit Current Team</DialogTitle>
-                            </DialogHeader>
-                            <div className="py-4">
-                                <Input value={editingClub} onChange={(e) => setEditingClub(e.target.value)} />
-                            </div>
-                            <DialogFooter>
-                                <DialogClose asChild>
-                                    <Button type="button" onClick={handleUpdateClub}>Save Changes</Button>
-                                </DialogClose>
-                            </DialogFooter>
-                        </DialogContent>
-                    </Dialog>
-                  </div>
-                  <p className="text-foreground/90">{athlete.currentClub}</p>
-                </div>
-              )}
-              {athlete.previousExperience && athlete.previousExperience.length > 0 && (
-                <div>
-                  <h3 className="font-semibold text-lg mb-2 flex items-center">
-                    <History className="w-5 h-5 mr-2 text-accent"/>
-                    Previous Teams
-                  </h3>
-                  <ul className="space-y-4 border-l-2 border-primary/20 pl-4 ml-1">
-                    {athlete.previousExperience.map((exp, index) => (
-                      <li key={index} className="relative group">
-                        <div className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-primary" />
-                        <Button variant="ghost" size="icon" className="absolute top-0 right-0 h-6 w-6 opacity-0 group-hover:opacity-100" onClick={() => handleRemoveExperience(index)}>
-                            <Trash2 className="h-4 w-4 text-destructive"/>
-                        </Button>
-                        <p className="font-medium text-foreground">{exp.team}</p>
-                        <p className="text-sm text-muted-foreground">{exp.period}</p>
-                        {exp.achievements && exp.achievements.length > 0 && (
-                            <ul className="list-disc list-inside text-sm text-muted-foreground mt-1 pl-1">
-                                {exp.achievements.map((ach, i) => <li key={i}>{ach}</li>)}
+                        </CardHeader>
+                        <CardContent>
+                        {athlete.achievements && athlete.achievements.length > 0 ? (
+                            <ul className="space-y-2 text-foreground/90">
+                            {athlete.achievements.map((achievement, index) => (
+                                <li key={index} className="flex items-center justify-between group p-2 rounded-md hover:bg-muted/50">
+                                    <span>- {achievement}</span>
+                                    <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 group-hover:opacity-100" onClick={() => handleRemoveAchievement(index)}>
+                                        <X className="h-4 w-4 text-destructive" />
+                                    </Button>
+                                </li>
+                            ))}
                             </ul>
+                        ) : (
+                            <p className="text-muted-foreground">No achievements listed.</p>
                         )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {(!athlete.currentClub && (!athlete.previousExperience || athlete.previousExperience.length === 0)) && (
-                <p className="text-muted-foreground">No career history available.</p>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
 
-        <TabsContent value="stats">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Key Statistics</CardTitle>
-              <CardDescription>Performance metrics and highlights.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {athlete.keyStats && athlete.keyStats.length > 0 ? (
-                <ul className="space-y-3">
-                  {athlete.keyStats.map(stat => (
-                    <li key={stat.label} className="flex justify-between items-center p-3 bg-muted/50 rounded-md">
-                      <span className="font-medium text-foreground">{stat.label}</span>
-                      <span className="text-primary font-semibold text-lg">{stat.value}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-muted-foreground">No key statistics available.</p>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="achievements">
-            <Card>
-                <CardHeader>
-                    <div className="flex justify-between items-center">
-                        <CardTitle className="font-headline text-2xl">Achievements & Awards</CardTitle>
-                         <Dialog>
-                            <DialogTrigger asChild>
-                                 <Button variant="outline" size="sm"><PlusCircle className="mr-2 h-4 w-4" /> Add</Button>
-                            </DialogTrigger>
-                             <DialogContent>
-                                <DialogHeader>
-                                    <DialogTitle>Add New Achievement</DialogTitle>
-                                </DialogHeader>
-                                <div className="py-4">
-                                    <Input placeholder="e.g., MVP Season 2024" value={newAchievement} onChange={(e) => setNewAchievement(e.target.value)} />
-                                </div>
-                                <DialogFooter>
-                                    <DialogClose asChild>
-                                        <Button type="button" onClick={handleAddAchievement}>Add Achievement</Button>
-                                    </DialogClose>
-                                </DialogFooter>
-                            </DialogContent>
-                        </Dialog>
-                    </div>
-                </CardHeader>
-                <CardContent>
-                {athlete.achievements && athlete.achievements.length > 0 ? (
-                    <ul className="space-y-2 text-foreground/90">
-                    {athlete.achievements.map((achievement, index) => (
-                        <li key={index} className="flex items-center justify-between group p-2 rounded-md hover:bg-muted/50">
-                            <span>- {achievement}</span>
-                            <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 group-hover:opacity-100" onClick={() => handleRemoveAchievement(index)}>
-                                <X className="h-4 w-4 text-destructive" />
-                            </Button>
-                        </li>
-                    ))}
-                    </ul>
-                ) : (
-                    <p className="text-muted-foreground">No achievements listed.</p>
-                )}
-                </CardContent>
-            </Card>
-        </TabsContent>
-
-        <TabsContent value="recruitment">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl">Recruitment Information</CardTitle>
-            </CardHeader>
-            <CardContent className="text-foreground/90">
-              <p>{athlete.recruitmentInfo || "No recruitment information available."}</p>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+                <TabsContent value="recruitment">
+                <Card>
+                    <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Recruitment Information</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-foreground/90">
+                    <p>{athlete.recruitmentInfo || "No recruitment information available."}</p>
+                    </CardContent>
+                </Card>
+                </TabsContent>
+            </Tabs>
+          </div>
+          <div className="md:col-span-1 space-y-6">
+              <Card className="bg-gradient-to-br from-accent/20 to-primary/20">
+                  <CardHeader>
+                      <CardTitle className="font-headline text-xl flex items-center">
+                          <Star className="w-5 h-5 mr-2 text-yellow-500 fill-yellow-400" />
+                          Credit Points
+                      </CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                      <p className="text-5xl font-bold text-foreground">{athlete.creditPoints?.toLocaleString()}</p>
+                      <p className="text-muted-foreground mt-2">Earn points by logging activities, winning events, and getting endorsements.</p>
+                  </CardContent>
+                  <CardFooter>
+                       <Button variant="secondary" className="w-full">Redeem in Marketplace</Button>
+                  </CardFooter>
+              </Card>
+          </div>
+      </div>
     </div>
   );
 }

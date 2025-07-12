@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -11,9 +12,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 // Mock data for store products
 const mockProducts: Product[] = [
   // Featured Offers
-  { id: "p4", name: "Adjustable Dumbbell Set (5-50 lbs)", category: "Equipment", price: 199.99, originalPrice: 249.99, imageUrl: "https://placehold.co/400x300.png?p=4", aiHint: "dumbbells set", rating: 4.9, reviewCount: 75 },
+  { id: "p4", name: "Adjustable Dumbbell Set (5-50 lbs)", category: "Equipment", price: 199.99, originalPrice: 249.99, imageUrl: "https://placehold.co/400x300.png?p=4", aiHint: "dumbbells set", rating: 4.9, reviewCount: 75, creditPointOffer: { pointsRequired: 1000, discountPercentage: 15 } },
   { id: "p9", name: "Pro-Grade Soccer Goal", category: "Equipment", price: 349.99, originalPrice: 429.99, imageUrl: "https://placehold.co/400x300.png?p=9", aiHint: "soccer goal", rating: 4.8, reviewCount: 45 },
-  { id: "p10", name: "Smart Basketball with App", category: "Equipment", price: 99.99, originalPrice: 129.99, imageUrl: "https://placehold.co/400x300.png?p=10", aiHint: "smart basketball", rating: 4.7, reviewCount: 60 },
+  { id: "p10", name: "Smart Basketball with App", category: "Equipment", price: 99.99, originalPrice: 129.99, imageUrl: "https://placehold.co/400x300.png?p=10", aiHint: "smart basketball", rating: 4.7, reviewCount: 60, creditPointOffer: { pointsRequired: 500, discountPercentage: 10 } },
   
   // Regular items
   { id: "p1", name: "Pro-Performance Running Tee", category: "Apparel", price: 39.99, imageUrl: "https://placehold.co/400x300.png?p=1", aiHint: "running shirt", rating: 4.5, reviewCount: 120 },

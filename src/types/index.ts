@@ -49,6 +49,7 @@ export interface Athlete {
   gender?: 'Male' | 'Female' | 'Other';
   profilePictureUrl: string;
   location: string;
+  creditPoints?: number;
   keyStats: {
     label: string;
     value: string | number;
@@ -135,6 +136,10 @@ export interface Product {
   aiHint?: string;
   rating?: number;
   reviewCount?: number;
+  creditPointOffer?: {
+    pointsRequired: number;
+    discountPercentage: number;
+  };
 }
 
 export type CartItem = Product & { quantity: number };
