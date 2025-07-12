@@ -11,14 +11,17 @@ import { Search, SlidersHorizontal, XIcon, Network } from "lucide-react";
 import { Card, CardContent } from '@/components/ui/card';
 
 const mockCoaches: Coach[] = [
-  { id: 'c1', name: 'John Smith', sport: 'Basketball', specialization: ['Shooting', 'Defense'], imageUrl: 'https://placehold.co/400x400.png?c=1', location: 'New York, USA', rating: 4.9, reviewCount: 150, bio: 'Former professional player with 10+ years of coaching experience at all levels.' },
+  { id: 'c1', name: 'John Smith', sport: 'Basketball', specialization: ['Shooting', 'Defense'], imageUrl: 'https://placehold.co/400x400.png?c=1', location: 'New York, USA', rating: 4.9, reviewCount: 152, bio: 'Former professional player with 10+ years of coaching experience at all levels.' },
   { id: 'c2', name: 'Maria Garcia', sport: 'Soccer', specialization: ['Goalkeeping', 'Strategy'], imageUrl: 'https://placehold.co/400x400.png?c=2', location: 'Madrid, Spain', rating: 4.8, reviewCount: 125, bio: 'UEFA A-Licensed coach specializing in developing elite goalkeepers.' },
-  { id: 'c3', name: 'David Chen', sport: 'Swimming', specialization: ['Freestyle', 'Butterfly'], imageUrl: 'https://placehold.co/400x400.png?c=3', location: 'Sydney, Australia', rating: 4.9, reviewCount: 200, bio: 'Olympic-level coach with a focus on technique and race strategy.' },
-  { id: 'c4', name: 'Sophie Dubois', sport: 'Tennis', specialization: ['Serve', 'Mental Toughness'], imageUrl: 'https://placehold.co/400x400.png?c=4', location: 'Paris, France', rating: 4.7, reviewCount: 90, bio: 'Helps players build a powerful serve and a resilient mindset.' },
+  { id: 'c3', name: 'David Chen', sport: 'Swimming', specialization: ['Freestyle', 'Butterfly'], imageUrl: 'https://placehold.co/400x400.png?c=3', location: 'Sydney, Australia', rating: 4.9, reviewCount: 201, bio: 'Olympic-level coach with a focus on technique and race strategy.' },
+  { id: 'c4', name: 'Sophie Dubois', sport: 'Tennis', specialization: ['Serve', 'Mental Toughness'], imageUrl: 'https://placehold.co/400x400.png?c=4', location: 'Paris, France', rating: 4.7, reviewCount: 93, bio: 'Helps players build a powerful serve and a resilient mindset.' },
+  { id: 'c5', name: 'Liam O\'Connell', sport: 'Soccer', specialization: ['Youth Development', 'Tactical Analysis'], imageUrl: 'https://placehold.co/400x400.png?c=5', location: 'Dublin, Ireland', rating: 4.8, reviewCount: 76, bio: 'Focuses on nurturing young talent and building strong team dynamics.' },
+  { id: 'c6', name: 'Ava Johnson', sport: 'Basketball', specialization: ['Agility', 'Strength & Conditioning'], imageUrl: 'https://placehold.co/400x400.png?c=6', location: 'Chicago, USA', rating: 4.9, reviewCount: 188, bio: 'Certified strength coach helping basketball players reach peak physical condition.' },
+
 ];
 
 const sports = ["All", "Basketball", "Soccer", "Swimming", "Tennis"];
-const locations = ["All", "New York, USA", "Madrid, Spain", "Sydney, Australia", "Paris, France"];
+const locations = ["All", "New York, USA", "Madrid, Spain", "Sydney, Australia", "Paris, France", "Dublin, Ireland", "Chicago, USA"];
 
 export default function CoachNetworkPage() {
   const [searchTerm, setSearchTerm] = useState("");
