@@ -1,10 +1,13 @@
 
+"use client";
+
 import React from 'react';
 import type { Athlete } from '@/types';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap } from 'lucide-react';
+import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode } from 'lucide-react';
+import QRCode from "react-qr-code";
 
 const ResumeSection = ({ title, icon: Icon, children }: { title: string, icon: React.ElementType, children: React.ReactNode }) => (
     <section className="mb-6">
@@ -18,7 +21,7 @@ const ResumeSection = ({ title, icon: Icon, children }: { title: string, icon: R
     </section>
 );
 
-export function AthleteResume({ athlete }: { athlete: Athlete }) {
+export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl: string }) {
   return (
     <Card className="w-full max-w-4xl mx-auto shadow-2xl print:shadow-none print:border-none">
         <CardContent className="p-8 print:p-0">
@@ -30,15 +33,24 @@ export function AthleteResume({ athlete }: { athlete: Athlete }) {
                     width={128} 
                     height={128}
                     className="rounded-full border-4 border-primary object-cover"
+                    data-ai-hint="athlete portrait"
                 />
                 <div className="flex-1 text-center sm:text-left">
                     <h1 className="text-4xl font-bold font-headline">{athlete.name}</h1>
                     <p className="text-xl text-muted-foreground">{athlete.sport} - {athlete.position}</p>
-                    <div className="flex flex-wrap justify-center sm:justify-start gap-2 text-xs text-muted-foreground mt-2">
+                    <div className="flex flex-wrap justify-center sm:justify-start gap-4 text-xs text-muted-foreground mt-2">
                         <span className="flex items-center"><Mail className="w-3 h-3 mr-1.5" /> {athlete.recruitmentInfo?.split('Contact: ')[1] || 'No contact info'}</span>
                         <span className="flex items-center"><Globe className="w-3 h-3 mr-1.5" /> {athlete.location}</span>
                         {athlete.age && <span className="flex items-center"><User className="w-3 h-3 mr-1.5" /> Age: {athlete.age}</span>}
                     </div>
+                </div>
+                <div className="text-center hidden sm:block">
+                     <div style={{ background: 'white', padding: '8px', borderRadius: '8px' }}>
+                        <QRCode value={fullUrl} size={80} />
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2 font-semibold flex items-center gap-1 justify-center">
+                        <QrCode className="w-3 h-3" /> Scan for Live Profile
+                    </p>
                 </div>
             </header>
 
@@ -128,6 +140,14 @@ export function AthleteResume({ athlete }: { athlete: Athlete }) {
                     </div>
                 </div>
             </main>
+             <div className="text-center mt-8 sm:hidden">
+                 <div style={{ background: 'white', padding: '8px', borderRadius: '8px', display: 'inline-block' }}>
+                    <QRCode value={fullUrl} size={100} />
+                </div>
+                <p className="text-xs text-muted-foreground mt-2 font-semibold flex items-center gap-1 justify-center">
+                    <QrCode className="w-3 h-3" /> Scan for Live Profile
+                </p>
+            </div>
         </CardContent>
     </Card>
   );

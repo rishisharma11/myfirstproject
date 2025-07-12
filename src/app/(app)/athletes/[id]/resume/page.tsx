@@ -63,6 +63,7 @@ export default function ResumePage() {
   const params = useParams();
   const [athlete, setAthlete] = useState<Athlete | null>(null);
   const [isClient, setIsClient] = useState(false);
+  const [fullUrl, setFullUrl] = useState('');
 
   useEffect(() => {
     setIsClient(true);
@@ -71,6 +72,8 @@ export default function ResumePage() {
       const foundAthlete = mockAthletes.find(a => a.id === athleteId);
       if (foundAthlete) {
         setAthlete(foundAthlete);
+        // Construct the full URL for the QR code
+        setFullUrl(`${window.location.origin}/athletes/${athleteId}`);
       } else {
         // In a real app you might redirect to a 404 page
         // For this mock, we'll just show nothing or you could redirect
@@ -110,7 +113,7 @@ export default function ResumePage() {
                     Print / Save as PDF
                 </Button>
             </div>
-            <AthleteResume athlete={athlete} />
+            <AthleteResume athlete={athlete} fullUrl={fullUrl} />
         </div>
     </div>
   );
