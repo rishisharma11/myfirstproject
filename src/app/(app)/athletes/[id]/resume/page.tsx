@@ -55,7 +55,8 @@ const mockAthletes: Athlete[] = [
     recruitmentInfo: "Available for transfer. Contact: maria.r@example.com", 
     skills: ["Finishing", "Speed", "Dribbling", "Off-ball movement"], 
     currentClub: "Real Madrid Femenino", 
-    previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }] 
+    previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }],
+    academicBackground: [{ institution: "University of Madrid", degree: "B.Sc. Kinesiology", period: "2019-2023" }],
   },
 ];
 

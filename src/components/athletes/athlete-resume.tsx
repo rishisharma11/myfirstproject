@@ -6,7 +6,7 @@ import type { Athlete } from '@/types';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode } from 'lucide-react';
+import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode as QrCodeIcon } from 'lucide-react';
 import QRCode from "react-qr-code";
 
 const ResumeSection = ({ title, icon: Icon, children }: { title: string, icon: React.ElementType, children: React.ReactNode }) => (
@@ -49,7 +49,7 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                         <QRCode value={fullUrl} size={80} />
                     </div>
                     <p className="text-xs text-muted-foreground mt-2 font-semibold flex items-center gap-1 justify-center">
-                        <QrCode className="w-3 h-3" /> Scan for Live Profile
+                        <QrCodeIcon className="w-3 h-3" /> Scan for Live Profile
                     </p>
                 </div>
             </header>
@@ -145,7 +145,7 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                     <QRCode value={fullUrl} size={100} />
                 </div>
                 <p className="text-xs text-muted-foreground mt-2 font-semibold flex items-center gap-1 justify-center">
-                    <QrCode className="w-3 h-3" /> Scan for Live Profile
+                    <QrCodeIcon className="w-3 h-3" /> Scan for Live Profile
                 </p>
             </div>
         </CardContent>
