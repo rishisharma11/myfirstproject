@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -80,7 +81,7 @@ export default function TrialsPage() {
               <Select value={selectedLocation} onValueChange={setSelectedLocation}>
                 <SelectTrigger id="filter-location">
                   <SelectValue placeholder="Select location" />
-                </SelectTrigger>
+                </Trigger>
                 <SelectContent>
                   {locations.map(location => <SelectItem key={location} value={location}>{location}</SelectItem>)}
                 </SelectContent>
