@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode as QrCodeIcon, Ruler, Weight, Calendar } from 'lucide-react';
 import QRCode from "react-qr-code";
+import { cn } from '@/lib/utils';
 
 const ResumeSection = ({ title, icon: Icon, children, className }: { title: string, icon: React.ElementType, children: React.ReactNode, className?: string }) => (
     <section className={cn("mb-6", className)}>
