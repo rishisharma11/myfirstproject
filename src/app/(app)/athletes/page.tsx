@@ -18,10 +18,14 @@ const mockAthletes: Athlete[] = [
   { id: "4", name: "Chloe Dubois", sport: "Tennis", position: "Right-handed", profilePictureUrl: "https://placehold.co/400x300.png?a=4", location: "Paris, France", keyStats: [{ label: "WTA Ranking", value: 32 }] },
   { id: "5", name: "David Miller", sport: "American Football", position: "Quarterback", profilePictureUrl: "https://placehold.co/400x300.png?a=5", location: "Texas, USA", keyStats: [{ label: "Passing Yards", value: 3200 }] },
   { id: "6", name: "Aisha Khan", sport: "Cricket", position: "Batsman", profilePictureUrl: "https://placehold.co/400x300.png?a=6", location: "Mumbai, India", keyStats: [{ label: "Batting Avg", value: 45.7 }] },
+  { id: '7', name: 'Rohan Kumar', sport: 'Sepak Takraw', position: 'Tekong', profilePictureUrl: 'https://storage.googleapis.com/aichat-user-images-prod/6ad5d8c6-a675-430c-ab22-2a738c62c2f0', location: 'New Delhi, India', keyStats: [{label: 'Service Aces', value: 45}] },
+  { id: '8', name: 'Elena Petrova', sport: 'Gymnastics', position: 'All-around', profilePictureUrl: 'https://placehold.co/400x300.png?a=8', location: 'Moscow, Russia', keyStats: [{label: 'Total Score', value: 58.75}]},
+  { id: '9', name: 'Jake Sullivan', sport: 'Golf', position: 'Pro Golfer', profilePictureUrl: 'https://placehold.co/400x300.png?a=9', location: 'Augusta, USA', keyStats: [{label: 'Handicap', value: '+2'}]},
+  { id: '10', name: 'Mei Lin', sport: 'Table Tennis', position: 'Attacker', profilePictureUrl: 'https://placehold.co/400x300.png?a=10', location: 'Shanghai, China', keyStats: [{label: 'World Rank', value: 3}]},
 ];
 
-const sports = ["All", "Basketball", "Soccer", "Swimming", "Tennis", "American Football", "Cricket"];
-const locations = ["All", "New York, USA", "Madrid, Spain", "Tokyo, Japan", "Paris, France", "Texas, USA", "Mumbai, India"];
+const sports = ["All", "Basketball", "Soccer", "Swimming", "Tennis", "American Football", "Cricket", "Sepak Takraw", "Gymnastics", "Golf", "Table Tennis"];
+const locations = ["All", "New York, USA", "Madrid, Spain", "Tokyo, Japan", "Paris, France", "Texas, USA", "Mumbai, India", "New Delhi, India", "Moscow, Russia", "Augusta, USA", "Shanghai, China"];
 const positionsBySport: Record<string, string[]> = {
   All: [],
   Basketball: ["All", "Point Guard", "Shooting Guard", "Center"],
@@ -30,6 +34,10 @@ const positionsBySport: Record<string, string[]> = {
   Cricket: ["All", "Batsman", "Bowler", "All-rounder"],
   Tennis: ["All", "Right-handed", "Left-handed"],
   Swimming: ["All", "Freestyle", "Breaststroke", "Butterfly"],
+  "Sepak Takraw": ["All", "Tekong", "Killer", "Feeder"],
+  Gymnastics: ["All", "All-around", "Floor", "Vault"],
+  Golf: ["All", "Pro Golfer", "Amateur"],
+  "Table Tennis": ["All", "Attacker", "Defender"],
 };
 
 
