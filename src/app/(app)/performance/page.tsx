@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { BarChart3, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle, LineChart, TrendingUp, Upload, FileText, Trash2, X } from "lucide-react";
+import { BarChart3, Calendar as CalendarIcon, Flame, HeartPulse, Loader2, PlusCircle, LineChart, TrendingUp, Upload, FileText, Trash2, X, Running, Bike, Dumbbell, Star, Droplets, Footprints, BrainCircuit } from "lucide-react";
 import { format, subDays } from 'date-fns';
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
@@ -21,6 +21,7 @@ import {
   ChartTooltip as ChartTooltipWrapper,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { Textarea } from '@/components/ui/textarea';
 
 const mockActivities: FitnessActivity[] = [
   { id: "1", date: new Date(2024, 6, 28), type: "Running", duration: 30, calories: 300, notes: "Morning run in the park" },
@@ -36,15 +37,28 @@ const mockGameLogs: GameLog[] = [
 
 const activityTypes = ["Running", "Cycling", "Weight Training", "Swimming", "Walking", "Yoga", "HIIT", "Other"];
 
+const activityIcons = {
+  "Running": <Running className="w-5 h-5" />,
+  "Cycling": <Bike className="w-5 h-5" />,
+  "Weight Training": <Dumbbell className="w-5 h-5" />,
+  "Swimming": <Droplets className="w-5 h-5" />,
+  "Walking": <Footprints className="w-5 h-5" />,
+  "Yoga": <BrainCircuit className="w-5 h-5" />,
+  "HIIT": <Flame className="w-5 h-5" />,
+  "Other": <Star className="w-5 h-5" />,
+};
+
+
 export default function PerformancePage() {
   const { toast } = useToast();
   const [activities, setActivities] = useState<FitnessActivity[]>(mockActivities);
   const [gameLogs, setGameLogs] = useState<GameLog[]>(mockGameLogs);
-  const [currentDate, setCurrentDate] = useState<Date | undefined>(new Date());
+  const [activityDate, setActivityDate] = useState<Date | undefined>(new Date());
   
   const [activityType, setActivityType] = useState<string>("");
   const [duration, setDuration] = useState<string>("");
   const [calories, setCalories] = useState<string>("");
+  const [notes, setNotes] = useState<string>("");
   const [isLogging, setIsLogging] = useState(false);
 
   // State for game logs
@@ -61,7 +75,7 @@ export default function PerformancePage() {
   useEffect(() => {
     // Initialize dates on client to avoid hydration mismatch
     const today = new Date();
-    setCurrentDate(today);
+    setActivityDate(today);
     setLogDate(today);
   }, []);
   
@@ -110,6 +124,37 @@ export default function PerformancePage() {
       }, 1000);
   };
   
+  const handleLogActivity = (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!activityDate || !activityType || !duration) {
+           toast({
+              variant: "destructive",
+              title: "Missing Information",
+              description: "Please select a date, activity type, and duration.",
+          });
+          return;
+      }
+      setIsLogging(true);
+      const newActivity: FitnessActivity = {
+        id: `act-${Date.now()}`,
+        date: activityDate,
+        type: activityType,
+        duration: parseInt(duration),
+        calories: parseInt(calories) || 0,
+        notes: notes,
+      };
+
+      setTimeout(() => {
+        setActivities(prev => [newActivity, ...prev].sort((a,b) => b.date.getTime() - a.date.getTime()));
+        toast({ title: "Activity Logged!", description: `${activityType} for ${duration} minutes has been saved.` });
+        setActivityType('');
+        setDuration('');
+        setCalories('');
+        setNotes('');
+        setIsLogging(false);
+      }, 1000);
+  };
+
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files) {
@@ -154,7 +199,7 @@ export default function PerformancePage() {
   }, [performanceChartData, selectedMetric]);
 
 
-  if (currentDate === undefined || logDate === undefined) {
+  if (activityDate === undefined || logDate === undefined) {
     return (
       <div className="flex items-center justify-center h-full">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
@@ -246,18 +291,18 @@ export default function PerformancePage() {
             <CardDescription>Record your workouts and physical activities here.</CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-4">
+            <form onSubmit={handleLogActivity} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <Label>Date</Label>
                    <Popover>
                     <PopoverTrigger asChild>
-                      <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !currentDate && "text-muted-foreground")}>
+                      <Button variant={"outline"} className={cn("w-full justify-start text-left font-normal", !activityDate && "text-muted-foreground")}>
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {currentDate ? format(currentDate, "PPP") : <span>Pick a date</span>}
+                        {activityDate ? format(activityDate, "PPP") : <span>Pick a date</span>}
                       </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={currentDate} onSelect={setCurrentDate} initialFocus /></PopoverContent>
+                    <PopoverContent className="w-auto p-0"><Calendar mode="single" selected={activityDate} onSelect={setActivityDate} initialFocus /></PopoverContent>
                   </Popover>
                 </div>
                 <div>
@@ -277,10 +322,16 @@ export default function PerformancePage() {
                   <Input type="number" value={duration} onChange={(e) => setDuration(e.target.value)} placeholder="e.g., 30" />
                 </div>
                 <div>
-                  <Label>Calories Burned</Label>
+                  <Label>Calories Burned (optional)</Label>
                   <Input type="number" value={calories} onChange={(e) => setCalories(e.target.value)} placeholder="e.g., 300" />
                 </div>
               </div>
+              
+              <div>
+                <Label>Notes (optional)</Label>
+                <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="e.g., Felt strong, focused on form." />
+              </div>
+
               <Button type="submit" className="w-full sm:w-auto" disabled={isLogging}>
                 {isLogging ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <PlusCircle className="mr-2 h-4 w-4" />}
                 Log Activity
@@ -289,6 +340,83 @@ export default function PerformancePage() {
           </CardContent>
         </Card>
       </div>
+
+       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <Card className="shadow-lg">
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl flex items-center">Activity Log</CardTitle>
+                    <CardDescription>Your recently logged training sessions.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    {activities.length > 0 ? (
+                        <ul className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+                            {activities.map(activity => (
+                                <li key={activity.id} className="flex items-center gap-4 p-3 bg-muted/50 rounded-lg">
+                                    <div className="text-primary">{activityIcons[activity.type as keyof typeof activityIcons] || <Star className="w-5 h-5"/>}</div>
+                                    <div className="flex-1">
+                                        <p className="font-semibold">{activity.type}</p>
+                                        <p className="text-sm text-muted-foreground">{format(activity.date, 'MMM d, yyyy')}</p>
+                                    </div>
+                                    <div className="text-right">
+                                        <p>{activity.duration} min</p>
+                                        {activity.calories > 0 && <p className="text-sm text-muted-foreground">{activity.calories} kcal</p>}
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                         <div className="text-center py-8 text-muted-foreground">
+                            <HeartPulse className="mx-auto h-12 w-12" />
+                            <p className="mt-4 font-semibold">No Activities Logged</p>
+                            <p className="text-sm">Use the form above to log your first activity.</p>
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+
+            <Card className="shadow-lg">
+                <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center">
+                    <Upload className="w-7 h-7 mr-2 text-accent" /> Upload Records
+                </CardTitle>
+                <CardDescription>Store medical reports, physio notes, or coach feedback.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed rounded-lg">
+                        <input
+                            type="file"
+                            multiple
+                            ref={fileInputRef}
+                            onChange={handleFileUpload}
+                            className="hidden"
+                        />
+                        <Button onClick={() => fileInputRef.current?.click()}>
+                            <Upload className="mr-2 h-4 w-4" /> Select Files to Upload
+                        </Button>
+                        <p className="mt-2 text-xs text-muted-foreground">PDF, DOCX, MP4, MOV up to 50MB</p>
+                    </div>
+                </CardContent>
+                {uploadedFiles.length > 0 && (
+                    <CardFooter className="flex-col items-start pt-0">
+                        <h3 className="text-sm font-medium mb-2">Uploaded Files:</h3>
+                        <ul className="w-full space-y-2 max-h-[150px] overflow-y-auto pr-2">
+                            {uploadedFiles.map((file, index) => (
+                                <li key={index} className="flex items-center justify-between p-2 bg-muted/50 rounded-md text-sm">
+                                <div className="flex items-center gap-2 overflow-hidden">
+                                    <FileText className="h-4 w-4 flex-shrink-0" />
+                                    <span className="font-medium truncate">{file.name}</span>
+                                    <span className="text-muted-foreground whitespace-nowrap">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                                </div>
+                                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => removeFile(file.name)}>
+                                    <Trash2 className="h-4 w-4 text-destructive"/>
+                                </Button>
+                                </li>
+                            ))}
+                        </ul>
+                    </CardFooter>
+                )}
+            </Card>
+        </div>
       
        <Card className="shadow-lg">
         <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -333,50 +461,6 @@ export default function PerformancePage() {
           )}
         </CardContent>
       </Card>
-
-      <Card className="shadow-lg">
-        <CardHeader>
-          <CardTitle className="font-headline text-2xl flex items-center">
-            <Upload className="w-7 h-7 mr-2 text-accent" /> Upload Medical & Performance Records
-          </CardTitle>
-          <CardDescription>Store coach feedback, medical reports, physio notes, or analysis files.</CardDescription>
-        </CardHeader>
-        <CardContent>
-            <div className="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed rounded-lg">
-                 <input
-                    type="file"
-                    multiple
-                    ref={fileInputRef}
-                    onChange={handleFileUpload}
-                    className="hidden"
-                />
-                <Button onClick={() => fileInput.current?.click()}>
-                    <Upload className="mr-2 h-4 w-4" /> Select Files to Upload
-                </Button>
-                <p className="mt-2 text-xs text-muted-foreground">PDF, DOCX, MP4, MOV up to 50MB</p>
-            </div>
-        </CardContent>
-        {uploadedFiles.length > 0 && (
-            <CardFooter className="flex-col items-start">
-                <h3 className="text-sm font-medium mb-2">Uploaded Files:</h3>
-                <ul className="w-full space-y-2">
-                    {uploadedFiles.map((file, index) => (
-                        <li key={index} className="flex items-center justify-between p-2 bg-muted/50 rounded-md text-sm">
-                           <div className="flex items-center gap-2">
-                             <FileText className="h-4 w-4" />
-                             <span className="font-medium">{file.name}</span>
-                             <span className="text-muted-foreground">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
-                           </div>
-                           <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => removeFile(file.name)}>
-                             <Trash2 className="h-4 w-4 text-destructive"/>
-                           </Button>
-                        </li>
-                    ))}
-                </ul>
-            </CardFooter>
-        )}
-      </Card>
-
     </div>
   );
 }
