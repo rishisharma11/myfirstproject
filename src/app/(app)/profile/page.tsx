@@ -40,7 +40,7 @@ const mockUserAsAthlete: Athlete = {
 };
 
 
-function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
+function CreatePost({ user, onPost }: { user: Athlete, onPost: (data: NewPostData) => void }) {
   const { toast } = useToast();
   const [content, setContent] = useState("");
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -97,18 +97,18 @@ function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
   return (
     <Card className="mb-8">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Share an Achievement</CardTitle>
+        <CardTitle className="font-headline text-2xl">Share an Update</CardTitle>
         <CardDescription>Let the community know what you've been up to. This will appear on the newsfeed.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-[auto,1fr] gap-4">
           <Avatar>
-            <AvatarImage src="https://placehold.co/100x100.png" alt="User Avatar" />
-            <AvatarFallback>SI</AvatarFallback>
+            <AvatarImage src={user.profilePictureUrl} alt={user.name} />
+            <AvatarFallback>{user.name.split(" ").map(n => n[0]).join("")}</AvatarFallback>
           </Avatar>
           <div className="space-y-4">
             <Textarea
-              placeholder="What's new?"
+              placeholder={`What's on your mind, ${user.name.split(" ")[0]}?`}
               className="w-full text-base"
               rows={3}
               value={content}
@@ -148,7 +148,7 @@ function CreatePost({ onPost }: { onPost: (data: NewPostData) => void }) {
                 <ImagePlus className="h-6 w-6" />
                 <span className="sr-only">Add image</span>
               </Button>
-              <Button onClick={handleSubmit}>Post Achievement</Button>
+              <Button onClick={handleSubmit}>Post Update</Button>
             </div>
           </div>
         </div>
@@ -290,7 +290,7 @@ export default function UserProfilePage() {
     }
 
     toast({
-        title: "Achievement Posted!",
+        title: "Update Posted!",
         description: "Your new post is now live on the newsfeed.",
     });
   };
@@ -381,6 +381,8 @@ export default function UserProfilePage() {
           )}
         </CardContent>
       </Card>
+      
+      <CreatePost user={athlete} onPost={handleCreatePost} />
 
       <Tabs defaultValue="overview" className="w-full">
         <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-6">
@@ -524,7 +526,6 @@ export default function UserProfilePage() {
         </TabsContent>
 
         <TabsContent value="achievements">
-            <CreatePost onPost={handleCreatePost} />
             <Card>
                 <CardHeader>
                     <div className="flex justify-between items-center">

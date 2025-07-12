@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { User, BarChart3, Calendar, Compass, Sparkles } from 'lucide-react';
+import { User, BarChart3, Calendar, Compass, Sparkles, Newspaper } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { format } from 'date-fns';
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
@@ -126,7 +126,10 @@ export default function DashboardPage() {
 
             <section className="space-y-6">
                  <CardHeader className="px-0">
-                    <CardTitle className="font-headline text-2xl">Community Newsfeed</CardTitle>
+                    <CardTitle className="font-headline text-2xl flex items-center">
+                        <Newspaper className="w-7 h-7 mr-3 text-primary" />
+                        Community Newsfeed
+                    </CardTitle>
                 </CardHeader>
                 {posts.map(post => (
                     <PostCard key={post.id} post={post} />
