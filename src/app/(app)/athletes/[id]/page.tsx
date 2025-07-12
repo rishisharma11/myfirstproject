@@ -98,7 +98,7 @@ export default function AthleteProfilePage() {
       };
       const result = await athleteProfileSummary(input);
       setSummary(result);
-    } catch (error) => {
+    } catch (error) {
       console.error("Error generating summary:", error);
       toast({
         variant: "destructive",
