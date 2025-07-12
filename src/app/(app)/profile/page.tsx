@@ -36,6 +36,11 @@ const mockUserAsAthlete: Athlete = {
   achievements: ["Early Adopter Award", "Top Contributor 2024", "Bug Squasher Badge"],
   recruitmentInfo: "Open to collaboration and new feature suggestions.",
   skills: ["Problem Solving", "UI/UX Feedback", "Feature Testing", "Enthusiasm"],
+  endorsements: [
+      { skill: "Enthusiasm", count: 99 },
+      { skill: "Feature Testing", count: 54 },
+      { skill: "Problem Solving", count: 21 },
+  ],
   currentClub: "SpotIn Core Team",
   previousExperience: [{ team: "Beta Testers United", period: "2023", achievements: ["Provided key feedback for initial launch"] }],
 };
@@ -599,6 +604,28 @@ export default function UserProfilePage() {
                   <CardFooter>
                        <Button variant="secondary" className="w-full">Redeem in Marketplace</Button>
                   </CardFooter>
+              </Card>
+              <Card>
+                <CardHeader>
+                <CardTitle className="font-headline text-xl flex items-center">
+                    <Star className="w-5 h-5 mr-2 text-yellow-500 fill-yellow-400"/>
+                    Endorsements
+                </CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {athlete.endorsements && athlete.endorsements.length > 0 ? (
+                        <ul className="space-y-3">
+                            {athlete.endorsements.map(endorsement => (
+                                <li key={endorsement.skill} className="flex items-center">
+                                    <Badge variant="outline" className="font-semibold mr-3">{endorsement.count}</Badge>
+                                    <span className="font-medium text-foreground/90">{endorsement.skill}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="text-muted-foreground text-sm">No endorsements yet.</p>
+                    )}
+                </CardContent>
               </Card>
           </div>
       </div>

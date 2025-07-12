@@ -36,6 +36,11 @@ export interface Certificate {
     verified: boolean;
 }
 
+export interface Endorsement {
+    skill: string;
+    count: number;
+}
+
 export interface Athlete {
   id: string;
   name: string;
@@ -71,6 +76,7 @@ export interface Athlete {
   availability?: string; // e.g., "Available for contracts", "Seeking trials"
   recruitmentInfo?: string;
   skills?: string[];
+  endorsements?: Endorsement[];
   currentClub?: string;
   previousExperience?: Experience[];
 }
