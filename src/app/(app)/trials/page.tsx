@@ -2,14 +2,11 @@
 
 import React, { useState, useMemo } from 'react';
 import type { Trial } from '@/types';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import Link from 'next/link';
-import { format } from 'date-fns';
-import { Search, MapPin, Calendar, Shield, ExternalLink, SlidersHorizontal, ClipboardList } from 'lucide-react';
+import { Search, SlidersHorizontal, ClipboardList } from 'lucide-react';
 import { TrialCard } from '@/components/trials/trial-card';
 
 const mockTrials: Trial[] = [
