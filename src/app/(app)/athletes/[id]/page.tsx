@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle, Download, Star, PlusCircle } from "lucide-react";
+import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle, Download, Star, PlusCircle, UserX } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -75,6 +75,10 @@ const mockAthletes: Athlete[] = [
     currentClub: "Real Madrid Femenino", 
     previousExperience: [{ team: "Atletico Madrid Femenino", period: "2019-2021" }] 
   },
+   { id: "3", name: "Kenji Tanaka", sport: "Swimming", position: "Freestyle", profilePictureUrl: "https://placehold.co/400x300.png?a=3", location: "Tokyo, Japan", keyStats: [{ label: "100m Freestyle", value: "48.5s" }], skills: ["Flip Turns", "Endurance"], bio: "Dedicated swimmer with a focus on long-distance freestyle events." },
+  { id: "4", name: "Chloe Dubois", sport: "Tennis", position: "Right-handed", profilePictureUrl: "https://placehold.co/400x300.png?a=4", location: "Paris, France", keyStats: [{ label: "WTA Ranking", value: 32 }], skills: ["Serve", "Forehand"], bio: "Aggressive baseliner with a powerful serve." },
+  { id: "5", name: "David Miller", sport: "American Football", position: "Quarterback", profilePictureUrl: "https://placehold.co/400x300.png?a=5", location: "Texas, USA", keyStats: [{ label: "Passing Yards", value: 3200 }], skills: ["Pocket Presence", "Arm Strength"], bio: "Strategic quarterback with a knack for reading defenses." },
+  { id: "6", name: "Aisha Khan", sport: "Cricket", position: "Batsman", profilePictureUrl: "https://placehold.co/400x300.png?a=6", location: "Mumbai, India", keyStats: [{ label: "Batting Avg", value: 45.7 }], skills: ["Cover Drive", "Spin Play"], bio: "Elegant batsman known for her classic technique." },
 ];
 
 const MediaCard = ({ mediaItem }: { mediaItem: MediaItem }) => (
@@ -107,14 +111,14 @@ const MediaCard = ({ mediaItem }: { mediaItem: MediaItem }) => (
 export default function AthleteProfilePage() {
   const { toast } = useToast();
   const params = useParams();
-  const [athlete, setAthlete] = useState<Athlete | null>(null);
+  const [athlete, setAthlete] = useState<Athlete | null | undefined>(undefined);
   const [summary, setSummary] = useState<AthleteProfileSummaryOutput | null>(null);
   const [isLoadingSummary, setIsLoadingSummary] = useState(false);
   
   useEffect(() => {
     const athleteId = params.id as string;
     if (athleteId) {
-        const foundAthlete = mockAthletes.find(a => a.id === athleteId) || mockAthletes[0]; // Fallback to first athlete if ID not found
+        const foundAthlete = mockAthletes.find(a => a.id === athleteId);
         setAthlete(foundAthlete);
     }
   }, [params]);
@@ -156,14 +160,29 @@ export default function AthleteProfilePage() {
     });
     // In a real app, you would also update the state and make a backend call here.
   };
-
-  if (!athlete) {
+  
+  if (athlete === undefined) {
     return (
       <div className="flex items-center justify-center h-full">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
         <p className="ml-4 text-lg">Loading athlete profile...</p>
       </div>
     );
+  }
+
+  if (athlete === null) {
+      return (
+        <Card className="w-full max-w-md mx-auto mt-10">
+            <CardContent className="p-10 text-center">
+              <UserX className="w-16 h-16 text-destructive mx-auto mb-4" />
+              <h3 className="font-headline text-xl font-semibold mb-2">Athlete Not Found</h3>
+              <p className="text-muted-foreground mb-6">The profile you are looking for does not exist or has been moved.</p>
+              <Button asChild>
+                <Link href="/athletes">Discover Other Athletes</Link>
+              </Button>
+            </CardContent>
+          </Card>
+      );
   }
 
   return (
@@ -481,3 +500,5 @@ export default function AthleteProfilePage() {
     </div>
   );
 }
+
+    
