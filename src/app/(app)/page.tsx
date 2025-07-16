@@ -2,14 +2,13 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import type { Athlete, Post, CalendarEvent, NewPostData } from '@/types';
+import type { Athlete, Post, NewPostData } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { User, BarChart3, Calendar, Compass, Sparkles, Newspaper, UserPlus, Briefcase, Network as NetworkIcon, ImagePlus, X } from 'lucide-react';
+import { User, Compass, Sparkles, UserPlus, ImagePlus, X } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
-import { format } from 'date-fns';
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import { PostCard } from '@/components/newsfeed/news-card';
 import { mockUserAsAthlete } from '@/lib/mock-data';
@@ -262,5 +261,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
