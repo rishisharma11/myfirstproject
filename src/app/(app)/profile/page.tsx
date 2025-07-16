@@ -21,124 +21,6 @@ import Link from "next/link";
 import { mockUserAsAthlete } from "@/lib/mock-data";
 
 
-function CreatePost({ user, onPost }: { user: Athlete, onPost: (data: NewPostData) => void }) {
-  const { toast } = useToast();
-  const [content, setContent] = useState("");
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleImageSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      if (file.size > 4 * 1024 * 1024) { // 4MB limit
-        toast({
-          variant: "destructive",
-          title: "Image Too Large",
-          description: "Please select an image smaller than 4MB.",
-        });
-        return;
-      }
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const triggerFileSelect = () => {
-    fileInputRef.current?.click();
-  };
-
-  const removeImage = () => {
-    setImagePreview(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-  };
-
-  const handleSubmit = () => {
-    if (!content.trim() && !imagePreview) {
-      toast({
-        variant: "destructive",
-        title: "Empty Post",
-        description: "Please write something or add an image.",
-      });
-      return;
-    }
-    onPost({
-      content,
-      imageUrl: imagePreview || undefined,
-      aiHint: imagePreview ? "user uploaded photo" : undefined,
-    });
-    setContent("");
-    removeImage();
-  };
-
-  return (
-    <Card className="mb-8">
-      <CardHeader>
-        <CardTitle className="font-headline text-2xl">Share an Update</CardTitle>
-        <CardDescription>Let the community know what you've been up to. This will appear on the newsfeed.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="grid grid-cols-[auto,1fr] gap-4">
-          <Avatar>
-            <AvatarImage src={user.profilePictureUrl} alt={user.name} />
-            <AvatarFallback>{user.name.split(" ").map(n => n[0]).join("")}</AvatarFallback>
-          </Avatar>
-          <div className="space-y-4">
-            <Textarea
-              placeholder={`What's on your mind, ${user.name.split(" ")[0]}?`}
-              className="w-full text-base"
-              rows={3}
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-            />
-
-            {imagePreview && (
-              <div className="relative border rounded-lg overflow-hidden aspect-video max-h-[400px]">
-                <Image
-                  src={imagePreview}
-                  alt="Image preview"
-                  fill
-                  className="object-contain"
-                />
-                <Button
-                  variant="destructive"
-                  size="icon"
-                  className="absolute top-2 right-2 h-7 w-7 rounded-full opacity-70 hover:opacity-100 z-10"
-                  onClick={removeImage}
-                >
-                  <X className="h-4 w-4" />
-                  <span className="sr-only">Remove image</span>
-                </Button>
-              </div>
-            )}
-
-            <input
-              type="file"
-              ref={fileInputRef}
-              onChange={handleImageSelect}
-              className="hidden"
-              accept="image/png, image/jpeg, image/gif"
-            />
-            
-            <div className="flex justify-between items-center">
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary" onClick={triggerFileSelect}>
-                <ImagePlus className="h-6 w-6" />
-                <span className="sr-only">Add image</span>
-              </Button>
-              <Button onClick={handleSubmit}>Post Update</Button>
-            </div>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-
 export default function UserProfilePage() {
   const { toast } = useToast();
   const [athlete, setAthlete] = useState<Athlete | null>(null);
@@ -272,19 +154,6 @@ export default function UserProfilePage() {
       }
   };
   
-  const handleCreatePost = (newPostData: NewPostData) => {
-    if(newPostData.content && athlete){
-        setAthlete({
-            ...athlete,
-            achievements: [...(athlete.achievements || []), newPostData.content]
-        });
-    }
-
-    toast({
-        title: "Update Posted!",
-        description: "Your new post is now live on the newsfeed.",
-    });
-  };
 
   if (!athlete) {
     return (
@@ -378,8 +247,6 @@ export default function UserProfilePage() {
           )}
         </CardContent>
       </Card>
-      
-      <CreatePost user={athlete} onPost={handleCreatePost} />
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="md:col-span-2">
@@ -590,7 +457,7 @@ export default function UserProfilePage() {
                   </CardHeader>
                   <CardContent className="text-center">
                       <p className="text-5xl font-bold text-foreground">{athlete.creditPoints?.toLocaleString()}</p>
-                      <p className="text-muted-foreground mt-2">Earn points by logging activities, winning events, and getting endorsements.</p>
+                      <p className="text-muted-foreground mt-2">Earn points by logging activities, winning events, and gettin_g endorsements.</p>
                   </CardContent>
                   <CardFooter>
                        <Button variant="secondary" className="w-full">Redeem in Marketplace</Button>
@@ -623,3 +490,5 @@ export default function UserProfilePage() {
     </div>
   );
 }
+
+    

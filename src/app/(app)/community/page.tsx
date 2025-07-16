@@ -73,9 +73,11 @@ export default function CommunityHubPage() {
         <h2 className="font-headline text-3xl font-bold">Ready to Get Involved?</h2>
         <p className="mt-3 text-muted-foreground">Your community is waiting for you.</p>
         <Button asChild size="lg" className="mt-6">
-          <Link href="/profile">Update Your Profile to Connect</Link>
+          <Link href="/">Check the Newsfeed</Link>
         </Button>
       </section>
     </div>
   );
 }
+
+    
