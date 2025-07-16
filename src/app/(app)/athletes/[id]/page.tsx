@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle, Download, Star, PlusCircle, UserX, CheckCircle } from "lucide-react";
+import { BarChart3, Briefcase, Building, Calendar as CalendarIcon, History, Info, Loader2, MapPin, Medal, Sparkles, Zap, GraduationCap, Ruler, Weight, Calendar, Film, PlayCircle, Star, PlusCircle, UserX, CheckCircle, Printer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -154,7 +154,7 @@ export default function AthleteProfilePage() {
             <div className="mt-4 md:mt-0 flex flex-col sm:flex-row gap-2">
                <Button asChild variant="outline">
                 <Link href={`/athletes/${athlete.id}/resume`}>
-                  <Download className="mr-2 h-4 w-4" />
+                  <Printer className="mr-2 h-4 w-4" />
                   Print / Save as PDF
                 </Link>
               </Button>

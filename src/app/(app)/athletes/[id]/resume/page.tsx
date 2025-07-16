@@ -4,10 +4,12 @@
 import { useState, useEffect } from "react";
 import { useParams } from 'next/navigation';
 import type { Athlete } from "@/types";
-import { Loader2, Printer } from "lucide-react";
+import { Loader2, Printer, UserX } from "lucide-react";
 import { AthleteResume } from "@/components/athletes/athlete-resume";
 import { Button } from "@/components/ui/button";
 import { mockAthletes } from "@/lib/mock-data";
+import Link from 'next/link';
+import { Card, CardContent } from "@/components/ui/card";
 
 
 export default function ResumePage() {
@@ -35,7 +37,7 @@ export default function ResumePage() {
     }
   };
 
-  if (athlete === undefined) {
+  if (athlete === undefined || !isClient) {
     return (
       <div className="flex items-center justify-center h-screen bg-muted">
         <Loader2 className="w-12 h-12 animate-spin text-primary" />
@@ -49,7 +51,7 @@ export default function ResumePage() {
         <h2 className="text-2xl font-bold font-headline mb-2">Athlete Not Found</h2>
         <p className="text-muted-foreground mb-4">The resume you are looking for does not exist.</p>
         <Button asChild>
-          <a href="/athletes">Discover Other Athletes</a>
+          <Link href="/athletes">Discover Other Athletes</Link>
         </Button>
       </div>
     );
