@@ -48,11 +48,16 @@ export default function ResumePage() {
   if (athlete === null) {
     return (
        <div className="flex flex-col items-center justify-center h-screen bg-muted text-center p-4">
-        <h2 className="text-2xl font-bold font-headline mb-2">Athlete Not Found</h2>
-        <p className="text-muted-foreground mb-4">The resume you are looking for does not exist.</p>
-        <Button asChild>
-          <Link href="/athletes">Discover Other Athletes</Link>
-        </Button>
+        <Card className="w-full max-w-md">
+            <CardContent className="p-10 text-center">
+              <UserX className="w-16 h-16 text-destructive mx-auto mb-4" />
+              <h3 className="font-headline text-xl font-semibold mb-2">Athlete Not Found</h3>
+              <p className="text-muted-foreground mb-6">The resume you are looking for does not exist.</p>
+              <Button asChild>
+                <Link href="/athletes">Discover Other Athletes</Link>
+              </Button>
+            </CardContent>
+          </Card>
       </div>
     );
   }
