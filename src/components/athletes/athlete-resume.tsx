@@ -66,6 +66,27 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                        <p className="text-sm leading-relaxed">{athlete.bio || "No biography provided."}</p>
                     </ResumeSection>
 
+                    {athlete.keyStats && athlete.keyStats.length > 0 && (
+                        <ResumeSection title="Key Statistics" icon={Trophy}>
+                            <ul className="space-y-2 text-sm columns-1 sm:columns-2">
+                                {athlete.keyStats.map(stat => (
+                                    <li key={stat.label} className="flex justify-between items-center bg-muted/50 p-2 rounded-md">
+                                        <span className="text-muted-foreground">{stat.label}</span>
+                                        <span className="font-bold text-lg text-primary">{stat.value}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </ResumeSection>
+                    )}
+
+                    {athlete.achievements && athlete.achievements.length > 0 && (
+                        <ResumeSection title="Achievements" icon={Medal}>
+                            <ul className="list-disc list-inside space-y-1 columns-1 sm:columns-2">
+                                {athlete.achievements.map(ach => <li key={ach}>{ach}</li>)}
+                            </ul>
+                        </ResumeSection>
+                    )}
+
                     <ResumeSection title="Career History" icon={History}>
                         <ul className="space-y-4">
                             {athlete.currentClub && (
@@ -111,25 +132,6 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                             <div className="flex flex-wrap gap-1.5">
                                 {athlete.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
                             </div>
-                        </ResumeSection>
-                    )}
-                     {athlete.keyStats && athlete.keyStats.length > 0 && (
-                        <ResumeSection title="Key Statistics" icon={Trophy} className="mb-0">
-                            <ul className="space-y-2 text-sm">
-                                {athlete.keyStats.map(stat => (
-                                    <li key={stat.label} className="flex justify-between items-center">
-                                        <span className="text-muted-foreground">{stat.label}</span>
-                                        <span className="font-bold text-lg text-primary">{stat.value}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </ResumeSection>
-                    )}
-                    {athlete.achievements && athlete.achievements.length > 0 && (
-                        <ResumeSection title="Achievements" icon={Medal} className="mb-0">
-                            <ul className="list-disc list-inside space-y-1">
-                                {athlete.achievements.map(ach => <li key={ach}>{ach}</li>)}
-                            </ul>
                         </ResumeSection>
                     )}
                     {athlete.certificates && athlete.certificates.length > 0 && (
