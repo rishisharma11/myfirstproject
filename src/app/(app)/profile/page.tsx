@@ -8,7 +8,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Briefcase, Building, Camera, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap, PlusCircle, X, Edit, Trash2, ImagePlus, Star } from "lucide-react";
+import { BarChart3, Briefcase, Building, Camera, History, Info, Loader2, MapPin, Medal, Sparkles, User as UserIcon, Zap, PlusCircle, X, Edit, Trash2, ImagePlus, Star, Printer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Progress } from "@/components/ui/progress";
@@ -17,33 +17,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-
-// Mock data for the current user, presented as an athlete profile
-const mockUserAsAthlete: Athlete = {
-  id: "user-01",
-  name: "SpotIn User",
-  role: "Athlete",
-  sport: "Decathlon",
-  profilePictureUrl: "https://placehold.co/100x100.png",
-  location: "Cyberspace",
-  creditPoints: 1250,
-  keyStats: [
-    { label: "Profiles Viewed", value: 128 },
-    { label: "Activities Logged", value: 42 },
-    { label: "Matches Assessed", value: 15 },
-  ],
-  bio: "A dedicated user of the SpotIn platform, demonstrating versatility and a can-do attitude. Ready to take on any challenge and connect with the world of sports.",
-  achievements: ["Early Adopter Award", "Top Contributor 2024", "Bug Squasher Badge"],
-  recruitmentInfo: "Open to collaboration and new feature suggestions.",
-  skills: ["Problem Solving", "UI/UX Feedback", "Feature Testing", "Enthusiasm"],
-  endorsements: [
-      { skill: "Enthusiasm", count: 99 },
-      { skill: "Feature Testing", count: 54 },
-      { skill: "Problem Solving", count: 21 },
-  ],
-  currentClub: "SpotIn Core Team",
-  previousExperience: [{ team: "Beta Testers United", period: "2023", achievements: ["Provided key feedback for initial launch"] }],
-};
+import Link from "next/link";
+import { mockUserAsAthlete } from "@/lib/mock-data";
 
 
 function CreatePost({ user, onPost }: { user: Athlete, onPost: (data: NewPostData) => void }) {
@@ -351,7 +326,13 @@ export default function UserProfilePage() {
                 <MapPin className="w-4 h-4 mr-1.5" /> {athlete.location}
               </p>
             </div>
-            <div className="mt-4 md:mt-0">
+            <div className="mt-4 md:mt-0 flex flex-col sm:flex-row gap-2">
+              <Button asChild variant="outline">
+                <Link href={`/athletes/${athlete.id}/resume`}>
+                  <Printer className="mr-2 h-4 w-4" />
+                  Print / Save as PDF
+                </Link>
+              </Button>
               <Button onClick={handleGenerateSummary} disabled={isLoadingSummary}>
                 {isLoadingSummary ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />

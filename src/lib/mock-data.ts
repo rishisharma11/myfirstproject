@@ -2,7 +2,38 @@
 import type { Athlete } from "@/types";
 
 // This is the single source of truth for athlete mock data.
+
+export const mockUserAsAthlete: Athlete = {
+  id: "user-01",
+  name: "SpotIn User",
+  role: "Athlete",
+  sport: "Decathlon",
+  profilePictureUrl: "https://placehold.co/400x300.png?a=user",
+  location: "Cyberspace",
+  creditPoints: 1250,
+  keyStats: [
+    { label: "Profiles Viewed", value: 128 },
+    { label: "Activities Logged", value: 42 },
+    { label: "Matches Assessed", value: 15 },
+  ],
+  bio: "A dedicated user of the SpotIn platform, demonstrating versatility and a can-do attitude. Ready to take on any challenge and connect with the world of sports.",
+  achievements: ["Early Adopter Award", "Top Contributor 2024", "Bug Squasher Badge"],
+  recruitmentInfo: "Open to collaboration and new feature suggestions. Contact: user@spotin.com",
+  skills: ["Problem Solving", "UI/UX Feedback", "Feature Testing", "Enthusiasm"],
+  endorsements: [
+      { skill: "Enthusiasm", count: 99 },
+      { skill: "Feature Testing", count: 54 },
+      { skill: "Problem Solving", count: 21 },
+  ],
+  currentClub: "SpotIn Core Team",
+  previousExperience: [{ team: "Beta Testers United", period: "2023", achievements: ["Provided key feedback for initial launch"] }],
+  academicBackground: [{ institution: "University of Digital Arts", degree: "M.S. in Human-Computer Interaction", period: "2022-2024"}],
+  certificates: [{ name: "Certified Agile Professional", issuingBody: "Scrum Alliance", verified: true }],
+};
+
+
 export const mockAthletes: Athlete[] = [
+  mockUserAsAthlete,
   { 
     id: "1", 
     name: "Alex Johnson", 
