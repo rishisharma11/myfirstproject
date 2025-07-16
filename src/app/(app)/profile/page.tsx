@@ -152,7 +152,13 @@ export default function UserProfilePage() {
   const [editingClub, setEditingClub] = useState("");
 
   useEffect(() => {
-    setAthlete(mockUserAsAthlete);
+    // Load athlete data and check for a saved profile picture in localStorage
+    const savedAvatar = localStorage.getItem('userAvatar');
+    const initialAthlete = { ...mockUserAsAthlete };
+    if (savedAvatar) {
+      initialAthlete.profilePictureUrl = savedAvatar;
+    }
+    setAthlete(initialAthlete);
   }, []);
 
   const triggerFileSelect = () => {
@@ -164,10 +170,17 @@ export default function UserProfilePage() {
     if (file && athlete) {
       const reader = new FileReader();
       reader.onloadend = () => {
+        const newAvatarUrl = reader.result as string;
+        // Update state
         setAthlete({
           ...athlete,
-          profilePictureUrl: reader.result as string,
+          profilePictureUrl: newAvatarUrl,
         });
+        // Save to localStorage for persistence
+        localStorage.setItem('userAvatar', newAvatarUrl);
+        // Dispatch a custom event to notify other components like the navbar
+        window.dispatchEvent(new Event('avatarChanged'));
+
         toast({
           title: "Profile Picture Updated",
           description: "Your new profile picture has been set.",
@@ -260,9 +273,6 @@ export default function UserProfilePage() {
   };
   
   const handleCreatePost = (newPostData: NewPostData) => {
-    // In a real app, you'd probably use a global state manager or context
-    // to update the newsfeed. For now, we'll just show a toast.
-    // We can also optimistically add the achievement to the local state.
     if(newPostData.content && athlete){
         setAthlete({
             ...athlete,

@@ -14,14 +14,40 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LogOut, Settings, User, Package } from "lucide-react";
+import { useState, useEffect } from "react";
+
+const DEFAULT_AVATAR = "https://placehold.co/100x100.png";
 
 export function UserNav() {
+  const [avatarUrl, setAvatarUrl] = useState(DEFAULT_AVATAR);
+
+  useEffect(() => {
+    // Load avatar from localStorage on mount
+    const savedAvatar = localStorage.getItem('userAvatar');
+    if (savedAvatar) {
+      setAvatarUrl(savedAvatar);
+    }
+
+    // Listen for changes from other components
+    const handleAvatarChange = () => {
+      const updatedAvatar = localStorage.getItem('userAvatar');
+      setAvatarUrl(updatedAvatar || DEFAULT_AVATAR);
+    };
+
+    window.addEventListener('avatarChanged', handleAvatarChange);
+
+    // Cleanup listener on unmount
+    return () => {
+      window.removeEventListener('avatarChanged', handleAvatarChange);
+    };
+  }, []);
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-10 w-10">
-            <AvatarImage src="https://placehold.co/100x100.png" alt="User Avatar" data-ai-hint="user avatar" />
+            <AvatarImage src={avatarUrl} alt="User Avatar" data-ai-hint="user avatar" />
             <AvatarFallback>SI</AvatarFallback>
           </Avatar>
         </Button>
