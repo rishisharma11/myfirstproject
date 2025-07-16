@@ -17,7 +17,7 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog";
-import { Loader2, Heart, MessageCircle, UserPlus, MoreHorizontal } from "lucide-react";
+import { Loader2, Heart, MessageCircle, UserPlus, MoreHorizontal, ExternalLink } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { generateConnectionRequest } from "@/ai/flows/generate-connection-request";
 import { Textarea } from "@/components/ui/textarea";
@@ -107,15 +107,18 @@ export function PostCard({ post }: PostCardProps) {
         <CardContent className="p-4 pt-0">
           <p className="whitespace-pre-wrap mb-4">{post.content}</p>
           {post.imageUrl && (
-            <div className="relative aspect-video rounded-lg overflow-hidden border bg-black/10 dark:bg-black/20">
+            <a href={post.imageUrl} target="_blank" rel="noopener noreferrer" className="block relative aspect-video rounded-lg overflow-hidden border bg-black/10 dark:bg-black/20 group">
               <Image
                 src={post.imageUrl}
                 alt="Post image"
                 fill
-                className="object-contain"
+                className="object-contain group-hover:opacity-90 transition-opacity"
                 data-ai-hint={post.aiHint || "achievement photo"}
               />
-            </div>
+               <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ExternalLink className="w-8 h-8 text-white" />
+              </div>
+            </a>
           )}
         </CardContent>
 
