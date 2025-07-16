@@ -23,10 +23,20 @@ export default function ResumePage() {
     const athleteId = params.id as string;
     if (athleteId) {
       const foundAthlete = mockAthletes.find(a => a.id === athleteId);
-      setAthlete(foundAthlete || null);
+      
       if (foundAthlete) {
+        // If it's the main user, check for a custom avatar in localStorage
+        if (foundAthlete.id === 'user-01') {
+          const savedAvatar = localStorage.getItem('userAvatar');
+          if (savedAvatar) {
+            foundAthlete.profilePictureUrl = savedAvatar;
+          }
+        }
+        setAthlete(foundAthlete);
         // Construct the full URL for the QR code
         setFullUrl(`${window.location.origin}/athletes/${athleteId}`);
+      } else {
+        setAthlete(null);
       }
     }
   }, [params]);
