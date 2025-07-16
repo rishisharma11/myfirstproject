@@ -9,18 +9,12 @@ import { ArrowRight, BookUser, GraduationCap, Library, Search, User, Users } fro
 import Link from 'next/link';
 import type { Athlete } from '@/types';
 import { DashboardAthleteCard } from '@/components/dashboard/dashboard-athlete-card';
+import { mockAthletes } from '@/lib/mock-data';
 
 // Mock data for the dashboard
-const currentAthletes: Athlete[] = [
-  { id: "1", name: "Alex Johnson", sport: "Basketball", position: "Point Guard", profilePictureUrl: "https://placehold.co/100x100.png?a=1", location: "New York, USA", keyStats: [{ label: "Points/Game", value: 25.5 }], academicBackground: [{ institution: 'AIU', degree: 'B.Sc. Sports Science', period: '2021-2024'}] },
-  { id: "2", name: "Maria Rodriguez", sport: "Soccer", position: "Striker", profilePictureUrl: "https://placehold.co/100x100.png?a=2", location: "Madrid, Spain", keyStats: [{ label: "Goals", value: 18 }], academicBackground: [{ institution: 'AIU', degree: 'B.A. Arts', period: '2020-2023'}] },
-  { id: "6", name: "Aisha Khan", sport: "Cricket", position: "Batsman", profilePictureUrl: "https://placehold.co/100x100.png?a=6", location: "Mumbai, India", keyStats: [{ label: "Batting Avg", value: 45.7 }], academicBackground: [{ institution: 'AIU', degree: 'B.Com', period: '2022-2025'}] },
-];
+const currentAthletes: Athlete[] = mockAthletes.filter(a => ['1', '2', '6'].includes(a.id));
+const alumniAthletes: Athlete[] = mockAthletes.filter(a => ['3', '4'].includes(a.id));
 
-const alumniAthletes: Athlete[] = [
-    { id: "3", name: "Kenji Tanaka", sport: "Swimming", position: "Freestyle", profilePictureUrl: "https://placehold.co/100x100.png?a=3", location: "Tokyo, Japan", keyStats: [{ label: "100m Freestyle", value: "48.5s" }], academicBackground: [{ institution: 'AIU', degree: 'B.Eng', period: '2018-2022'}] },
-    { id: "4", name: "Chloe Dubois", sport: "Tennis", position: "Right-handed", profilePictureUrl: "https://placehold.co/100x100.png?a=4", location: "Paris, France", keyStats: [{ label: "WTA Ranking", value: 32 }], academicBackground: [{ institution: 'AIU', degree: 'B.A. History', period: '2017-2021'}] },
-];
 
 const DashboardStatCard = ({ title, value, icon: Icon }: { title: string, value: string | number, icon: React.ElementType }) => (
     <Card>
