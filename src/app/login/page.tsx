@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Trophy, ArrowRight, ArrowLeft, Loader2, MailCheck } from "lucide-react"
+import { Trophy, ArrowLeft, Loader2, MailCheck } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 
 type AuthView = "login" | "signup" | "forgotPassword" | "resetPassword";
@@ -27,7 +27,14 @@ export default function AuthenticationPage() {
   const { toast } = useToast()
   const [isLoading, setIsLoading] = useState(false)
   const [authView, setAuthView] = useState<AuthView>('login');
+  
+  // State for all form fields
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [code, setCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   
   const handleAuthAction = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -129,15 +136,15 @@ export default function AuthenticationPage() {
               <form onSubmit={handleResetPassword} className="space-y-4">
                  <div className="space-y-2">
                   <Label htmlFor="code">Verification Code</Label>
-                  <Input id="code" type="text" placeholder="123456" required />
+                  <Input id="code" type="text" placeholder="123456" required value={code} onChange={(e) => setCode(e.target.value)} />
                 </div>
                  <div className="space-y-2">
                   <Label htmlFor="new-password">New Password</Label>
-                  <Input id="new-password" type="password" required />
+                  <Input id="new-password" type="password" required value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
                 </div>
                  <div className="space-y-2">
                   <Label htmlFor="confirm-password">Confirm New Password</Label>
-                  <Input id="confirm-password" type="password" required />
+                  <Input id="confirm-password" type="password" required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
                 </div>
                 <Button type="submit" className="w-full" disabled={isLoading}>
                   {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Reset Password & Login"}
@@ -164,7 +171,7 @@ export default function AuthenticationPage() {
                 <form onSubmit={handleAuthAction} className="space-y-4">
                   <div className="space-y-2">
                     <Label htmlFor="email-login">Email</Label>
-                    <Input id="email-login" type="email" placeholder="m@example.com" required />
+                    <Input id="email-login" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center">
@@ -173,7 +180,7 @@ export default function AuthenticationPage() {
                         Forgot your password?
                       </Button>
                     </div>
-                    <Input id="password-login" type="password" required />
+                    <Input id="password-login" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
                   </div>
                   <Button type="submit" className="w-full" disabled={isLoading}>
                     {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Sign In"}
@@ -192,15 +199,15 @@ export default function AuthenticationPage() {
                  <form onSubmit={handleAuthAction} className="space-y-4">
                     <div className="space-y-2">
                       <Label htmlFor="name-signup">Full Name</Label>
-                      <Input id="name-signup" placeholder="Alex Johnson" required />
+                      <Input id="name-signup" placeholder="Alex Johnson" required value={name} onChange={(e) => setName(e.target.value)} />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email-signup">Email</Label>
-                      <Input id="email-signup" type="email" placeholder="m@example.com" required />
+                      <Input id="email-signup" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="password-signup">Password</Label>
-                      <Input id="password-signup" type="password" required />
+                      <Input id="password-signup" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
                     </div>
                     <Button type="submit" className="w-full" disabled={isLoading}>
                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Create Account"}
