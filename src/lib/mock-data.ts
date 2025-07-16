@@ -5,12 +5,12 @@ import type { Athlete } from "@/types";
 
 export const mockUserAsAthlete: Athlete = {
   id: "user-01",
-  name: "Rohan Kumar",
+  name: "Rishi Sharma",
   role: "Athlete",
   sport: "Sepak Takraw",
   position: "Tekong (Server)",
   profilePictureUrl: "https://placehold.co/400x300.png?a=user",
-  location: "New Delhi, India",
+  location: "Kochi, India",
   creditPoints: 1250,
   keyStats: [
     { label: "Matches Won", value: 87 },
@@ -24,16 +24,16 @@ export const mockUserAsAthlete: Athlete = {
     "Sub-Junior Division Champion",
     "State-Level Gold Medalist"
   ],
-  recruitmentInfo: "Seeking professional club opportunities and sponsorships. Contact: rohan.k@example.com",
+  recruitmentInfo: "Seeking professional club opportunities and sponsorships. Contact: rishi.s@example.com",
   skills: ["Horse Kick Serve", "Sunback Spike", "Rolling Spike", "Team Coordination", "Defensive Blocks"],
   endorsements: [
       { skill: "Horse Kick Serve", count: 78 },
       { skill: "Team Coordination", count: 45 },
       { skill: "Rolling Spike", count: 32 },
   ],
-  currentClub: "Delhi University Team",
+  currentClub: "Cochin University of Science and Technology",
   previousExperience: [{ team: "Junior State Team", period: "2019-2021", achievements: ["Led team to national finals"] }],
-  academicBackground: [{ institution: "University of Delhi", degree: "B.A. in Physical Education", period: "2021-2024"}],
+  academicBackground: [{ institution: "Cochin University of Science and Technology", degree: "B.Tech in Information Technology", period: "2021-2025"}],
   certificates: [{ name: "Certified National Coach - Level 1", issuingBody: "Sepak Takraw Federation of India", verified: true }],
 };
 
