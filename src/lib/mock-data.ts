@@ -5,30 +5,36 @@ import type { Athlete } from "@/types";
 
 export const mockUserAsAthlete: Athlete = {
   id: "user-01",
-  name: "SpotIn User",
+  name: "Rohan Kumar",
   role: "Athlete",
-  sport: "Decathlon",
+  sport: "Sepak Takraw",
+  position: "Tekong (Server)",
   profilePictureUrl: "https://placehold.co/400x300.png?a=user",
-  location: "Cyberspace",
+  location: "New Delhi, India",
   creditPoints: 1250,
   keyStats: [
-    { label: "Profiles Viewed", value: 128 },
-    { label: "Activities Logged", value: 42 },
-    { label: "Matches Assessed", value: 15 },
+    { label: "Matches Won", value: 87 },
+    { label: "Tournaments Won", value: 12 },
+    { label: "Service Aces", value: 154 },
   ],
-  bio: "A dedicated user of the SpotIn platform, demonstrating versatility and a can-do attitude. Ready to take on any challenge and connect with the world of sports.",
-  achievements: ["Early Adopter Award", "Top Contributor 2024", "Bug Squasher Badge"],
-  recruitmentInfo: "Open to collaboration and new feature suggestions. Contact: user@spotin.com",
-  skills: ["Problem Solving", "UI/UX Feedback", "Feature Testing", "Enthusiasm"],
+  bio: "A dedicated and decorated Sepak Takraw player with a powerful Horse Kick serve. Progressed through the ranks from sub-junior level to representing at the All-India University Nationals. Passionate about growing the sport in the region.",
+  achievements: [
+    "All-India University National Player",
+    "Junior National Champion",
+    "Sub-Junior Division Champion",
+    "State-Level Gold Medalist"
+  ],
+  recruitmentInfo: "Seeking professional club opportunities and sponsorships. Contact: rohan.k@example.com",
+  skills: ["Horse Kick Serve", "Sunback Spike", "Rolling Spike", "Team Coordination", "Defensive Blocks"],
   endorsements: [
-      { skill: "Enthusiasm", count: 99 },
-      { skill: "Feature Testing", count: 54 },
-      { skill: "Problem Solving", count: 21 },
+      { skill: "Horse Kick Serve", count: 78 },
+      { skill: "Team Coordination", count: 45 },
+      { skill: "Rolling Spike", count: 32 },
   ],
-  currentClub: "SpotIn Core Team",
-  previousExperience: [{ team: "Beta Testers United", period: "2023", achievements: ["Provided key feedback for initial launch"] }],
-  academicBackground: [{ institution: "University of Digital Arts", degree: "M.S. in Human-Computer Interaction", period: "2022-2024"}],
-  certificates: [{ name: "Certified Agile Professional", issuingBody: "Scrum Alliance", verified: true }],
+  currentClub: "Delhi University Team",
+  previousExperience: [{ team: "Junior State Team", period: "2019-2021", achievements: ["Led team to national finals"] }],
+  academicBackground: [{ institution: "University of Delhi", degree: "B.A. in Physical Education", period: "2021-2024"}],
+  certificates: [{ name: "Certified National Coach - Level 1", issuingBody: "Sepak Takraw Federation of India", verified: true }],
 };
 
 
