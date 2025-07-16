@@ -5,8 +5,8 @@ import React from 'react';
 import type { Athlete } from '@/types';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Globe, GraduationCap, History, Mail, Medal, Phone, Trophy, User, Zap, QrCode as QrCodeIcon, Ruler, Weight, Calendar, CheckCircle } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Globe, GraduationCap, History, Mail, Medal, Trophy, User, Zap, QrCode as QrCodeIcon, Ruler, Weight, Calendar, CheckCircle } from 'lucide-react';
 import QRCode from "react-qr-code";
 import { cn } from '@/lib/utils';
 
@@ -23,6 +23,8 @@ const ResumeSection = ({ title, icon: Icon, children, className }: { title: stri
 );
 
 export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl: string }) {
+  const contactEmail = athlete.recruitmentInfo?.split('Contact: ')[1] || 'N/A';
+
   return (
     <Card className="w-full max-w-4xl mx-auto shadow-2xl print:shadow-none print:border-none">
         <CardContent className="p-8 print:p-0">
@@ -40,7 +42,7 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                     <h1 className="text-4xl font-bold font-headline text-primary">{athlete.name}</h1>
                     <p className="text-xl text-muted-foreground font-medium">{athlete.sport} {athlete.position && `- ${athlete.position}`}</p>
                     <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 text-xs text-muted-foreground mt-2">
-                        <span className="flex items-center"><Mail className="w-3 h-3 mr-1.5" /> {athlete.recruitmentInfo?.split('Contact: ')[1] || 'N/A'}</span>
+                        {contactEmail !== 'N/A' && <span className="flex items-center"><Mail className="w-3 h-3 mr-1.5" /> {contactEmail}</span>}
                         <span className="flex items-center"><Globe className="w-3 h-3 mr-1.5" /> {athlete.location}</span>
                         {athlete.age && <span className="flex items-center"><Calendar className="w-3 h-3 mr-1.5" /> {athlete.age} Years Old</span>}
                     </div>
@@ -88,40 +90,48 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                         </ul>
                     </ResumeSection>
                     
-                    <ResumeSection title="Education" icon={GraduationCap}>
-                        {athlete.academicBackground?.map((edu, index) => (
-                             <div key={index} className="relative pl-5">
-                                <div className="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-muted-foreground"></div>
-                                <h3 className="font-semibold text-base">{edu.institution}</h3>
-                                <p className="text-muted-foreground">{edu.degree}</p>
-                                <p className="text-muted-foreground text-xs font-semibold">{edu.period}</p>
-                            </div>
-                        ))}
-                    </ResumeSection>
+                    {athlete.academicBackground && athlete.academicBackground.length > 0 && (
+                        <ResumeSection title="Education" icon={GraduationCap}>
+                            {athlete.academicBackground.map((edu, index) => (
+                                <div key={index} className="relative pl-5">
+                                    <div className="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-muted-foreground"></div>
+                                    <h3 className="font-semibold text-base">{edu.institution}</h3>
+                                    <p className="text-muted-foreground">{edu.degree}</p>
+                                    <p className="text-muted-foreground text-xs font-semibold">{edu.period}</p>
+                                </div>
+                            ))}
+                        </ResumeSection>
+                    )}
                 </div>
 
                 {/* Right Column */}
                 <div className="md:col-span-1 space-y-6">
-                    <ResumeSection title="Key Skills" icon={Zap} className="mb-0">
-                        <div className="flex flex-wrap gap-1.5">
-                            {athlete.skills?.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
-                        </div>
-                    </ResumeSection>
-                     <ResumeSection title="Key Statistics" icon={Trophy} className="mb-0">
-                        <ul className="space-y-2 text-sm">
-                            {athlete.keyStats?.map(stat => (
-                                <li key={stat.label} className="flex justify-between items-center">
-                                    <span className="text-muted-foreground">{stat.label}</span>
-                                    <span className="font-bold text-lg text-primary">{stat.value}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </ResumeSection>
-                    <ResumeSection title="Achievements" icon={Medal} className="mb-0">
-                        <ul className="list-disc list-inside space-y-1">
-                            {athlete.achievements?.map(ach => <li key={ach}>{ach}</li>)}
-                        </ul>
-                    </ResumeSection>
+                    {athlete.skills && athlete.skills.length > 0 && (
+                        <ResumeSection title="Key Skills" icon={Zap} className="mb-0">
+                            <div className="flex flex-wrap gap-1.5">
+                                {athlete.skills.map(skill => <Badge key={skill} variant="secondary">{skill}</Badge>)}
+                            </div>
+                        </ResumeSection>
+                    )}
+                     {athlete.keyStats && athlete.keyStats.length > 0 && (
+                        <ResumeSection title="Key Statistics" icon={Trophy} className="mb-0">
+                            <ul className="space-y-2 text-sm">
+                                {athlete.keyStats.map(stat => (
+                                    <li key={stat.label} className="flex justify-between items-center">
+                                        <span className="text-muted-foreground">{stat.label}</span>
+                                        <span className="font-bold text-lg text-primary">{stat.value}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </ResumeSection>
+                    )}
+                    {athlete.achievements && athlete.achievements.length > 0 && (
+                        <ResumeSection title="Achievements" icon={Medal} className="mb-0">
+                            <ul className="list-disc list-inside space-y-1">
+                                {athlete.achievements.map(ach => <li key={ach}>{ach}</li>)}
+                            </ul>
+                        </ResumeSection>
+                    )}
                     {athlete.certificates && athlete.certificates.length > 0 && (
                         <ResumeSection title="Certifications" icon={CheckCircle} className="mb-0">
                             <ul className="space-y-2">
@@ -137,24 +147,26 @@ export function AthleteResume({ athlete, fullUrl }: { athlete: Athlete; fullUrl:
                             </ul>
                         </ResumeSection>
                     )}
-                    <ResumeSection title="Physical Attributes" icon={User} className="mb-0">
-                        <div className="grid grid-cols-2 gap-4">
-                            {athlete.physicalStats?.height && 
-                                <div className="text-center p-2 bg-muted/50 rounded-md">
-                                    <Ruler className="w-5 h-5 mx-auto text-muted-foreground mb-1"/>
-                                    <p className="font-bold text-sm">{athlete.physicalStats.height}</p>
-                                    <p className="text-xs text-muted-foreground">Height</p>
-                                </div>
-                            }
-                           {athlete.physicalStats?.weight && 
-                                <div className="text-center p-2 bg-muted/50 rounded-md">
-                                    <Weight className="w-5 h-5 mx-auto text-muted-foreground mb-1"/>
-                                    <p className="font-bold text-sm">{athlete.physicalStats.weight}</p>
-                                    <p className="text-xs text-muted-foreground">Weight</p>
-                                </div>
-                            }
-                        </div>
-                    </ResumeSection>
+                    {athlete.physicalStats && (athlete.physicalStats.height || athlete.physicalStats.weight) && (
+                        <ResumeSection title="Physical Attributes" icon={User} className="mb-0">
+                            <div className="grid grid-cols-2 gap-4">
+                                {athlete.physicalStats.height && 
+                                    <div className="text-center p-2 bg-muted/50 rounded-md">
+                                        <Ruler className="w-5 h-5 mx-auto text-muted-foreground mb-1"/>
+                                        <p className="font-bold text-sm">{athlete.physicalStats.height}</p>
+                                        <p className="text-xs text-muted-foreground">Height</p>
+                                    </div>
+                                }
+                               {athlete.physicalStats.weight && 
+                                    <div className="text-center p-2 bg-muted/50 rounded-md">
+                                        <Weight className="w-5 h-5 mx-auto text-muted-foreground mb-1"/>
+                                        <p className="font-bold text-sm">{athlete.physicalStats.weight}</p>
+                                        <p className="text-xs text-muted-foreground">Weight</p>
+                                    </div>
+                                }
+                            </div>
+                        </ResumeSection>
+                    )}
                 </div>
             </main>
              {fullUrl && (

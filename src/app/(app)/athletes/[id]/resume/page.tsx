@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useParams, notFound } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import type { Athlete } from "@/types";
 import { Loader2, Printer } from "lucide-react";
 import { AthleteResume } from "@/components/athletes/athlete-resume";
