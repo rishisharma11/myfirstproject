@@ -33,7 +33,7 @@ export const mockUserAsAthlete: Athlete = {
   ],
   currentClub: "CUSAT Sepak Takraw Team",
   previousExperience: [{ team: "Junior State Team", period: "2019-2021", achievements: ["Led team to national finals"] }],
-  academicBackground: [{ institution: "Cochin University of Science and Technology", degree: "B.Tech in Information Technology", period: "2021-2025"}],
+  academicBackground: [{ institution: "Cochin University of Science and Technology", degree: "B.Tech in Computer Science and Engineering", period: "2021-2025"}],
   certificates: [{ name: "Certified National Coach - Level 1", issuingBody: "Sepak Takraw Federation of India", verified: true }],
 };
 
