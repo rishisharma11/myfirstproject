@@ -114,7 +114,7 @@ export default function AuthenticationPage() {
                 <CardDescription>
                   Join the elite network of athletes and professionals.
                 </CardDescription>
-              </Header>
+              </CardHeader>
               <CardContent>
                  <form onSubmit={handleAuthAction} className="space-y-4">
                     <div className="space-y-2">
