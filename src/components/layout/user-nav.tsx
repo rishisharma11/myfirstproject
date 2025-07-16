@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +21,7 @@ const DEFAULT_AVATAR = "https://placehold.co/100x100.png";
 
 export function UserNav() {
   const [avatarUrl, setAvatarUrl] = useState(DEFAULT_AVATAR);
+  const router = useRouter();
 
   useEffect(() => {
     // Load avatar from localStorage on mount
@@ -42,6 +44,13 @@ export function UserNav() {
     };
   }, []);
 
+  const handleLogout = () => {
+    // Clear any user-specific data from storage
+    localStorage.removeItem('userAvatar');
+    // Redirect to the login page
+    router.push('/login');
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -55,9 +64,9 @@ export function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">SpotIn User</p>
+            <p className="text-sm font-medium leading-none">Rishi Sharma</p>
             <p className="text-xs leading-none text-muted-foreground">
-              user@example.com
+              rishi.s@example.com
             </p>
             <p className="text-xs leading-none text-accent font-medium pt-1">
               Athlete
@@ -86,7 +95,7 @@ export function UserNav() {
           </Link>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>
