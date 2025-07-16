@@ -17,7 +17,7 @@ export const mockUserAsAthlete: Athlete = {
     { label: "Tournaments Won", value: 12 },
     { label: "Service Aces", value: 154 },
   ],
-  bio: "A dedicated and decorated Sepak Takraw player with a powerful Horse Kick serve. Progressed through the ranks from sub-junior level to representing at the All-India University Nationals. Passionate about growing the sport in the region.",
+  bio: "A dedicated and decorated Sepak Takraw player with a powerful Horse Kick serve. As a university player for Cochin University, he has progressed through the ranks from sub-junior level to representing at the All-India University Nationals. Passionate about growing the sport in the region.",
   achievements: [
     "All-India University National Player",
     "Junior National Champion",
@@ -31,7 +31,7 @@ export const mockUserAsAthlete: Athlete = {
       { skill: "Team Coordination", count: 45 },
       { skill: "Rolling Spike", count: 32 },
   ],
-  currentClub: "Cochin University of Science and Technology",
+  currentClub: "CUSAT Sepak Takraw Team",
   previousExperience: [{ team: "Junior State Team", period: "2019-2021", achievements: ["Led team to national finals"] }],
   academicBackground: [{ institution: "Cochin University of Science and Technology", degree: "B.Tech in Information Technology", period: "2021-2025"}],
   certificates: [{ name: "Certified National Coach - Level 1", issuingBody: "Sepak Takraw Federation of India", verified: true }],
