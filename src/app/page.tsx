@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { User, Compass, Sparkles, UserPlus, ImagePlus, X } from 'lucide-react';
+import { User, Compass, Sparkles, UserPlus, ImagePlus, X, Loader2 } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { athleteProfileSummary, type AthleteProfileSummaryInput, type AthleteProfileSummaryOutput } from "@/ai/flows/athlete-profile-summary";
 import { PostCard } from '@/components/newsfeed/news-card';
@@ -147,6 +147,7 @@ export default function DashboardPage() {
     const [user, setUser] = useState<Athlete>(mockUserAsAthlete);
     const [summary, setSummary] = useState<AthleteProfileSummaryOutput | null>(null);
     const [posts, setPosts] = useState<Post[]>([]);
+    const [isGenerating, setIsGenerating] = useState(true);
 
     useEffect(() => {
         const savedAvatar = localStorage.getItem('userAvatar');
@@ -169,22 +170,27 @@ export default function DashboardPage() {
                 setSummary(result);
             } catch (error) {
                 console.error("Failed to generate initial summary", error);
-                // Don't show a toast for initial load failure
+            } finally {
+                setIsGenerating(false);
             }
         };
-        generateInitialSummary(initialUser);
 
-        // Shuffle and set posts on initial client render for a dynamic feed
-        const shuffle = (array: Post[]) => {
-            let currentIndex = array.length, randomIndex;
-            while (currentIndex !== 0) {
-                randomIndex = Math.floor(Math.random() * currentIndex);
-                currentIndex--;
-                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        const shuffleAndSetPosts = () => {
+            const shuffle = (array: Post[]) => {
+                let currentIndex = array.length, randomIndex;
+                while (currentIndex !== 0) {
+                    randomIndex = Math.floor(Math.random() * currentIndex);
+                    currentIndex--;
+                    [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+                }
+                return array;
             }
-            return array;
-        }
-        setPosts(shuffle([...allMockPosts]));
+            setPosts(shuffle([...allMockPosts]));
+        };
+        
+        generateInitialSummary(initialUser);
+        shuffleAndSetPosts();
+
     }, []);
 
     const handleCreatePost = (newPostData: NewPostData) => {
@@ -228,7 +234,12 @@ export default function DashboardPage() {
                         <h2 className="font-headline text-2xl font-bold">{user.name}</h2>
                         <p className="text-muted-foreground">{user.sport}</p>
                     </div>
-                     {summary && (
+                     {isGenerating ? (
+                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                            <span>Generating AI Profile Score...</span>
+                        </div>
+                     ) : summary && (
                         <div>
                             <div className="flex items-center gap-3 justify-center">
                                 <Sparkles className="w-5 h-5 text-primary" />
