@@ -156,14 +156,14 @@ export default function DashboardPage() {
         }
         setUser(initialUser);
 
-        const generateInitialSummary = async () => {
+        const generateInitialSummary = async (athlete: Athlete) => {
              try {
                 const input: AthleteProfileSummaryInput = {
-                    name: initialUser.name,
-                    sport: initialUser.sport,
-                    achievements: initialUser.achievements?.join(', ') || 'N/A',
-                    skills: initialUser.skills?.join(', ') || 'N/A',
-                    recruitmentInformation: initialUser.recruitmentInfo || 'N/A',
+                    name: athlete.name,
+                    sport: athlete.sport,
+                    achievements: athlete.achievements?.join(', ') || 'N/A',
+                    skills: athlete.skills?.join(', ') || 'N/A',
+                    recruitmentInformation: athlete.recruitmentInfo || 'N/A',
                 };
                 const result = await athleteProfileSummary(input);
                 setSummary(result);
@@ -172,7 +172,7 @@ export default function DashboardPage() {
                 // Don't show a toast for initial load failure
             }
         };
-        generateInitialSummary();
+        generateInitialSummary(initialUser);
 
         // Shuffle and set posts on initial client render for a dynamic feed
         const shuffle = (array: Post[]) => {
