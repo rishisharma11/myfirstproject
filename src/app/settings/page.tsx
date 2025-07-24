@@ -2,7 +2,7 @@
 "use client"
 
 import { useTheme } from "next-themes"
-import { Sun, Moon, Laptop, ShieldCheck, Lock, Bell, EyeOff } from "lucide-react"
+import { Sun, Moon, Laptop, ShieldCheck, Lock, Bell, EyeOff, Gem } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -94,7 +94,7 @@ export default function SettingsPage() {
             <p className="text-sm text-muted-foreground mb-2">
                 Select the theme for the application.
             </p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               <Button
                 variant={theme === "light" ? "default" : "outline"}
                 onClick={() => setTheme("light")}
@@ -108,6 +108,13 @@ export default function SettingsPage() {
               >
                 <Moon className="mr-2 h-4 w-4" />
                 Dark
+              </Button>
+               <Button
+                variant={theme === "professional" ? "default" : "outline"}
+                onClick={() => setTheme("professional")}
+              >
+                <Gem className="mr-2 h-4 w-4" />
+                Professional
               </Button>
                <Button
                 variant={theme === "system" ? "default" : "outline"}
