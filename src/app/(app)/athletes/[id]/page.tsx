@@ -80,10 +80,14 @@ export default function AthleteProfilePage() {
       setSummary(result);
     } catch (error) {
       console.error("Error generating summary:", error);
+      let errorMessage = "Could not generate AI summary. Please try again.";
+      if (error instanceof Error && error.message.includes('503')) {
+          errorMessage = "The AI model is currently overloaded. Please try again in a few moments.";
+      }
       toast({
         variant: "destructive",
         title: "Error Generating Summary",
-        description: "Could not generate AI summary. Please try again.",
+        description: errorMessage,
       });
     } finally {
       setIsLoadingSummary(false);
