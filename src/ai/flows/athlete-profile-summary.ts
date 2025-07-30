@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -53,6 +54,14 @@ const athleteProfileSummaryFlow = ai.defineFlow(
     name: 'athleteProfileSummaryFlow',
     inputSchema: AthleteProfileSummaryInputSchema,
     outputSchema: AthleteProfileSummaryOutputSchema,
+    retry: {
+      // Add retry logic for transient errors like 503s
+      maxAttempts: 3,
+      backoff: {
+        duration: '1s',
+        multiplier: 2,
+      },
+    }
   },
   async input => {
     const {output} = await prompt(input);
