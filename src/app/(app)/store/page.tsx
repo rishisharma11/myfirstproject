@@ -3,10 +3,11 @@
 
 import { useState } from 'react';
 import { ProductCard } from "@/components/store/product-card";
-import type { Product } from "@/types";
+import { BrandRewardCard } from "@/components/store/brand-reward-card";
+import type { Product, BrandReward } from "@/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Shirt, Dumbbell, Star, Percent } from "lucide-react";
+import { Search, Shirt, Dumbbell, Star, Percent, Award } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 // Mock data for store products
@@ -25,6 +26,14 @@ const mockProducts: Product[] = [
   { id: "p7", name: "Vented Sports Cap", category: "Accessories", price: 24.99, imageUrl: "https://placehold.co/400x300.png?p=7", aiHint: "sports cap", rating: 4.4, reviewCount: 110 },
   { id: "p8", name: "Resistance Band Kit", category: "Equipment", price: 19.99, imageUrl: "https://placehold.co/400x300.png?p=8", aiHint: "resistance bands", rating: 4.5, reviewCount: 200 },
 ];
+
+const mockBrandRewards: BrandReward[] = [
+  { id: 'br1', brandName: 'Nike', brandLogoUrl: 'https://placehold.co/100x100.png?b=1', title: '20% Off Your Next Order', description: 'Exclusive discount for SpotIn athletes on all Nike running gear. Elevate your performance with the best.', url: '#' },
+  { id: 'br2', brandName: 'Adidas', brandLogoUrl: 'https://placehold.co/100x100.png?b=4', title: 'Early Access to New Arrivals', description: 'Get first access to the latest soccer cleats and apparel before they release to the public.', url: '#' },
+  { id: 'br3', brandName: 'Puma', brandLogoUrl: 'https://placehold.co/100x100.png?b=5', title: 'Free Shipping on All Orders', description: 'Get your Puma gear delivered for free, no minimum purchase required. Exclusively for our members.', url: '#' },
+  { id: 'br4', brandName: 'Decathlon', brandLogoUrl: 'https://placehold.co/100x100.png?b=6', title: '$15 Gift Card', description: 'Claim a $15 gift card to use on any Decathlon product, from cycling to camping gear.', url: '#' },
+];
+
 
 const featuredProducts = mockProducts.filter(p => p.originalPrice);
 const apparelProducts = mockProducts.filter(p => p.category === 'Apparel' && !p.originalPrice);
@@ -68,6 +77,18 @@ export default function StorePage() {
             </div>
           </CardContent>
         </Card>
+      </section>
+      
+      <section>
+        <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
+          <Award className="w-8 h-8 mr-3 text-accent" />
+          Brand Rewards & Offers
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {mockBrandRewards.map(reward => (
+            <BrandRewardCard key={reward.id} reward={reward} />
+          ))}
+        </div>
       </section>
 
       <section>

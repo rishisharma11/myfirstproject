@@ -306,3 +306,12 @@ export interface Match {
   homeTeamTactics: TeamTactics;
   awayTeamTactics: TeamTactics;
 }
+
+export interface BrandReward {
+  id: string;
+  brandName: string;
+  brandLogoUrl: string;
+  title: string;
+  description: string;
+  url: string;
+}
