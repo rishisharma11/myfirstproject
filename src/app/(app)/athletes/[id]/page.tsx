@@ -151,9 +151,14 @@ export default function AthleteProfilePage() {
                  {athlete.position && <Badge variant="secondary">{athlete.position}</Badge>}
                  {athlete.category && <Badge variant="outline">{athlete.category}</Badge>}
               </div>
-              <p className="text-muted-foreground flex items-center mt-2">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(athlete.location)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground flex items-center mt-2 hover:text-primary transition-colors"
+              >
                 <MapPin className="w-4 h-4 mr-1.5" /> {athlete.location}
-              </p>
+              </a>
             </div>
             <div className="mt-4 md:mt-0 flex flex-col sm:flex-row gap-2">
                <Button asChild variant="outline">

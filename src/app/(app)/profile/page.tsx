@@ -201,9 +201,14 @@ export default function UserProfilePage() {
             <div>
               <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">{athlete.name}</h1>
               <Badge variant="default" className="mt-1 text-sm bg-accent text-accent-foreground">{athlete.sport}</Badge>
-              <p className="text-muted-foreground flex items-center mt-2">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(athlete.location)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground flex items-center mt-2 hover:text-primary transition-colors"
+              >
                 <MapPin className="w-4 h-4 mr-1.5" /> {athlete.location}
-              </p>
+              </a>
             </div>
             <div className="mt-4 md:mt-0 flex flex-col sm:flex-row gap-2">
               <Button asChild variant="outline">
