@@ -2,12 +2,12 @@
 "use client";
 
 import Image from 'next/image';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { 
   Users, Briefcase, HeartPulse, Store, Network, Handshake, Trophy, Newspaper, 
-  GraduationCap, LayoutGrid, ArrowRight, Compass
+  GraduationCap, LayoutGrid, ArrowRight, Compass, MapPin
 } from 'lucide-react';
 
 const features = [
@@ -52,6 +52,17 @@ const features = [
     description: "Shop for top-quality gear, apparel, and equipment curated for professional athletes. Get everything you need to perform at your best.",
     imageUrl: "https://placehold.co/600x400.png",
     aiHint: "sports equipment"
+  },
+   {
+    icon: MapPin,
+    title: "Venue Discovery",
+    description: "Locate and book turfs, stadiums, and other sports centers near you with integrated Google Maps directions. Find the perfect place to train and compete.",
+    imageUrl: "https://placehold.co/600x400.png",
+    aiHint: "stadium aerial view",
+    action: {
+      label: "Find Venues",
+      href: "https://www.google.com/maps/search/?api=1&query=sports+venues"
+    }
   }
 ];
 
@@ -91,6 +102,13 @@ export default function OverviewPage() {
                 <feature.icon className="w-12 h-12 text-accent mb-3" />
                 <h2 className="font-headline text-3xl font-bold text-foreground">{feature.title}</h2>
                 <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
+                {feature.action && (
+                  <Button asChild className="mt-4">
+                    <Link href={feature.action.href} target="_blank" rel="noopener noreferrer">
+                      {feature.action.label} <ArrowRight className="ml-2 w-4 h-4" />
+                    </Link>
+                  </Button>
+                )}
               </div>
               <div className="h-64 md:h-full w-full relative">
                 <Image
