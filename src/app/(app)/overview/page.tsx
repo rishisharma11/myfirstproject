@@ -56,13 +56,8 @@ const features = [
    {
     icon: MapPin,
     title: "Venue Discovery",
-    description: "Locate and book turfs, stadiums, and other sports centers near you with integrated Google Maps directions. Find the perfect place to train and compete.",
-    imageUrl: "https://placehold.co/600x400.png",
-    aiHint: "stadium aerial view",
-    action: {
-      label: "Find Venues",
-      href: "https://www.google.com/maps/search/?api=1&query=sports+venues"
-    }
+    description: "Locate and book turfs, stadiums, and other sports centers near you with our integrated map. Find the perfect place to train and compete without leaving the app.",
+    isMap: true, // Flag to render map instead of image
   }
 ];
 
@@ -102,7 +97,7 @@ export default function OverviewPage() {
                 <feature.icon className="w-12 h-12 text-accent mb-3" />
                 <h2 className="font-headline text-3xl font-bold text-foreground">{feature.title}</h2>
                 <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
-                {feature.action && (
+                {'action' in feature && feature.action && (
                   <Button asChild className="mt-4">
                     <Link href={feature.action.href} target="_blank" rel="noopener noreferrer">
                       {feature.action.label} <ArrowRight className="ml-2 w-4 h-4" />
@@ -110,14 +105,27 @@ export default function OverviewPage() {
                   </Button>
                 )}
               </div>
-              <div className="h-64 md:h-full w-full relative">
-                <Image
-                  src={feature.imageUrl}
-                  alt={feature.title}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={feature.aiHint}
-                />
+              <div className="h-80 md:h-full w-full relative bg-muted">
+                {'isMap' in feature && feature.isMap ? (
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d126834.7824153205!2d-122.47225581173816!3d37.75776269966103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1ssports%20venues!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen={true}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Sports Venues Map"
+                  ></iframe>
+                ) : 'imageUrl' in feature && (
+                  <Image
+                    src={feature.imageUrl!}
+                    alt={feature.title}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={feature.aiHint}
+                  />
+                )}
               </div>
             </div>
           </Card>
