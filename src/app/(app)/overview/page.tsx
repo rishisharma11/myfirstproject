@@ -7,8 +7,9 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { 
   Users, Briefcase, HeartPulse, Store, Network, Handshake, Trophy, Newspaper, 
-  GraduationCap, LayoutGrid, ArrowRight, Compass, MapPin
+  GraduationCap, LayoutGrid, ArrowRight, Compass, MapPin, Search
 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 const features = [
   {
@@ -97,12 +98,14 @@ export default function OverviewPage() {
                 <feature.icon className="w-12 h-12 text-accent mb-3" />
                 <h2 className="font-headline text-3xl font-bold text-foreground">{feature.title}</h2>
                 <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
-                {'action' in feature && feature.action && (
-                  <Button asChild className="mt-4">
-                    <Link href={feature.action.href} target="_blank" rel="noopener noreferrer">
-                      {feature.action.label} <ArrowRight className="ml-2 w-4 h-4" />
-                    </Link>
-                  </Button>
+                 {'isMap' in feature && feature.isMap && (
+                    <div className="flex w-full max-w-sm items-center space-x-2 pt-2">
+                        <Input type="text" placeholder="Enter a city or address" />
+                        <Button type="submit">
+                            <Search className="w-4 h-4 mr-2" />
+                            Find Location
+                        </Button>
+                    </div>
                 )}
               </div>
               <div className="h-80 md:h-full w-full relative bg-muted">
