@@ -1,13 +1,13 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { ProductCard } from "@/components/store/product-card";
 import { BrandRewardCard } from "@/components/store/brand-reward-card";
 import type { Product, BrandReward } from "@/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Shirt, Dumbbell, Star, Percent, Award } from "lucide-react";
+import { Search, Shirt, Dumbbell, Star, Percent, Award, SlidersHorizontal } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 // Mock data for store products
@@ -35,11 +35,24 @@ const mockBrandRewards: BrandReward[] = [
 ];
 
 
-const featuredProducts = mockProducts.filter(p => p.originalPrice);
-const apparelProducts = mockProducts.filter(p => p.category === 'Apparel' && !p.originalPrice);
-const equipmentProducts = mockProducts.filter(p => (p.category === 'Equipment' || p.category === 'Accessories') && !p.originalPrice);
-
 export default function StorePage() {
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredProducts = useMemo(() => {
+    if (!searchTerm) return mockProducts;
+    const lowercasedTerm = searchTerm.toLowerCase();
+    return mockProducts.filter(p => 
+      p.name.toLowerCase().includes(lowercasedTerm) ||
+      p.category.toLowerCase().includes(lowercasedTerm)
+    );
+  }, [searchTerm]);
+
+  const featuredProducts = filteredProducts.filter(p => p.originalPrice);
+  const apparelProducts = filteredProducts.filter(p => p.category === 'Apparel' && !p.originalPrice);
+  const equipmentProducts = filteredProducts.filter(p => (p.category === 'Equipment' || p.category === 'Accessories') && !p.originalPrice);
+  
+  const showNoResults = featuredProducts.length === 0 && apparelProducts.length === 0 && equipmentProducts.length === 0;
+
   return (
     <div className="space-y-12">
       <section className="text-center">
@@ -51,69 +64,89 @@ export default function StorePage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Search for products..."
+            placeholder="Search products or categories..."
             className="pl-12 h-12 text-lg"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
           />
-          <Button className="absolute right-2 top-1/2 -translate-y-1/2 h-9">Search</Button>
         </div>
       </section>
 
-      <section>
-        <Card className="bg-primary/5 border-primary/20">
-          <CardHeader>
-            <CardTitle className="font-headline text-3xl font-semibold flex items-center text-primary">
-              <Percent className="w-8 h-8 mr-3" />
-              Featured Offers for Professionals
-            </CardTitle>
-            <CardDescription>
-              Exclusive deals on professional-grade equipment to take your training to the next level.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredProducts.map(product => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </CardContent>
+      {showNoResults && (
+        <Card>
+            <CardContent className="p-10 text-center">
+                <SlidersHorizontal className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                <h3 className="font-headline text-xl font-semibold mb-2">No Products Found</h3>
+                <p className="text-muted-foreground">Your search for "{searchTerm}" did not match any products.</p>
+                <Button onClick={() => setSearchTerm('')} variant="link" className="mt-2">Clear search</Button>
+            </CardContent>
         </Card>
-      </section>
+      )}
+
+      {featuredProducts.length > 0 && (
+        <section>
+          <Card className="bg-primary/5 border-primary/20">
+            <CardHeader>
+              <CardTitle className="font-headline text-3xl font-semibold flex items-center text-primary">
+                <Percent className="w-8 h-8 mr-3" />
+                Featured Offers for Professionals
+              </CardTitle>
+              <CardDescription>
+                Exclusive deals on professional-grade equipment to take your training to the next level.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {featuredProducts.map(product => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+      )}
       
-      <section>
-        <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
-          <Award className="w-8 h-8 mr-3 text-accent" />
-          Brand Rewards & Offers
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {mockBrandRewards.map(reward => (
-            <BrandRewardCard key={reward.id} reward={reward} />
-          ))}
-        </div>
-      </section>
+      {!searchTerm && (
+        <section>
+          <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
+            <Award className="w-8 h-8 mr-3 text-accent" />
+            Brand Rewards & Offers
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {mockBrandRewards.map(reward => (
+              <BrandRewardCard key={reward.id} reward={reward} />
+            ))}
+          </div>
+        </section>
+      )}
 
-      <section>
-        <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
-          <Shirt className="w-8 h-8 mr-3 text-accent" />
-          Apparel & Sportswear
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {apparelProducts.map(product => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+      {apparelProducts.length > 0 && (
+        <section>
+          <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
+            <Shirt className="w-8 h-8 mr-3 text-accent" />
+            Apparel & Sportswear
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {apparelProducts.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
 
-      <section>
-        <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
-          <Dumbbell className="w-8 h-8 mr-3 text-accent" />
-          Training Equipment & Accessories
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {equipmentProducts.map(product => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
+      {equipmentProducts.length > 0 && (
+        <section>
+          <h2 className="font-headline text-3xl font-semibold mb-6 flex items-center">
+            <Dumbbell className="w-8 h-8 mr-3 text-accent" />
+            Training Equipment & Accessories
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {equipmentProducts.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
