@@ -10,6 +10,7 @@ import {
   GraduationCap, LayoutGrid, ArrowRight, Compass, MapPin, Search
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { useState } from 'react';
 
 const features = [
   {
@@ -62,6 +63,58 @@ const features = [
   }
 ];
 
+const VenueDiscoverySection = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [mapUrl, setMapUrl] = useState('https://www.google.com/maps/embed/v1/place?key=dummy&q=sports+venues+in+San+Francisco');
+
+  const handleSearch = () => {
+    if (searchQuery) {
+      const encodedQuery = encodeURIComponent(`sports venues in ${searchQuery}`);
+      setMapUrl(`https://www.google.com/maps/embed/v1/place?key=dummy&q=${encodedQuery}`);
+    }
+  };
+
+  return (
+      <Card className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+          <div className="grid grid-cols-1 md:grid-cols-2 items-center">
+              <div className="p-8 md:p-12 space-y-4">
+                  <MapPin className="w-12 h-12 text-accent mb-3" />
+                  <h2 className="font-headline text-3xl font-bold text-foreground">Venue Discovery</h2>
+                  <p className="text-base text-muted-foreground leading-relaxed">
+                      Locate and book turfs, stadiums, and other sports centers near you with our integrated map. Find the perfect place to train and compete without leaving the app.
+                  </p>
+                  <div className="flex w-full max-w-sm items-center space-x-2 pt-2">
+                      <Input
+                          type="text"
+                          placeholder="Enter a city or address"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                      />
+                      <Button onClick={handleSearch}>
+                          <Search className="w-4 h-4 mr-2" />
+                          Find
+                      </Button>
+                  </div>
+              </div>
+              <div className="h-80 md:h-full w-full relative bg-muted">
+                  <iframe
+                      src={mapUrl}
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen={true}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Sports Venues Map"
+                  ></iframe>
+              </div>
+          </div>
+      </Card>
+  );
+};
+
+
 export default function OverviewPage() {
   return (
     <div className="space-y-12">
@@ -92,35 +145,15 @@ export default function OverviewPage() {
 
       <section className="space-y-16">
         {features.map((feature, index) => (
-          <Card key={feature.title} className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
-            <div className={`grid grid-cols-1 md:grid-cols-2 items-center`}>
-              <div className={`p-8 md:p-12 space-y-4 ${index % 2 === 1 ? 'md:order-last' : ''}`}>
-                <feature.icon className="w-12 h-12 text-accent mb-3" />
-                <h2 className="font-headline text-3xl font-bold text-foreground">{feature.title}</h2>
-                <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
-                 {'isMap' in feature && feature.isMap && (
-                    <div className="flex w-full max-w-sm items-center space-x-2 pt-2">
-                        <Input type="text" placeholder="Enter a city or address" />
-                        <Button type="submit">
-                            <Search className="w-4 h-4 mr-2" />
-                            Find Location
-                        </Button>
-                    </div>
-                )}
-              </div>
-              <div className="h-80 md:h-full w-full relative bg-muted">
-                {'isMap' in feature && feature.isMap ? (
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d126834.7824153205!2d-122.47225581173816!3d37.75776269966103!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1ssports%20venues!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen={true}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Sports Venues Map"
-                  ></iframe>
-                ) : 'imageUrl' in feature && (
+          feature.isMap ? <VenueDiscoverySection key={feature.title} /> : (
+            <Card key={feature.title} className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+              <div className={`grid grid-cols-1 md:grid-cols-2 items-center`}>
+                <div className={`p-8 md:p-12 space-y-4 ${index % 2 === 1 ? 'md:order-last' : ''}`}>
+                  <feature.icon className="w-12 h-12 text-accent mb-3" />
+                  <h2 className="font-headline text-3xl font-bold text-foreground">{feature.title}</h2>
+                  <p className="text-base text-muted-foreground leading-relaxed">{feature.description}</p>
+                </div>
+                <div className="h-80 md:h-full w-full relative bg-muted">
                   <Image
                     src={feature.imageUrl!}
                     alt={feature.title}
@@ -128,10 +161,10 @@ export default function OverviewPage() {
                     className="object-cover"
                     data-ai-hint={feature.aiHint}
                   />
-                )}
+                </div>
               </div>
-            </div>
-          </Card>
+            </Card>
+          )
         ))}
       </section>
 
