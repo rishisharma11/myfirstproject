@@ -32,6 +32,8 @@ const mockBrandRewards: BrandReward[] = [
   { id: 'br2', brandName: 'Adidas', brandLogoUrl: 'https://placehold.co/100x100.png?b=4', title: 'Early Access to New Arrivals', description: 'Get first access to the latest soccer cleats and apparel before they release to the public.', url: 'https://www.adidas.com' },
   { id: 'br3', brandName: 'Puma', brandLogoUrl: 'https://placehold.co/100x100.png?b=5', title: 'Free Shipping on All Orders', description: 'Get your Puma gear delivered for free, no minimum purchase required. Exclusively for our members.', url: 'https://puma.com' },
   { id: 'br4', brandName: 'Decathlon', brandLogoUrl: 'https://placehold.co/100x100.png?b=6', title: '$15 Gift Card', description: 'Claim a $15 gift card to use on any Decathlon product, from cycling to camping gear.', url: 'https://www.decathlon.in/' },
+  { id: 'br5', brandName: 'Under Armour', brandLogoUrl: 'https://placehold.co/100x100.png?b=7', title: 'Free Shipping + 15% Off', description: 'Get free shipping and 15% off your next order. Gear up with the latest performance wear.', url: 'https://www.underarmour.com' },
+  { id: 'br6', brandName: 'New Balance', brandLogoUrl: 'https://placehold.co/100x100.png?b=8', title: 'Join the Rewards Program', description: 'Sign up for the New Balance rewards program and get exclusive access to member-only offers.', url: 'https://www.newbalance.com' },
 ];
 
 
@@ -150,3 +152,5 @@ export default function StorePage() {
     </div>
   );
 }
+
+    

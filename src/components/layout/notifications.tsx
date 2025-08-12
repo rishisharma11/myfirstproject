@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bell, CalendarIcon, PartyPopper, UserCheck, Briefcase, Heart, Handshake, ClipboardList, Trophy } from "lucide-react";
+import { Bell, CalendarIcon, PartyPopper, UserCheck, Briefcase, Heart, Handshake, ClipboardList, Trophy, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -38,7 +38,9 @@ const allNotifications: Notification[] = [
     { id: 'n9', icon: CalendarIcon, title: 'Event Update', description: 'The time for "Hoops AI" has changed to 3 PM.', href: '/events' },
     { id: 'n10', icon: Handshake, title: 'Sponsorship Update', description: 'Nike has updated their Elite Athlete Program requirements.', href: '/sponsorships' },
     { id: 'n11', icon: ClipboardList, title: 'New Trial Added', description: 'FC Barcelona just posted new youth academy tryouts.', href: '/trials' },
-    { id: 'n12', icon: Trophy, title: 'New Achievement Unlocked', description: 'You unlocked the "Serial Networker" badge!', href: '/profile' }
+    { id: 'n12', icon: Trophy, title: 'New Achievement Unlocked', description: 'You unlocked the "Serial Networker" badge!', href: '/profile' },
+    { id: 'n13', icon: Award, title: 'New Brand Reward', description: 'Under Armour just added a new offer for athletes!', href: '/store' },
+    { id: 'n14', icon: Award, title: 'Claim Your Reward', description: 'Check out the new rewards from New Balance in the store.', href: '/store' }
 ];
 
 // Function to shuffle an array
@@ -109,3 +111,5 @@ export function Notifications() {
     </DropdownMenu>
   );
 }
+
+    
