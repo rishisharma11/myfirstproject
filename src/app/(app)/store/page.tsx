@@ -28,12 +28,12 @@ const mockProducts: Product[] = [
 ];
 
 const mockBrandRewards: BrandReward[] = [
-  { id: 'br1', brandName: 'Nike', brandLogoUrl: 'https://placehold.co/100x100.png?b=1', title: '20% Off Your Next Order', description: 'Exclusive discount for SpotIn athletes on all Nike running gear. Elevate your performance with the best.', url: 'https://www.nike.com' },
-  { id: 'br2', brandName: 'Adidas', brandLogoUrl: 'https://placehold.co/100x100.png?b=4', title: 'Early Access to New Arrivals', description: 'Get first access to the latest soccer cleats and apparel before they release to the public.', url: 'https://www.adidas.com' },
-  { id: 'br3', brandName: 'Puma', brandLogoUrl: 'https://placehold.co/100x100.png?b=5', title: 'Free Shipping on All Orders', description: 'Get your Puma gear delivered for free, no minimum purchase required. Exclusively for our members.', url: 'https://puma.com' },
-  { id: 'br4', brandName: 'Decathlon', brandLogoUrl: 'https://placehold.co/100x100.png?b=6', title: '$15 Gift Card', description: 'Claim a $15 gift card to use on any Decathlon product, from cycling to camping gear.', url: 'https://www.decathlon.in/' },
-  { id: 'br5', brandName: 'Under Armour', brandLogoUrl: 'https://placehold.co/100x100.png?b=7', title: 'Free Shipping + 15% Off', description: 'Get free shipping and 15% off your next order. Gear up with the latest performance wear.', url: 'https://www.underarmour.com' },
-  { id: 'br6', brandName: 'New Balance', brandLogoUrl: 'https://placehold.co/100x100.png?b=8', title: 'Join the Rewards Program', description: 'Sign up for the New Balance rewards program and get exclusive access to member-only offers.', url: 'https://www.newbalance.com' },
+  { id: 'br1', brandName: 'Nike', brandLogoUrl: 'https://placehold.co/100x100.png?b=1', title: 'Claim Your 25% Off Coupon', description: 'Exclusive for SpotIn members, get 25% off your next purchase of Nike running shoes and apparel.', url: 'https://www.nike.com' },
+  { id: 'br2', brandName: 'Adidas', brandLogoUrl: 'https://placehold.co/100x100.png?b=4', title: 'VIP Access to New Drops', description: 'Be the first to know and get priority access to the latest Adidas Originals and performance wear.', url: 'https://www.adidas.com' },
+  { id: 'br3', brandName: 'Puma', brandLogoUrl: 'https://placehold.co/100x100.png?b=5', title: 'Buy One, Get One 50% Off', description: 'Claim an exclusive BOGO 50% off deal on all Puma training gear, including footwear and apparel.', url: 'https://puma.com' },
+  { id: 'br4', brandName: 'Decathlon', brandLogoUrl: 'https://placehold.co/100x100.png?b=6', title: '$20 Credit Towards Your Gear', description: 'Get a $20 credit to use on any Decathlon product when you sign up for their loyalty program.', url: 'https://www.decathlon.in/' },
+  { id: 'br5', brandName: 'Under Armour', brandLogoUrl: 'https://placehold.co/100x100.png?b=7', title: 'Unlock Free Express Shipping', description: 'Get free express shipping on all orders over $50. Gear up faster with Under Armour.', url: 'https://www.underarmour.com' },
+  { id: 'br6', brandName: 'New Balance', brandLogoUrl: 'https://placehold.co/100x100.png?b=8', title: 'Join the Rewards Program', description: 'Sign up for the New Balance rewards program and get exclusive access to member-only offers and points.', url: 'https://www.newbalance.com' },
 ];
 
 
