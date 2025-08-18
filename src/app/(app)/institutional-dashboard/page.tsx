@@ -5,16 +5,52 @@ import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, BookUser, GraduationCap, Library, Search, User, Users } from 'lucide-react';
+import { ArrowRight, BookUser, GraduationCap, Library, Search, User, Users, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import type { Athlete } from '@/types';
 import { DashboardAthleteCard } from '@/components/dashboard/dashboard-athlete-card';
 import { mockAthletes } from '@/lib/mock-data';
 import { Input } from '@/components/ui/input';
+import Image from 'next/image';
 
 // Mock data for the dashboard
 const currentAthletes: Athlete[] = mockAthletes.filter(a => ['1', '2', '6'].includes(a.id));
 const alumniAthletes: Athlete[] = mockAthletes.filter(a => ['3', '4'].includes(a.id));
+
+const mockInstitutions = [
+  {
+    id: 'inst1',
+    name: 'Cochin University of Science and Technology',
+    description: 'A leading university in Kerala, India, with a strong focus on sports and physical education.',
+    url: 'https://dpe.cusat.ac.in/',
+    logoUrl: 'https://placehold.co/100x100.png?i=cusat',
+    aiHint: 'university logo'
+  },
+  {
+    id: 'inst2',
+    name: 'University of Delhi',
+    description: 'A premier university in India with comprehensive sports facilities and numerous teams.',
+    url: 'http://sportscouncil.du.ac.in/',
+    logoUrl: 'https://placehold.co/100x100.png?i=du',
+    aiHint: 'university building'
+  },
+  {
+    id: 'inst3',
+    name: 'Guru Nanak Dev University, Amritsar',
+    description: 'Winner of the prestigious Maulana Abul Kalam Azad (MAKA) Trophy multiple times.',
+    url: 'https://www.gndu.ac.in/department-of-physical-education/department-of-physical-education/3',
+    logoUrl: 'https://placehold.co/100x100.png?i=gndu',
+    aiHint: 'university seal'
+  },
+  {
+    id: 'inst4',
+    name: 'Panjab University, Chandigarh',
+    description: 'Known for its excellence in sports, consistently ranking among the top universities in India.',
+    url: 'https://sports.puchd.ac.in/',
+    logoUrl: 'https://placehold.co/100x100.png?i=pu',
+    aiHint: 'campus building'
+  }
+];
 
 
 const DashboardStatCard = ({ title, value, icon: Icon }: { title: string, value: string | number, icon: React.ElementType }) => (
@@ -28,6 +64,31 @@ const DashboardStatCard = ({ title, value, icon: Icon }: { title: string, value:
         </CardContent>
     </Card>
 );
+
+const InstitutionCard = ({ institution }: { institution: (typeof mockInstitutions)[0] }) => (
+  <Card className="hover:shadow-lg transition-shadow">
+    <CardContent className="p-4 flex flex-col sm:flex-row items-center gap-4">
+      <Image 
+        src={institution.logoUrl}
+        alt={`${institution.name} logo`}
+        width={80}
+        height={80}
+        className="rounded-md object-contain border p-1"
+        data-ai-hint={institution.aiHint}
+      />
+      <div className="flex-1 text-center sm:text-left">
+        <h3 className="font-headline text-lg font-semibold">{institution.name}</h3>
+        <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{institution.description}</p>
+      </div>
+      <Button asChild className="w-full sm:w-auto mt-2 sm:mt-0">
+        <Link href={institution.url} target="_blank" rel="noopener noreferrer">
+          Visit Website <ExternalLink className="ml-2 w-4 h-4" />
+        </Link>
+      </Button>
+    </CardContent>
+  </Card>
+);
+
 
 export default function InstitutionalDashboardPage() {
 
@@ -43,10 +104,10 @@ export default function InstitutionalDashboardPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Find Institutions</CardTitle>
-          <CardDescription>Search for universities and colleges to apply for sports quota seats.</CardDescription>
+          <CardTitle>Sports Quota Opportunities</CardTitle>
+          <CardDescription>Explore universities and colleges to apply for sports quota seats.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
           <div className="flex w-full max-w-lg items-center space-x-2">
             <Input type="text" placeholder="Search by institute or university name..." />
             <Button type="submit">
@@ -54,8 +115,14 @@ export default function InstitutionalDashboardPage() {
               Search
             </Button>
           </div>
+          <div className="space-y-3 pt-4">
+            {mockInstitutions.map(inst => (
+              <InstitutionCard key={inst.id} institution={inst} />
+            ))}
+          </div>
         </CardContent>
       </Card>
+
 
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <DashboardStatCard title="Total Athletes" value={currentAthletes.length} icon={Users} />
