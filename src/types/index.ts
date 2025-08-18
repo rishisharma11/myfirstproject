@@ -52,6 +52,7 @@ export interface Athlete {
   age?: number;
   gender?: 'Male' | 'Female' | 'Other';
   profilePictureUrl: string;
+  bannerUrl?: string;
   location: string;
   creditPoints?: number;
   keyStats: {
@@ -315,5 +316,3 @@ export interface BrandReward {
   description: string;
   url: string;
 }
-
-    

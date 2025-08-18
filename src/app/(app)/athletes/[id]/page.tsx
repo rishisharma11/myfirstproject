@@ -129,8 +129,18 @@ export default function AthleteProfilePage() {
   return (
     <div className="space-y-8">
       <Card className="overflow-hidden">
-        <CardHeader className="p-0 relative">
-          <div className="bg-gradient-to-r from-primary to-accent h-32 md:h-48" />
+        <CardHeader className="p-0 relative h-32 md:h-48">
+           {athlete.bannerUrl ? (
+            <Image
+              src={athlete.bannerUrl}
+              alt={`${athlete.name}'s banner`}
+              fill
+              className="object-cover"
+              data-ai-hint="athlete banner"
+            />
+          ) : (
+            <div className="bg-gradient-to-r from-primary to-accent h-full" />
+          )}
           <div className="absolute top-16 md:top-28 left-6 md:left-10">
             <Image
               src={athlete.profilePictureUrl}

@@ -27,6 +27,8 @@ export default function UserProfilePage() {
   const [summary, setSummary] = useState<AthleteProfileSummaryOutput | null>(null);
   const [isLoadingSummary, setIsLoadingSummary] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const bannerInputRef = useRef<HTMLInputElement>(null);
+
 
   // State for dialogs
   const [newAchievement, setNewAchievement] = useState("");
@@ -34,39 +36,43 @@ export default function UserProfilePage() {
   const [editingClub, setEditingClub] = useState("");
 
   useEffect(() => {
-    // Load athlete data and check for a saved profile picture in localStorage
+    // Load athlete data and check for a saved profile picture/banner in localStorage
     const savedAvatar = localStorage.getItem('userAvatar');
+    const savedBanner = localStorage.getItem('userBanner');
     const initialAthlete = { ...mockUserAsAthlete };
     if (savedAvatar) {
       initialAthlete.profilePictureUrl = savedAvatar;
     }
+    if (savedBanner) {
+        initialAthlete.bannerUrl = savedBanner;
+    }
     setAthlete(initialAthlete);
   }, []);
 
-  const triggerFileSelect = () => {
-    fileInputRef.current?.click();
+  const triggerFileSelect = (type: 'avatar' | 'banner') => {
+    if (type === 'avatar') {
+        fileInputRef.current?.click();
+    } else {
+        bannerInputRef.current?.click();
+    }
   };
 
-  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>, type: 'avatar' | 'banner') => {
     const file = event.target.files?.[0];
     if (file && athlete) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        const newAvatarUrl = reader.result as string;
-        // Update state
-        setAthlete({
-          ...athlete,
-          profilePictureUrl: newAvatarUrl,
-        });
-        // Save to localStorage for persistence
-        localStorage.setItem('userAvatar', newAvatarUrl);
-        // Dispatch a custom event to notify other components like the navbar
-        window.dispatchEvent(new Event('avatarChanged'));
-
-        toast({
-          title: "Profile Picture Updated",
-          description: "Your new profile picture has been set.",
-        });
+        const newUrl = reader.result as string;
+        if (type === 'avatar') {
+            setAthlete({ ...athlete, profilePictureUrl: newUrl });
+            localStorage.setItem('userAvatar', newUrl);
+            window.dispatchEvent(new Event('avatarChanged'));
+            toast({ title: "Profile Picture Updated" });
+        } else {
+            setAthlete({ ...athlete, bannerUrl: newUrl });
+            localStorage.setItem('userBanner', newUrl);
+            toast({ title: "Banner Image Updated" });
+        }
       };
       reader.readAsDataURL(file);
     }
@@ -167,8 +173,27 @@ export default function UserProfilePage() {
   return (
     <div className="space-y-8">
       <Card className="overflow-hidden">
-        <CardHeader className="p-0 relative">
-          <div className="bg-gradient-to-r from-primary to-accent h-32 md:h-48" />
+        <CardHeader className="p-0 relative h-32 md:h-48 group">
+          {athlete.bannerUrl ? (
+            <Image
+              src={athlete.bannerUrl}
+              alt={`${athlete.name}'s banner`}
+              fill
+              className="object-cover"
+              data-ai-hint="profile banner"
+            />
+          ) : (
+            <div className="bg-gradient-to-r from-primary to-accent h-full" />
+          )}
+           <Button 
+            variant="secondary" 
+            size="icon" 
+            className="absolute top-4 right-4 h-8 w-8 rounded-full opacity-0 group-hover:opacity-100 transition-opacity z-10"
+            onClick={() => triggerFileSelect('banner')}
+            aria-label="Change banner image"
+            >
+             <Camera className="w-4 h-4" />
+          </Button>
           <div className="absolute top-16 md:top-28 left-6 md:left-10">
             <div className="relative group">
               <Image
@@ -180,7 +205,7 @@ export default function UserProfilePage() {
                 data-ai-hint="user avatar"
               />
               <button
-                onClick={triggerFileSelect}
+                onClick={() => triggerFileSelect('avatar')}
                 className="absolute inset-0 flex items-center justify-center bg-black/50 text-white opacity-0 group-hover:opacity-100 rounded-full transition-opacity cursor-pointer"
                 aria-label="Change profile picture"
               >
@@ -190,7 +215,14 @@ export default function UserProfilePage() {
              <input
               type="file"
               ref={fileInputRef}
-              onChange={handleImageChange}
+              onChange={(e) => handleImageChange(e, 'avatar')}
+              className="hidden"
+              accept="image/png, image/jpeg, image/gif"
+            />
+             <input
+              type="file"
+              ref={bannerInputRef}
+              onChange={(e) => handleImageChange(e, 'banner')}
               className="hidden"
               accept="image/png, image/jpeg, image/gif"
             />
@@ -495,5 +527,3 @@ export default function UserProfilePage() {
     </div>
   );
 }
-
-    
