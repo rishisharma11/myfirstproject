@@ -76,7 +76,7 @@ export default function RootLayout({
             defaultTheme="system"
             enableSystem
             disableTransitionOnChange
-            themes={['light', 'dark', 'system', 'professional']}
+            themes={['light', 'dark', 'system', 'professional', 'bw']}
           >
             {children}
             <Toaster />
@@ -94,7 +94,7 @@ export default function RootLayout({
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
-          themes={['light', 'dark', 'system', 'professional']}
+          themes={['light', 'dark', 'system', 'professional', 'bw']}
         >
         <CartProvider>
           <SidebarProvider defaultOpen={true}>
