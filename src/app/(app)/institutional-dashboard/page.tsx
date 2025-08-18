@@ -10,6 +10,7 @@ import Link from 'next/link';
 import type { Athlete } from '@/types';
 import { DashboardAthleteCard } from '@/components/dashboard/dashboard-athlete-card';
 import { mockAthletes } from '@/lib/mock-data';
+import { Input } from '@/components/ui/input';
 
 // Mock data for the dashboard
 const currentAthletes: Athlete[] = mockAthletes.filter(a => ['1', '2', '6'].includes(a.id));
@@ -39,6 +40,22 @@ export default function InstitutionalDashboardPage() {
         </h1>
         <p className="text-muted-foreground mb-6">Manage your institution's athletes, track progress, and discover talent.</p>
       </section>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Find Institutions</CardTitle>
+          <CardDescription>Search for universities and colleges to apply for sports quota seats.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex w-full max-w-lg items-center space-x-2">
+            <Input type="text" placeholder="Search by institute or university name..." />
+            <Button type="submit">
+              <Search className="h-4 w-4 mr-2" />
+              Search
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <DashboardStatCard title="Total Athletes" value={currentAthletes.length} icon={Users} />
