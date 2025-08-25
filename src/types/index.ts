@@ -1,4 +1,5 @@
 
+
 import type { LucideIcon } from 'lucide-react';
 
 export type UserRole = 
@@ -173,6 +174,20 @@ export interface Trial {
   description: string;
   url: string;
   type: 'Club' | 'Association' | 'Academy';
+}
+
+export interface TrialRegistration {
+    fullName: string;
+    age: number;
+    gender: string;
+    sport: string;
+    position?: string;
+    email: string;
+    phone: string;
+    address: string;
+    currentClub?: string;
+    previousAchievements?: string;
+    photo?: File | null;
 }
 
 export interface Coach {

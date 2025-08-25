@@ -82,6 +82,12 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname === '/trials',
   },
   {
+    href: '/trials/register',
+    label: 'Trials Spot Registration',
+    icon: ClipboardList,
+    isActive: (pathname) => pathname === '/trials/register',
+  },
+  {
     href: '/tactics',
     label: 'Performance Tracking',
     icon: LayoutGrid,
