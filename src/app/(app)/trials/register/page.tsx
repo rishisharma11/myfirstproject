@@ -46,7 +46,7 @@ const trialRegistrationSchema = z.object({
   currentClub: z.string().optional(),
   previousAchievements: z.string().optional(),
 
-  photo: z.any().refine(file => file?.size <= 4 * 1024 * 1024, `Max image size is 4MB.`).optional(),
+  photo: z.any().refine((file) => file?.size <= 4 * 1024 * 1024, `Max image size is 4MB.`).optional(),
   photoUrl: z.string().optional(), // To store the preview URL
 });
 
