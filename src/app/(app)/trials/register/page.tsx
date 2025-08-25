@@ -148,7 +148,7 @@ export default function TrialRegistrationPage() {
                      <div className="flex flex-col items-center gap-4">
                         <div className="relative w-32 h-32 rounded-full border-2 border-dashed flex items-center justify-center bg-muted">
                             {imagePreview ? (
-                                <Image src={imagePreview} alt="Avatar preview" layout="fill" className="rounded-full object-cover" />
+                                <Image src={imagePreview} alt="Avatar preview" fill className="rounded-full object-cover" />
                             ) : (
                                 <Upload className="w-8 h-8 text-muted-foreground" />
                             )}
@@ -292,4 +292,3 @@ export default function TrialRegistrationPage() {
     </div>
   );
 }
-
