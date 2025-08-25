@@ -2,7 +2,7 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@radix-ui/react-zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
