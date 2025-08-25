@@ -120,7 +120,7 @@ export default function TrialRegistrationPage() {
     resolver: zodResolver(trialRegistrationSchema),
     defaultValues: {
       fullName: "",
-      age: undefined,
+      age: '' as any,
       gender: "",
       sport: "",
       position: "",
