@@ -40,6 +40,7 @@ import { ClipboardList, User, Shield, Target, Award, Phone, Home, Upload, Loader
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ResponsiveContainer, BarChart, XAxis, YAxis, Tooltip, Bar } from 'recharts';
+import { cn } from "@/lib/utils";
 
 const trialRegistrationSchema = z.object({
   fullName: z.string().min(3, { message: "Full name must be at least 3 characters." }),
@@ -55,7 +56,7 @@ const trialRegistrationSchema = z.object({
   currentClub: z.string().optional(),
   previousAchievements: z.string().optional(),
 
-  photo: z.any().refine((file) => !file || file.size <= 4 * 1024 * 1024, `Max image size is 4MB.`).optional(),
+  photo: z.any().refine((file) => !file || (file instanceof File && file.size <= 4 * 1024 * 1024), `Max image size is 4MB.`).optional(),
   photoUrl: z.string().optional(), // To store the preview URL
 });
 
@@ -227,6 +228,7 @@ export default function TrialRegistrationPage() {
   const [registrations, setRegistrations] = useState<TrialRegistrationForm[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
     // Load mock data on initial render
@@ -249,8 +251,7 @@ export default function TrialRegistrationPage() {
     },
   });
   
-  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+  const processFile = (file: File) => {
     if (file) {
       if (file.size > 4 * 1024 * 1024) { // 4MB limit
         toast({
@@ -270,6 +271,32 @@ export default function TrialRegistrationPage() {
       form.setValue('photo', file);
     }
   };
+
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) processFile(file);
+  };
+  
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(false);
+    const file = event.dataTransfer.files?.[0];
+    if (file) processFile(file);
+  };
+
+  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDragging(false);
+  };
+
 
   const onSubmit = (data: TrialRegistrationForm) => {
     setIsSubmitting(true);
@@ -310,16 +337,28 @@ export default function TrialRegistrationPage() {
                     <CardDescription>This information will be used to identify you during the trial.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                     <div className="flex flex-col items-center gap-4">
-                        <Avatar className="h-32 w-32 border-4 border-primary">
+                     <div 
+                        className={cn(
+                          "flex flex-col items-center gap-4 border-2 border-dashed rounded-lg p-6 transition-colors",
+                          isDragging && "border-primary bg-primary/10"
+                        )}
+                        onDrop={handleDrop}
+                        onDragOver={handleDragOver}
+                        onDragLeave={handleDragLeave}
+                      >
+                         <Avatar className="h-32 w-32 border-4 border-primary">
                             <AvatarImage src={imagePreview ?? undefined} alt="Avatar preview" />
                             <AvatarFallback>
                                 <Upload className="w-8 h-8 text-muted-foreground" />
                             </AvatarFallback>
                         </Avatar>
-                        <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
-                           Upload Photo
-                        </Button>
+                        <div className="text-center">
+                           <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
+                               Click to Upload Photo
+                           </Button>
+                           <p className="text-sm text-muted-foreground mt-2">or drag and drop an image here</p>
+                           <p className="text-xs text-muted-foreground mt-1">PNG, JPG, GIF up to 4MB</p>
+                        </div>
                         <FormField
                             control={form.control}
                             name="photo"
@@ -333,7 +372,7 @@ export default function TrialRegistrationPage() {
                                             onChange={handleImageChange}
                                         />
                                     </FormControl>
-                                    <FormMessage />
+                                    <FormMessage className="text-center !mt-2" />
                                 </FormItem>
                             )}
                         />
