@@ -25,12 +25,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { ClipboardList, User, Shield, Target, Award, Phone, Home, Upload, Loader2, PartyPopper, Users } from "lucide-react";
+import { ClipboardList, User, Shield, Target, Award, Phone, Home, Upload, Loader2, PartyPopper, Users, BarChart2, Mail, Cake, VenetianMask } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { ResponsiveContainer, BarChart, XAxis, YAxis, Tooltip, Bar } from 'recharts';
 
 const trialRegistrationSchema = z.object({
   fullName: z.string().min(3, { message: "Full name must be at least 3 characters." }),
@@ -46,7 +55,7 @@ const trialRegistrationSchema = z.object({
   currentClub: z.string().optional(),
   previousAchievements: z.string().optional(),
 
-  photo: z.any().refine((file) => file?.size <= 4 * 1024 * 1024, `Max image size is 4MB.`).optional(),
+  photo: z.any().refine((file) => !file || file.size <= 4 * 1024 * 1024, `Max image size is 4MB.`).optional(),
   photoUrl: z.string().optional(), // To store the preview URL
 });
 
@@ -81,28 +90,136 @@ const mockRegistrations: TrialRegistrationForm[] = [
         currentClub: "Mumbai Colts",
         previousAchievements: "Best Bowler U-19 Zonal Tournament",
         photoUrl: "https://placehold.co/100x100.png?r=2"
+    },
+    {
+        fullName: "Anjali Menon",
+        age: 16,
+        gender: "Female",
+        sport: "Tennis",
+        position: "Singles",
+        email: "anjali.menon@example.com",
+        phone: "9123456789",
+        address: "78, Anna Salai, Chennai, India",
+        currentClub: "Chennai Tennis Academy",
+        previousAchievements: "State Level U-18 Runner-up",
+        photoUrl: "https://placehold.co/100x100.png?r=3"
+    },
+     {
+        fullName: "Rishi Sharma",
+        age: 21,
+        gender: "Male",
+        sport: "Sepak Takraw",
+        position: "Tekong",
+        email: "rishi.sharma@example.com",
+        phone: "9988776655",
+        address: "Kochi, Kerala",
+        currentClub: "CUSAT Sepak Takraw Team",
+        previousAchievements: "All-India University National Player",
+        photoUrl: "https://placehold.co/100x100.png?a=user"
     }
 ];
 
-const RegistrationCard = ({ registration }: { registration: TrialRegistrationForm }) => (
-    <Card className="hover:shadow-lg transition-shadow">
-        <CardContent className="p-4 flex gap-4 items-start">
-            <Avatar className="h-16 w-16">
-                <AvatarImage src={registration.photoUrl} alt={registration.fullName} data-ai-hint="athlete avatar" />
-                <AvatarFallback>{registration.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
-            </Avatar>
-            <div className="flex-1">
-                <p className="font-bold text-lg">{registration.fullName}, {registration.age}</p>
-                <div className="flex flex-wrap gap-2 my-1">
-                    <Badge variant="secondary">{registration.sport}</Badge>
-                    {registration.position && <Badge variant="outline">{registration.position}</Badge>}
+const RegistrationAnalytics = ({ registrations }: { registrations: TrialRegistrationForm[] }) => {
+    const dataBySport = sports.map(sport => ({
+        sport,
+        count: registrations.filter(r => r.sport === sport).length
+    })).filter(s => s.count > 0);
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-2"><BarChart2 /> Registration Analytics</CardTitle>
+                <CardDescription>A quick overview of all trial registrations.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <h3 className="font-semibold text-lg mb-2">Registrations by Sport</h3>
+                 <div className="h-[300px] w-full">
+                    <ResponsiveContainer>
+                        <BarChart data={dataBySport} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                            <XAxis dataKey="sport" stroke="#888888" fontSize={12} tickLine={false} axisLine={false}/>
+                            <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} allowDecimals={false} />
+                            <Tooltip
+                                contentStyle={{
+                                    background: "hsl(var(--background))",
+                                    border: "1px solid hsl(var(--border))",
+                                    borderRadius: "var(--radius)"
+                                }}
+                            />
+                            <Bar dataKey="count" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} name="Registrations"/>
+                        </BarChart>
+                    </ResponsiveContainer>
                 </div>
-                <p className="text-xs text-muted-foreground">{registration.email}</p>
+            </CardContent>
+        </Card>
+    )
+}
+
+const RegistrationCard = ({ registration }: { registration: TrialRegistrationForm }) => {
+    
+    const DetailItem = ({ icon: Icon, label, value }: { icon: React.ElementType, label: string, value?: string | number }) => {
+        if (!value) return null;
+        return (
+            <div className="flex items-start gap-3 text-sm">
+                <Icon className="w-4 h-4 text-muted-foreground mt-1" />
+                <div>
+                    <p className="text-muted-foreground">{label}</p>
+                    <p className="font-medium whitespace-pre-wrap">{value}</p>
+                </div>
             </div>
-            <Button size="sm" variant="outline">View Details</Button>
-        </CardContent>
-    </Card>
-)
+        )
+    };
+
+    return (
+    <Dialog>
+        <Card className="hover:shadow-lg transition-shadow">
+            <CardContent className="p-4 flex gap-4 items-center">
+                <Avatar className="h-16 w-16">
+                    <AvatarImage src={registration.photoUrl} alt={registration.fullName} data-ai-hint="athlete avatar" />
+                    <AvatarFallback>{registration.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                </Avatar>
+                <div className="flex-1">
+                    <p className="font-bold text-lg">{registration.fullName}, {registration.age}</p>
+                    <div className="flex flex-wrap gap-2 my-1">
+                        <Badge variant="secondary">{registration.sport}</Badge>
+                        {registration.position && <Badge variant="outline">{registration.position}</Badge>}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{registration.email}</p>
+                </div>
+                <DialogTrigger asChild>
+                    <Button size="sm" variant="outline">View Details</Button>
+                </DialogTrigger>
+            </CardContent>
+        </Card>
+
+        <DialogContent className="max-w-2xl">
+            <DialogHeader>
+                <DialogTitle className="text-2xl font-headline">Registration Details</DialogTitle>
+            </DialogHeader>
+            <div className="py-4 grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div className="md:col-span-4 flex flex-col items-center text-center">
+                    <Avatar className="h-32 w-32 border-4 border-primary">
+                        <AvatarImage src={registration.photoUrl} alt={registration.fullName} data-ai-hint="athlete avatar" />
+                        <AvatarFallback className="text-4xl">{registration.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+                    </Avatar>
+                    <h3 className="text-xl font-bold mt-3">{registration.fullName}</h3>
+                </div>
+                <div className="md:col-span-8 space-y-4">
+                    <DetailItem icon={Target} label="Sport" value={`${registration.sport} ${registration.position ? `(${registration.position})` : ''}`} />
+                     <div className="grid grid-cols-2 gap-4">
+                        <DetailItem icon={Cake} label="Age" value={registration.age} />
+                        <DetailItem icon={VenetianMask} label="Gender" value={registration.gender} />
+                    </div>
+                    <DetailItem icon={Mail} label="Email" value={registration.email} />
+                    <DetailItem icon={Phone} label="Phone" value={registration.phone} />
+                    <DetailItem icon={Home} label="Address" value={registration.address} />
+                    <DetailItem icon={Shield} label="Current Club/Team" value={registration.currentClub} />
+                    <DetailItem icon={Award} label="Achievements" value={registration.previousAchievements} />
+                </div>
+            </div>
+        </DialogContent>
+    </Dialog>
+    )
+}
 
 export default function TrialRegistrationPage() {
   const { toast } = useToast();
@@ -141,7 +258,7 @@ export default function TrialRegistrationPage() {
           title: "Image Too Large",
           description: "Please select an image smaller than 4MB.",
         });
-        form.setValue('photo', null);
+        form.setValue('photo', undefined);
         setImagePreview(null);
         return;
       }
@@ -156,7 +273,6 @@ export default function TrialRegistrationPage() {
 
   const onSubmit = (data: TrialRegistrationForm) => {
     setIsSubmitting(true);
-    console.log("Form data submitted:", data);
 
     const newData = { ...data, photoUrl: imagePreview || `https://placehold.co/100x100.png?t=${Date.now()}` };
 
@@ -195,13 +311,12 @@ export default function TrialRegistrationPage() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                      <div className="flex flex-col items-center gap-4">
-                        <div className="relative w-32 h-32 rounded-full border-2 border-dashed flex items-center justify-center bg-muted">
-                            {imagePreview ? (
-                                <Image src={imagePreview} alt="Avatar preview" fill className="rounded-full object-cover" />
-                            ) : (
+                        <Avatar className="h-32 w-32 border-4 border-primary">
+                            <AvatarImage src={imagePreview ?? undefined} alt="Avatar preview" />
+                            <AvatarFallback>
                                 <Upload className="w-8 h-8 text-muted-foreground" />
-                            )}
-                        </div>
+                            </AvatarFallback>
+                        </Avatar>
                         <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()}>
                            Upload Photo
                         </Button>
@@ -344,6 +459,9 @@ export default function TrialRegistrationPage() {
               <Users className="w-8 h-8 mr-3 text-primary" />
               Recent Registrations
           </h2>
+          
+           {registrations.length > 0 && <RegistrationAnalytics registrations={registrations} />}
+
           {registrations.length > 0 ? (
               <div className="space-y-4">
                   {registrations.map((reg, index) => (
