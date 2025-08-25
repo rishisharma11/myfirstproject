@@ -2,9 +2,9 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { zodResolver } from "@radix-ui/react-zod";
 import * as z from "zod";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,9 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { ClipboardList, User, Shield, Target, Award, Phone, Home, Upload, Loader2, PartyPopper } from "lucide-react";
+import { ClipboardList, User, Shield, Target, Award, Phone, Home, Upload, Loader2, PartyPopper, Users } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 
 const trialRegistrationSchema = z.object({
   fullName: z.string().min(3, { message: "Full name must be at least 3 characters." }),
@@ -45,18 +47,74 @@ const trialRegistrationSchema = z.object({
   previousAchievements: z.string().optional(),
 
   photo: z.any().refine(file => file?.size <= 4 * 1024 * 1024, `Max image size is 4MB.`).optional(),
+  photoUrl: z.string().optional(), // To store the preview URL
 });
 
 type TrialRegistrationForm = z.infer<typeof trialRegistrationSchema>;
 
 const sports = ["Soccer", "Basketball", "Handball", "Cricket", "Baseball", "Tennis", "Swimming", "Athletics", "Sepak Takraw"];
 
+// Mock data for initial registrations
+const mockRegistrations: TrialRegistrationForm[] = [
+    {
+        fullName: "Priya Singh",
+        age: 17,
+        gender: "Female",
+        sport: "Basketball",
+        position: "Shooting Guard",
+        email: "priya.singh@example.com",
+        phone: "9876543210",
+        address: "12, MG Road, Bangalore, India",
+        currentClub: "Bangalore Blasters Youth",
+        previousAchievements: "U-16 State Champion\nMVP of the City Tournament",
+        photoUrl: "https://placehold.co/100x100.png?r=1"
+    },
+    {
+        fullName: "Rahul Verma",
+        age: 19,
+        gender: "Male",
+        sport: "Cricket",
+        position: "Fast Bowler",
+        email: "rahul.verma@example.com",
+        phone: "9876543211",
+        address: "45, Marine Drive, Mumbai, India",
+        currentClub: "Mumbai Colts",
+        previousAchievements: "Best Bowler U-19 Zonal Tournament",
+        photoUrl: "https://placehold.co/100x100.png?r=2"
+    }
+];
+
+const RegistrationCard = ({ registration }: { registration: TrialRegistrationForm }) => (
+    <Card className="hover:shadow-lg transition-shadow">
+        <CardContent className="p-4 flex gap-4 items-start">
+            <Avatar className="h-16 w-16">
+                <AvatarImage src={registration.photoUrl} alt={registration.fullName} data-ai-hint="athlete avatar" />
+                <AvatarFallback>{registration.fullName.split(' ').map(n => n[0]).join('')}</AvatarFallback>
+            </Avatar>
+            <div className="flex-1">
+                <p className="font-bold text-lg">{registration.fullName}, {registration.age}</p>
+                <div className="flex flex-wrap gap-2 my-1">
+                    <Badge variant="secondary">{registration.sport}</Badge>
+                    {registration.position && <Badge variant="outline">{registration.position}</Badge>}
+                </div>
+                <p className="text-xs text-muted-foreground">{registration.email}</p>
+            </div>
+            <Button size="sm" variant="outline">View Details</Button>
+        </CardContent>
+    </Card>
+)
+
 export default function TrialRegistrationPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [registrations, setRegistrations] = useState<TrialRegistrationForm[]>([]);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    // Load mock data on initial render
+    setRegistrations(mockRegistrations);
+  }, []);
 
   const form = useForm<TrialRegistrationForm>({
     resolver: zodResolver(trialRegistrationSchema),
@@ -96,37 +154,28 @@ export default function TrialRegistrationPage() {
     }
   };
 
-
   const onSubmit = (data: TrialRegistrationForm) => {
     setIsSubmitting(true);
     console.log("Form data submitted:", data);
+
+    const newData = { ...data, photoUrl: imagePreview || `https://placehold.co/100x100.png?t=${Date.now()}` };
 
     // Simulate API call
     setTimeout(() => {
       toast({
         title: "Registration Successful!",
-        description: "Your application has been submitted. We will be in touch soon.",
+        description: `${data.fullName}'s application has been submitted and added to the list below.`,
       });
+      setRegistrations(prev => [newData, ...prev]);
       setIsSubmitting(false);
-      setIsSubmitted(true);
       form.reset();
       setImagePreview(null);
-    }, 2000);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }, 1500);
   };
   
-  if (isSubmitted) {
-    return (
-       <Card className="w-full max-w-2xl mx-auto">
-        <CardContent className="p-10 text-center">
-            <PartyPopper className="w-16 h-16 text-primary mx-auto mb-4" />
-            <h3 className="font-headline text-2xl font-semibold mb-2">Thank You for Registering!</h3>
-            <p className="text-muted-foreground mb-6">Your trial registration has been received. You will receive a confirmation email shortly with the next steps.</p>
-            <Button onClick={() => setIsSubmitted(false)}>Register Another Athlete</Button>
-        </CardContent>
-      </Card>
-    );
-  }
-
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       <section>
@@ -289,6 +338,27 @@ export default function TrialRegistrationPage() {
             </form>
          </Form>
       </Card>
+      
+      <section className="space-y-6">
+          <h2 className="font-headline text-3xl font-bold flex items-center">
+              <Users className="w-8 h-8 mr-3 text-primary" />
+              Recent Registrations
+          </h2>
+          {registrations.length > 0 ? (
+              <div className="space-y-4">
+                  {registrations.map((reg, index) => (
+                      <RegistrationCard key={index} registration={reg} />
+                  ))}
+              </div>
+          ) : (
+            <Card>
+                <CardContent className="p-10 text-center">
+                    <p className="text-muted-foreground">No registrations have been submitted yet.</p>
+                </CardContent>
+            </Card>
+          )}
+      </section>
+
     </div>
   );
 }
