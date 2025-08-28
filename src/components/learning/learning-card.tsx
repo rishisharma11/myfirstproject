@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, UserCircle, Clock } from "lucide-react";
+import { ExternalLink, UserCircle, Clock, Youtube } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export function LearningCard({ resource }: { resource: LearningResource }) {
+  const isYouTubeVideo = resource.url.includes("youtube.com");
+
   return (
     <Card className="flex flex-col h-full overflow-hidden hover:shadow-xl transition-shadow duration-300 rounded-lg">
       <CardHeader className="p-0">
@@ -48,7 +50,15 @@ export function LearningCard({ resource }: { resource: LearningResource }) {
       <CardFooter className="p-4 border-t">
         <Button asChild variant="default" size="sm" className="w-full">
           <Link href={resource.url} target="_blank" rel="noopener noreferrer">
-            View Resource <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
+             {isYouTubeVideo ? (
+              <>
+                <Youtube className="w-4 h-4 mr-2" /> Watch on YouTube
+              </>
+            ) : (
+              <>
+                View Resource <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
+              </>
+            )}
           </Link>
         </Button>
       </CardFooter>
