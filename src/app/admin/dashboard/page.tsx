@@ -2,12 +2,14 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from 'react';
+import Image from 'next/image';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
@@ -48,6 +50,8 @@ import {
   Trophy,
   PlusCircle,
   Users2,
+  ThumbsUp,
+  ThumbsDown,
 } from 'lucide-react';
 import type { UserRole, Match, TacticalPattern, SportingEvent } from '@/types';
 import { useToast } from '@/hooks/use-toast';
@@ -75,6 +79,19 @@ type User = {
   lastLogin: Date;
 };
 
+type ReportedContent = {
+  id: string;
+  type: 'Post' | 'Image' | 'Comment';
+  content: string;
+  imageUrl?: string;
+  reportedBy: string;
+  reason: string;
+  postedBy: {
+    name: string;
+    avatarUrl: string;
+  };
+};
+
 const initialMockUsers: User[] = [
   { id: 'usr_01', name: 'Rishi Sharma', email: 'rishi.s@example.com', avatarUrl: 'https://placehold.co/100x100.png?a=user', role: 'Athlete', status: 'Active', lastLogin: new Date(2024, 7, 14) },
   { id: 'usr_02', name: 'Alex Johnson', email: 'alex.j@example.com', avatarUrl: 'https://placehold.co/100x100.png?a=1', role: 'Athlete', status: 'Active', lastLogin: new Date(2024, 7, 12) },
@@ -90,6 +107,34 @@ const mockEventsData: SportingEvent[] = [
   { id: 'e3', title: 'The Art of the Serve: Tennis Webinar', description: 'Join tennis legend Andre Agassi for a live webinar on mastering your serve.', sport: 'Tennis', date: new Date(2024, 8, 25), location: 'Online', type: 'Webinar', imageUrl: 'https://placehold.co/400x225.png?e=3', url: '#', aiHint: 'tennis racket' },
   { id: 'e4', title: 'Hoops AI: Basketball Analytics Tournament', description: 'A competition for data scientists and basketball enthusiasts to build the best predictive models.', sport: 'Basketball', date: new Date(2024, 9, 20), location: 'Online', type: 'Challenge', imageUrl: 'https://placehold.co/400x225.png?e=4', url: '#', aiHint: 'basketball court' },
 ];
+
+const mockReportedContent: ReportedContent[] = [
+    {
+        id: 'rc1',
+        type: 'Post',
+        content: 'Check out this amazing site for free sports gear! www.definitely-not-a-scam.com',
+        reportedBy: 'alex.j@example.com',
+        reason: 'Spam / Phishing',
+        postedBy: { name: 'BotUser123', avatarUrl: 'https://placehold.co/100x100.png?u=spam1' }
+    },
+    {
+        id: 'rc2',
+        type: 'Image',
+        content: 'My team is the absolute worst. So unprofessional.',
+        imageUrl: 'https://placehold.co/600x400.png?text=Unprofessional&i=1',
+        reportedBy: 'coach.smith@example.com',
+        reason: 'Hate Speech / Harassment',
+        postedBy: { name: 'AngryPlayer88', avatarUrl: 'https://placehold.co/100x100.png?u=angry' }
+    },
+    {
+        id: 'rc3',
+        type: 'Comment',
+        content: 'This is not even a real sport. Go do something useful.',
+        reportedBy: 'rishi.s@example.com',
+        reason: 'Hate Speech / Harassment',
+        postedBy: { name: 'TrollAccount_01', avatarUrl: 'https://placehold.co/100x100.png?u=troll' }
+    }
+]
 
 const StatCard = ({ title, value, icon: Icon }: { title: string, value: string, icon: React.ElementType }) => (
     <Card>
@@ -325,6 +370,7 @@ export default function AdminDashboardPage() {
     const [searchTerm, setSearchTerm] = useState('');
     const [users, setUsers] = useState<User[]>(initialMockUsers);
     const [events, setEvents] = useState<SportingEvent[]>(mockEventsData);
+    const [reports, setReports] = useState<ReportedContent[]>(mockReportedContent);
 
     const filteredUsers = useMemo(() => {
         const lowercasedTerm = searchTerm.toLowerCase();
@@ -379,6 +425,17 @@ export default function AdminDashboardPage() {
             });
         }
     }
+    
+    const handleModerationAction = (reportId: string, action: 'approved' | 'rejected') => {
+        const report = reports.find(r => r.id === reportId);
+        setReports(currentReports => currentReports.filter(r => r.id !== reportId));
+        if(report) {
+            toast({
+                title: `Content ${action}`,
+                description: `The content posted by ${report.postedBy.name} has been ${action}.`,
+            });
+        }
+    };
 
   return (
     <div className="space-y-8">
@@ -559,12 +616,55 @@ export default function AdminDashboardPage() {
         <TabsContent value="content" className="mt-4">
              <Card>
                 <CardHeader>
-                    <CardTitle>Content Moderation</CardTitle>
+                    <CardTitle>Content Moderation Queue</CardTitle>
                     <CardDescription>Review reported posts, comments, and other user-generated content.</CardDescription>
                 </CardHeader>
-                <CardContent className="text-center text-muted-foreground py-12">
-                    <FileText className="mx-auto h-12 w-12" />
-                    <p className="mt-4">Content moderation queue is empty.</p>
+                <CardContent className="space-y-4">
+                    {reports.length > 0 ? (
+                        reports.map(report => (
+                            <Card key={report.id} className="bg-muted/30">
+                                <CardHeader className="pb-4">
+                                     <div className="flex items-center gap-3">
+                                        <Avatar>
+                                            <AvatarImage src={report.postedBy.avatarUrl} alt={report.postedBy.name} data-ai-hint="user avatar small" />
+                                            <AvatarFallback>{report.postedBy.name.slice(0,2)}</AvatarFallback>
+                                        </Avatar>
+                                        <div>
+                                            <p className="font-semibold">{report.postedBy.name}</p>
+                                            <p className="text-xs text-muted-foreground">Reported by: {report.reportedBy}</p>
+                                        </div>
+                                    </div>
+                                </CardHeader>
+                                <CardContent>
+                                    <p className="text-sm border-l-4 border-destructive pl-4 py-2 bg-background rounded-r-md">
+                                        "{report.content}"
+                                    </p>
+                                    {report.imageUrl && (
+                                        <div className="mt-4 relative aspect-video max-w-sm">
+                                            <Image src={report.imageUrl} alt="Reported content" fill className="rounded-md object-cover" />
+                                        </div>
+                                    )}
+                                </CardContent>
+                                <CardFooter className="flex justify-between items-center">
+                                    <Badge variant="destructive">{report.reason}</Badge>
+                                    <div className="flex gap-2">
+                                        <Button size="sm" variant="outline" className="text-green-600 hover:border-green-600 hover:bg-green-50" onClick={() => handleModerationAction(report.id, 'approved')}>
+                                            <ThumbsUp className="mr-2 h-4 w-4" /> Approve
+                                        </Button>
+                                         <Button size="sm" variant="destructive" onClick={() => handleModerationAction(report.id, 'rejected')}>
+                                            <ThumbsDown className="mr-2 h-4 w-4" /> Reject
+                                        </Button>
+                                    </div>
+                                </CardFooter>
+                            </Card>
+                        ))
+                    ) : (
+                         <div className="text-center text-muted-foreground py-12">
+                            <FileText className="mx-auto h-12 w-12" />
+                            <p className="mt-4 font-semibold">The moderation queue is empty.</p>
+                            <p className="text-sm">No new content has been reported.</p>
+                        </div>
+                    )}
                 </CardContent>
             </Card>
         </TabsContent>
