@@ -313,6 +313,7 @@ export interface TeamTactics {
   id: string;
   name: string;
   patterns: TacticalPattern[];
+  playerAnalytics: PlayerAnalyticsData[];
 }
 
 export interface Match {
