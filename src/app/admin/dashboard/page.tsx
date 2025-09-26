@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -53,6 +54,10 @@ import {
   ThumbsUp,
   ThumbsDown,
   DollarSign,
+  TrendingUp,
+  ChevronRight,
+  CreditCard,
+  ShoppingCart,
 } from 'lucide-react';
 import type { UserRole, Match, TacticalPattern, SportingEvent } from '@/types';
 import { useToast } from '@/hooks/use-toast';
@@ -667,19 +672,139 @@ export default function AdminDashboardPage() {
                 </CardContent>
             </Card>
         </TabsContent>
-        <TabsContent value="monetization" className="mt-4">
-             <Card>
+        <TabsContent value="monetization" className="mt-4 space-y-6">
+            <Card>
                 <CardHeader>
-                    <CardTitle>Monetization & Revenue</CardTitle>
-                    <CardDescription>Manage subscription plans, track sponsorships, and monitor revenue.</CardDescription>
+                    <CardTitle>Revenue Overview</CardTitle>
+                    <CardDescription>A snapshot of your platform's financial performance.</CardDescription>
                 </CardHeader>
-                <CardContent className="text-center text-muted-foreground py-12">
-                     <DollarSign className="mx-auto h-12 w-12" />
-                    <p className="mt-4">Monetization and revenue management features will be available here.</p>
+                <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    <StatCard title="Monthly Recurring Revenue" value="$1,245" icon={TrendingUp} />
+                    <StatCard title="Total Revenue (All Time)" value="$15,820" icon={DollarSign} />
+                    <StatCard title="New Subscriptions (Month)" value="+42" icon={UserPlus} />
+                    <StatCard title="Marketplace Sales (Month)" value="$2,150" icon={ShoppingCart} />
                 </CardContent>
             </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Subscription Plan Management</CardTitle>
+                    <CardDescription>Manage pricing and features for your subscription tiers.</CardDescription>
+                </CardHeader>
+                <CardContent className="grid gap-6 md:grid-cols-2">
+                    <Card className="bg-muted/30">
+                        <CardHeader>
+                            <CardTitle className="font-headline text-lg">Premium Athlete</CardTitle>
+                            <CardDescription className="text-2xl font-bold text-primary">$10 <span className="text-sm font-normal text-muted-foreground">/ month</span></CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-2 text-sm">
+                            <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Advanced Profile Analytics</p>
+                            <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Priority in Scout Searches</p>
+                            <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> AI Summary Generation</p>
+                        </CardContent>
+                        <CardFooter className="justify-between">
+                            <Badge>256 Subscribers</Badge>
+                            <Button variant="outline" size="sm">Edit Plan</Button>
+                        </CardFooter>
+                    </Card>
+                     <Card className="bg-muted/30">
+                        <CardHeader>
+                            <CardTitle className="font-headline text-lg">Scout Pro</CardTitle>
+                            <CardDescription className="text-2xl font-bold text-primary">$49 <span className="text-sm font-normal text-muted-foreground">/ month</span></CardDescription>
+                        </CardHeader>
+                        <CardContent className="space-y-2 text-sm">
+                            <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Unlimited Athlete Searches</p>
+                            <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Direct Athlete Contact</p>
+                            <p className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500" /> Access to Performance Heatmaps</p>
+                        </CardContent>
+                         <CardFooter className="justify-between">
+                            <Badge>88 Subscribers</Badge>
+                            <Button variant="outline" size="sm">Edit Plan</Button>
+                        </CardFooter>
+                    </Card>
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>Recent Transactions</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>User</TableHead>
+                                <TableHead>Plan</TableHead>
+                                <TableHead>Amount</TableHead>
+                                <TableHead>Date</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            <TableRow>
+                                <TableCell>kenji.t@example.com</TableCell>
+                                <TableCell>Premium Athlete</TableCell>
+                                <TableCell>$10.00</TableCell>
+                                <TableCell>{format(new Date(), 'PPP')}</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell>scout.agency@example.com</TableCell>
+                                <TableCell>Scout Pro</TableCell>
+                                <TableCell>$49.00</TableCell>
+                                <TableCell>{format(new Date(new Date().setDate(new Date().getDate() - 1)), 'PPP')}</TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                </CardContent>
+            </Card>
+            
+            <Card>
+                <CardHeader>
+                    <CardTitle>Recruitment Conversion Funnel</CardTitle>
+                    <CardDescription>Tracking scout activity from discovery to signing.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                    <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+                        <div className="flex items-center gap-3">
+                            <div className="bg-primary/20 text-primary p-2 rounded-md"><Eye /></div>
+                            <div>
+                                <p className="font-semibold">Scout Profile Views</p>
+                                <p className="text-sm text-muted-foreground">1,204 views this month</p>
+                            </div>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                    </div>
+                     <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+                        <div className="flex items-center gap-3">
+                            <div className="bg-primary/20 text-primary p-2 rounded-md"><UserPlus /></div>
+                            <div>
+                                <p className="font-semibold">Athletes Contacted</p>
+                                <p className="text-sm text-muted-foreground">152 athletes contacted</p>
+                            </div>
+                        </div>
+                         <div className="text-right">
+                            <p className="font-bold text-primary">12.6%</p>
+                            <p className="text-xs text-muted-foreground">Conversion</p>
+                         </div>
+                    </div>
+                     <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+                        <div className="flex items-center gap-3">
+                            <div className="bg-primary/20 text-primary p-2 rounded-md"><CreditCard /></div>
+                            <div>
+                                <p className="font-semibold">Contracts Signed</p>
+                                <p className="text-sm text-muted-foreground">18 athletes signed</p>
+                            </div>
+                        </div>
+                          <div className="text-right">
+                            <p className="font-bold text-primary">11.8%</p>
+                            <p className="text-xs text-muted-foreground">Conversion</p>
+                         </div>
+                    </div>
+                </CardContent>
+            </Card>
+
         </TabsContent>
       </Tabs>
     </div>
   );
 }
+
+    
