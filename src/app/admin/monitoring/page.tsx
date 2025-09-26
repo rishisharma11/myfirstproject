@@ -72,12 +72,12 @@ const mockErrorRateData = [
   { date: '2024-07-07', errors: 4 },
 ];
 
-const now = new Date();
+const staticDate = new Date('2024-07-15T10:00:00Z');
 const mockErrorLogs = [
-    { id: 'err1', message: 'APIError: 503 - Service Unavailable', service: 'auth-service', status: 'Resolved', lastSeen: now, occurrences: 12 },
-    { id: 'err2', message: 'TypeError: Cannot read properties of undefined (reading \'map\')', service: 'frontend-app', status: 'Investigating', lastSeen: subMinutes(now, 10), occurrences: 5 },
-    { id: 'err3', message: 'DatabaseError: Connection refused', service: 'database-main', status: 'Unresolved', lastSeen: subMinutes(now, 30), occurrences: 1 },
-    { id: 'err4', message: 'PaymentError: Invalid UPI ID format', service: 'payment-gateway', status: 'Resolved', lastSeen: subHours(now, 2), occurrences: 28 },
+    { id: 'err1', message: 'APIError: 503 - Service Unavailable', service: 'auth-service', status: 'Resolved', lastSeen: staticDate, occurrences: 12 },
+    { id: 'err2', message: 'TypeError: Cannot read properties of undefined (reading \'map\')', service: 'frontend-app', status: 'Investigating', lastSeen: subMinutes(staticDate, 10), occurrences: 5 },
+    { id: 'err3', message: 'DatabaseError: Connection refused', service: 'database-main', status: 'Unresolved', lastSeen: subMinutes(staticDate, 30), occurrences: 1 },
+    { id: 'err4', message: 'PaymentError: Invalid UPI ID format', service: 'payment-gateway', status: 'Resolved', lastSeen: subHours(staticDate, 2), occurrences: 28 },
 ];
 
 const StatusCard = ({ title, status, lastChecked }: { title: string, status: Status, lastChecked: string }) => (
