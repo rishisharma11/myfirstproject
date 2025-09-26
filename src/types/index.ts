@@ -10,7 +10,8 @@ export type UserRole =
   | 'Medical Staff / Sports Scientist'
   | 'Academy / Club'
   | 'Sponsor / Brand'
-  | 'Fan';
+  | 'Fan'
+  | 'Admin';
 
 export interface Experience {
   team: string;
