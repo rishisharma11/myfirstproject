@@ -130,7 +130,7 @@ export const navLinks: NavLink[] = [
     isActive: (pathname) => pathname.startsWith('/settings'),
   },
   {
-    href: '/admin',
+    href: '/admin/login',
     label: 'Admin',
     icon: Shield,
     isActive: (pathname) => pathname.startsWith('/admin'),

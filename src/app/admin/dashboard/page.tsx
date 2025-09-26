@@ -30,7 +30,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
-  Shield,
   Users,
   UserPlus,
   Activity,
@@ -97,14 +96,6 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section>
-        <h1 className="font-headline text-4xl font-bold mb-2 text-primary flex items-center">
-          <Shield className="w-10 h-10 mr-3" />
-          Admin Dashboard
-        </h1>
-        <p className="text-muted-foreground mb-6">Welcome, Admin. Manage users, content, and system settings.</p>
-      </section>
-
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <StatCard title="Total Users" value="1,254" icon={Users} />
         <StatCard title="New Sign-ups (30d)" value="+152" icon={UserPlus} />
