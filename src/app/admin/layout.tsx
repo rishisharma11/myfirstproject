@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { Button } from "@/components/ui/button";
-import { BarChart2, LogOut, Shield, Trophy } from "lucide-react";
+import { BarChart2, LogOut, Shield, Trophy, Server } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 
@@ -36,6 +36,7 @@ export default function AdminLayout({
                         <Link href="/admin/dashboard" className={cn("text-sm font-medium", pathname.startsWith('/admin/dashboard') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Dashboard</Link>
                         <Link href="/admin/analytics" className={cn("text-sm font-medium", pathname.startsWith('/admin/analytics') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Analytics</Link>
                         <Link href="/admin/security" className={cn("text-sm font-medium", pathname.startsWith('/admin/security') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Security</Link>
+                        <Link href="/admin/monitoring" className={cn("text-sm font-medium", pathname.startsWith('/admin/monitoring') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Monitoring</Link>
                     </nav>
                 </div>
                  <div className="flex items-center gap-2">
