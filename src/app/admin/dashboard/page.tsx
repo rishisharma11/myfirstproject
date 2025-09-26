@@ -45,8 +45,11 @@ import {
   CheckCircle,
   BarChart2,
   Video,
+  Trophy,
+  PlusCircle,
+  Users2,
 } from 'lucide-react';
-import type { UserRole, Match, TacticalPattern } from '@/types';
+import type { UserRole, Match, TacticalPattern, SportingEvent } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 import { mockMatches } from '@/lib/mock-data'; // Assuming mockMatches are in mock-data
 import { cn } from '@/lib/utils';
@@ -79,6 +82,13 @@ const initialMockUsers: User[] = [
   { id: 'usr_04', name: 'Coach John Smith', email: 'john.s@example.com', avatarUrl: 'https://placehold.co/100x100.png?c=1', role: 'Coach / Trainer', status: 'Active', lastLogin: new Date(2024, 7, 13) },
   { id: 'usr_05', name: 'ProScout Agency', email: 'contact@proscout.com', avatarUrl: 'https://placehold.co/100x100.png?b=1', role: 'Scout / Agent', status: 'Pending', lastLogin: new Date(2024, 6, 30) },
   { id: 'usr_06', name: 'Jane Doe', email: 'jane.d@example.com', avatarUrl: 'https://placehold.co/100x100.png?u=6', role: 'Fan', status: 'Suspended', lastLogin: new Date(2024, 5, 20) },
+];
+
+const mockEventsData: SportingEvent[] = [
+  { id: 'e1', title: 'Global Soccer Challenge', description: 'An online tournament for amateur soccer teams worldwide. Compete for cash prizes and glory.', sport: 'Soccer', date: new Date(2024, 9, 5), location: 'Online', type: 'Tournament', imageUrl: 'https://placehold.co/400x225.png?e=1', url: '#', aiHint: 'soccer game' },
+  { id: 'e2', title: '30-Day Running Challenge', description: 'Track your runs for 30 days and compete on a global leaderboard. All levels welcome.', sport: 'Running', date: new Date(2024, 8, 1), location: 'Online', type: 'Challenge', imageUrl: 'https://placehold.co/400x225.png?e=2', url: '#', aiHint: 'runner silhouette' },
+  { id: 'e3', title: 'The Art of the Serve: Tennis Webinar', description: 'Join tennis legend Andre Agassi for a live webinar on mastering your serve.', sport: 'Tennis', date: new Date(2024, 8, 25), location: 'Online', type: 'Webinar', imageUrl: 'https://placehold.co/400x225.png?e=3', url: '#', aiHint: 'tennis racket' },
+  { id: 'e4', title: 'Hoops AI: Basketball Analytics Tournament', description: 'A competition for data scientists and basketball enthusiasts to build the best predictive models.', sport: 'Basketball', date: new Date(2024, 9, 20), location: 'Online', type: 'Challenge', imageUrl: 'https://placehold.co/400x225.png?e=4', url: '#', aiHint: 'basketball court' },
 ];
 
 const StatCard = ({ title, value, icon: Icon }: { title: string, value: string, icon: React.ElementType }) => (
@@ -314,6 +324,7 @@ export default function AdminDashboardPage() {
     const { toast } = useToast();
     const [searchTerm, setSearchTerm] = useState('');
     const [users, setUsers] = useState<User[]>(initialMockUsers);
+    const [events, setEvents] = useState<SportingEvent[]>(mockEventsData);
 
     const filteredUsers = useMemo(() => {
         const lowercasedTerm = searchTerm.toLowerCase();
@@ -357,6 +368,18 @@ export default function AdminDashboardPage() {
         }
     };
 
+    const handleDeleteEvent = (eventId: string) => {
+        const event = events.find(e => e.id === eventId);
+        setEvents(currentEvents => currentEvents.filter(e => e.id !== eventId));
+        if (event) {
+             toast({
+                variant: 'destructive',
+                title: 'Event Deleted',
+                description: `The event "${event.title}" has been permanently deleted.`,
+            });
+        }
+    }
+
   return (
     <div className="space-y-8">
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -366,9 +389,12 @@ export default function AdminDashboardPage() {
       </section>
 
       <Tabs defaultValue="users">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="users">
             <Users className="mr-2" /> User Management
+          </TabsTrigger>
+           <TabsTrigger value="events">
+            <Trophy className="mr-2" /> Event Control
           </TabsTrigger>
           <TabsTrigger value="performance">
             <BarChart2 className="mr-2" /> Performance
@@ -463,6 +489,67 @@ export default function AdminDashboardPage() {
                             ))}
                         </TableBody>
                     </Table>
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent value="events" className="mt-4">
+             <Card>
+                <CardHeader>
+                    <div className="flex justify-between items-center">
+                        <div>
+                            <CardTitle>Event & Tournament Control</CardTitle>
+                            <CardDescription>Create, schedule, and manage all sporting events.</CardDescription>
+                        </div>
+                        <Button>
+                            <PlusCircle className="mr-2 h-4 w-4" />
+                            Create Event
+                        </Button>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                     <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Event</TableHead>
+                                <TableHead>Sport</TableHead>
+                                <TableHead>Type</TableHead>
+                                <TableHead>Date</TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {events.map(event => (
+                                <TableRow key={event.id}>
+                                    <TableCell>
+                                        <p className="font-medium">{event.title}</p>
+                                        <p className="text-sm text-muted-foreground">{event.location}</p>
+                                    </TableCell>
+                                    <TableCell>{event.sport}</TableCell>
+                                    <TableCell><Badge variant="outline">{event.type}</Badge></TableCell>
+                                    <TableCell>{format(event.date, 'PPP')}</TableCell>
+                                    <TableCell className="text-right">
+                                         <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button variant="ghost" size="icon">
+                                                    <MoreHorizontal className="h-4 w-4" />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuLabel>Event Actions</DropdownMenuLabel>
+                                                <DropdownMenuItem><Users2 className="mr-2 h-4 w-4"/>View Participants</DropdownMenuItem>
+                                                <DropdownMenuItem><Edit className="mr-2 h-4 w-4"/>Edit Event</DropdownMenuItem>
+                                                <DropdownMenuSeparator />
+                                                <DropdownMenuItem className="text-red-600" onSelect={() => handleDeleteEvent(event.id)}>
+                                                    <Trash2 className="mr-2 h-4 w-4"/>
+                                                    Delete Event
+                                                </DropdownMenuItem>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                     </Table>
                 </CardContent>
             </Card>
         </TabsContent>
