@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useMemo } from 'react';
@@ -41,8 +42,10 @@ import {
   Edit,
   Trash2,
   Ban,
+  CheckCircle,
 } from 'lucide-react';
 import type { UserRole } from '@/types';
+import { useToast } from '@/hooks/use-toast';
 
 type User = {
   id: string;
@@ -54,7 +57,7 @@ type User = {
   lastLogin: Date;
 };
 
-const mockUsers: User[] = [
+const initialMockUsers: User[] = [
   { id: 'usr_01', name: 'Rishi Sharma', email: 'rishi.s@example.com', avatarUrl: 'https://placehold.co/100x100.png?a=user', role: 'Athlete', status: 'Active', lastLogin: new Date(2024, 7, 14) },
   { id: 'usr_02', name: 'Alex Johnson', email: 'alex.j@example.com', avatarUrl: 'https://placehold.co/100x100.png?a=1', role: 'Athlete', status: 'Active', lastLogin: new Date(2024, 7, 12) },
   { id: 'usr_03', name: 'Maria Rodriguez', email: 'maria.r@example.com', avatarUrl: 'https://placehold.co/100x100.png?a=2', role: 'Athlete', status: 'Active', lastLogin: new Date(2024, 7, 15) },
@@ -75,7 +78,7 @@ const StatCard = ({ title, value, icon: Icon }: { title: string, value: string, 
     </Card>
 );
 
-const statusStyles = {
+const statusStyles: { [key in User['status']]: string } = {
     Active: 'bg-green-100 text-green-800 border-green-200',
     Suspended: 'bg-red-100 text-red-800 border-red-200',
     Pending: 'bg-yellow-100 text-yellow-800 border-yellow-200',
@@ -83,21 +86,56 @@ const statusStyles = {
 
 
 export default function AdminDashboardPage() {
+    const { toast } = useToast();
     const [searchTerm, setSearchTerm] = useState('');
+    const [users, setUsers] = useState<User[]>(initialMockUsers);
 
     const filteredUsers = useMemo(() => {
         const lowercasedTerm = searchTerm.toLowerCase();
-        return mockUsers.filter(user =>
+        if (!lowercasedTerm) return users;
+        return users.filter(user =>
             user.name.toLowerCase().includes(lowercasedTerm) ||
             user.email.toLowerCase().includes(lowercasedTerm) ||
             user.role.toLowerCase().includes(lowercasedTerm)
         );
-    }, [searchTerm]);
+    }, [searchTerm, users]);
+
+    const handleToggleSuspend = (userId: string) => {
+        let userName = '';
+        setUsers(currentUsers => currentUsers.map(user => {
+            if (user.id === userId) {
+                userName = user.name;
+                const newStatus = user.status === 'Suspended' ? 'Active' : 'Suspended';
+                return { ...user, status: newStatus };
+            }
+            return user;
+        }));
+        
+        const user = users.find(u => u.id === userId);
+        if (user) {
+            toast({
+                title: `User ${user.status === 'Suspended' ? 'Unsuspended' : 'Suspended'}`,
+                description: `${userName} has been ${user.status === 'Suspended' ? 'reactivated' : 'suspended'}.`,
+            });
+        }
+    };
+    
+    const handleDeleteUser = (userId: string) => {
+        const user = users.find(u => u.id === userId);
+        setUsers(currentUsers => currentUsers.filter(u => u.id !== userId));
+        if (user) {
+            toast({
+                variant: 'destructive',
+                title: 'User Deleted',
+                description: `${user.name} has been permanently deleted.`,
+            });
+        }
+    };
 
   return (
     <div className="space-y-8">
       <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <StatCard title="Total Users" value="1,254" icon={Users} />
+        <StatCard title="Total Users" value={users.length.toLocaleString()} icon={Users} />
         <StatCard title="New Sign-ups (30d)" value="+152" icon={UserPlus} />
         <StatCard title="Active Sessions" value="289" icon={Activity} />
       </section>
@@ -173,8 +211,23 @@ export default function AdminDashboardPage() {
                                                 <DropdownMenuItem><Eye className="mr-2 h-4 w-4"/>View Profile</DropdownMenuItem>
                                                 <DropdownMenuItem><Edit className="mr-2 h-4 w-4"/>Edit User</DropdownMenuItem>
                                                 <DropdownMenuSeparator />
-                                                <DropdownMenuItem className="text-yellow-600"><Ban className="mr-2 h-4 w-4"/>Suspend User</DropdownMenuItem>
-                                                <DropdownMenuItem className="text-red-600"><Trash2 className="mr-2 h-4 w-4"/>Delete User</DropdownMenuItem>
+                                                {user.status === 'Pending' && (
+                                                    <DropdownMenuItem onSelect={() => {}} className="text-green-600">
+                                                        <CheckCircle className="mr-2 h-4 w-4"/>
+                                                        Approve User
+                                                    </DropdownMenuItem>
+                                                )}
+                                                <DropdownMenuItem
+                                                    className={user.status === 'Suspended' ? "text-green-600" : "text-yellow-600"}
+                                                    onSelect={() => handleToggleSuspend(user.id)}
+                                                >
+                                                    <Ban className="mr-2 h-4 w-4"/>
+                                                    {user.status === 'Suspended' ? 'Unsuspend' : 'Suspend'}
+                                                </DropdownMenuItem>
+                                                <DropdownMenuItem className="text-red-600" onSelect={() => handleDeleteUser(user.id)}>
+                                                    <Trash2 className="mr-2 h-4 w-4"/>
+                                                    Delete User
+                                                </DropdownMenuItem>
                                             </DropdownMenuContent>
                                         </DropdownMenu>
                                     </TableCell>
