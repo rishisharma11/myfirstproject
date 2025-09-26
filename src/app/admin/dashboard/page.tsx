@@ -52,6 +52,7 @@ import {
   Users2,
   ThumbsUp,
   ThumbsDown,
+  DollarSign,
 } from 'lucide-react';
 import type { UserRole, Match, TacticalPattern, SportingEvent } from '@/types';
 import { useToast } from '@/hooks/use-toast';
@@ -441,9 +442,12 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <Tabs defaultValue="users">
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="users">
                 <Users className="mr-2 h-4 w-4" /> User Management
+            </TabsTrigger>
+            <TabsTrigger value="performance">
+                <BarChart2 className="mr-2 h-4 w-4" /> Performance
             </TabsTrigger>
             <TabsTrigger value="events">
                 <Trophy className="mr-2 h-4 w-4" /> Event Control
@@ -454,8 +458,8 @@ export default function AdminDashboardPage() {
             <TabsTrigger value="content">
                 <FileText className="mr-2 h-4 w-4" /> Content Moderation
             </TabsTrigger>
-            <TabsTrigger value="settings">
-                <Settings className="mr-2 h-4 w-4" /> System Settings
+            <TabsTrigger value="monetization">
+                <DollarSign className="mr-2 h-4 w-4" /> Monetization
             </TabsTrigger>
         </TabsList>
         
@@ -543,6 +547,9 @@ export default function AdminDashboardPage() {
                     </Table>
                 </CardContent>
             </Card>
+        </TabsContent>
+         <TabsContent value="performance" className="mt-4">
+          <PerformanceAnalytics />
         </TabsContent>
         <TabsContent value="events" className="mt-4">
              <Card>
@@ -660,15 +667,15 @@ export default function AdminDashboardPage() {
                 </CardContent>
             </Card>
         </TabsContent>
-        <TabsContent value="settings" className="mt-4">
+        <TabsContent value="monetization" className="mt-4">
              <Card>
                 <CardHeader>
-                    <CardTitle>System Settings</CardTitle>
-                    <CardDescription>Manage global application settings and features.</CardDescription>
+                    <CardTitle>Monetization & Revenue</CardTitle>
+                    <CardDescription>Manage subscription plans, track sponsorships, and monitor revenue.</CardDescription>
                 </CardHeader>
                 <CardContent className="text-center text-muted-foreground py-12">
-                     <Settings className="mx-auto h-12 w-12" />
-                    <p className="mt-4">System settings will be available here.</p>
+                     <DollarSign className="mx-auto h-12 w-12" />
+                    <p className="mt-4">Monetization and revenue management features will be available here.</p>
                 </CardContent>
             </Card>
         </TabsContent>
