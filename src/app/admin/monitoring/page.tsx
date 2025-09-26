@@ -31,7 +31,7 @@ import {
 } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import { Server, Zap, BarChartHorizontal, Bug } from 'lucide-react';
-import { format } from 'date-fns';
+import { format, subMinutes, subHours } from 'date-fns';
 
 type Status = 'Operational' | 'Degraded' | 'Outage';
 type ErrorStatus = 'Unresolved' | 'Resolved' | 'Investigating';
@@ -72,11 +72,12 @@ const mockErrorRateData = [
   { date: '2024-07-07', errors: 4 },
 ];
 
+const now = new Date();
 const mockErrorLogs = [
-    { id: 'err1', message: 'APIError: 503 - Service Unavailable', service: 'auth-service', status: 'Resolved', lastSeen: new Date(), occurrences: 12 },
-    { id: 'err2', message: 'TypeError: Cannot read properties of undefined (reading \'map\')', service: 'frontend-app', status: 'Investigating', lastSeen: new Date(Date.now() - 1000 * 60 * 10), occurrences: 5 },
-    { id: 'err3', message: 'DatabaseError: Connection refused', service: 'database-main', status: 'Unresolved', lastSeen: new Date(Date.now() - 1000 * 60 * 30), occurrences: 1 },
-    { id: 'err4', message: 'PaymentError: Invalid UPI ID format', service: 'payment-gateway', status: 'Resolved', lastSeen: new Date(Date.now() - 1000 * 60 * 60 * 2), occurrences: 28 },
+    { id: 'err1', message: 'APIError: 503 - Service Unavailable', service: 'auth-service', status: 'Resolved', lastSeen: now, occurrences: 12 },
+    { id: 'err2', message: 'TypeError: Cannot read properties of undefined (reading \'map\')', service: 'frontend-app', status: 'Investigating', lastSeen: subMinutes(now, 10), occurrences: 5 },
+    { id: 'err3', message: 'DatabaseError: Connection refused', service: 'database-main', status: 'Unresolved', lastSeen: subMinutes(now, 30), occurrences: 1 },
+    { id: 'err4', message: 'PaymentError: Invalid UPI ID format', service: 'payment-gateway', status: 'Resolved', lastSeen: subHours(now, 2), occurrences: 28 },
 ];
 
 const StatusCard = ({ title, status, lastChecked }: { title: string, status: Status, lastChecked: string }) => (
