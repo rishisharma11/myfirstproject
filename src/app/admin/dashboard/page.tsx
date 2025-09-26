@@ -67,6 +67,7 @@ import PlayerAnalyticsTable from '@/components/tactics/player-analytics-table';
 import PlayerTrackerCard from '@/components/tactics/player-tracker-card';
 import MatchVisualization from '@/components/tactics/match-visualization';
 import PlayerComparisonChart from '@/components/tactics/player-comparison-chart';
+import Link from 'next/link';
 
 
 type User = {
@@ -288,7 +289,7 @@ const PerformanceAnalytics = () => {
                         {activeTeamTactics.playerAnalytics ? (
                             <Card>
                             <CardHeader>
-                                <CardTitle className="font-headline text-xl">Player Physical & Technical Data</CardTitle>
+                                <CardTitle className="font-headline text-xl">Player Physical &amp; Technical Data</CardTitle>
                                 <CardDescription>Detailed analytics for each player during this tactical phase.</CardDescription>
                             </CardHeader>
                             <CardContent>
@@ -342,7 +343,7 @@ const PerformanceAnalytics = () => {
                             <Card>
                             <CardHeader>
                                 <CardTitle className="font-headline text-xl flex items-center">
-                                <Video className="w-6 h-6 mr-2" />
+                                <Video className="mr-2 h-4 w-4" />
                                 Match Replay
                                 </CardTitle>
                                 <CardDescription>Visualize player movements throughout a match segment.</CardDescription>
@@ -439,29 +440,23 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <StatCard title="Total Users" value={users.length.toLocaleString()} icon={Users} />
-        <StatCard title="New Sign-ups (30d)" value="+152" icon={UserPlus} />
-        <StatCard title="Active Sessions" value="289" icon={Activity} />
-      </section>
-
       <Tabs defaultValue="users">
         <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="users">
-            <Users className="mr-2" /> User Management
-          </TabsTrigger>
-           <TabsTrigger value="events">
-            <Trophy className="mr-2" /> Event Control
-          </TabsTrigger>
-          <TabsTrigger value="performance">
-            <BarChart2 className="mr-2" /> Performance
-          </TabsTrigger>
-          <TabsTrigger value="content">
-            <FileText className="mr-2" /> Content Moderation
-          </TabsTrigger>
-          <TabsTrigger value="settings">
-            <Settings className="mr-2" /> System Settings
-          </TabsTrigger>
+            <TabsTrigger value="users">
+                <Users className="mr-2 h-4 w-4" /> User Management
+            </TabsTrigger>
+            <TabsTrigger value="events">
+                <Trophy className="mr-2 h-4 w-4" /> Event Control
+            </TabsTrigger>
+            <Link href="/admin/analytics" className="inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
+                <BarChart2 className="mr-2 h-4 w-4" /> Analytics
+            </Link>
+            <TabsTrigger value="content">
+                <FileText className="mr-2 h-4 w-4" /> Content Moderation
+            </TabsTrigger>
+            <TabsTrigger value="settings">
+                <Settings className="mr-2 h-4 w-4" /> System Settings
+            </TabsTrigger>
         </TabsList>
         
         <TabsContent value="users" className="mt-4">
@@ -554,7 +549,7 @@ export default function AdminDashboardPage() {
                 <CardHeader>
                     <div className="flex justify-between items-center">
                         <div>
-                            <CardTitle>Event & Tournament Control</CardTitle>
+                            <CardTitle>Event &amp; Tournament Control</CardTitle>
                             <CardDescription>Create, schedule, and manage all sporting events.</CardDescription>
                         </div>
                         <Button>
@@ -609,9 +604,6 @@ export default function AdminDashboardPage() {
                      </Table>
                 </CardContent>
             </Card>
-        </TabsContent>
-         <TabsContent value="performance" className="mt-4">
-             <PerformanceAnalytics />
         </TabsContent>
         <TabsContent value="content" className="mt-4">
              <Card>

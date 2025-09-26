@@ -4,8 +4,8 @@
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { Button } from "@/components/ui/button";
-import { LogOut, Shield, Trophy } from "lucide-react";
-import { UserNav } from "@/components/layout/user-nav";
+import { BarChart2, LogOut, Shield, Trophy } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 
 export default function AdminLayout({
@@ -32,11 +32,14 @@ export default function AdminLayout({
                         <Trophy className="h-7 w-7 text-primary" />
                         <span className="font-headline text-xl font-semibold text-primary">SpotIn</span>
                     </Link>
-                    <span className="font-semibold text-sm text-muted-foreground hidden sm:inline">Admin Panel</span>
+                    <nav className="hidden sm:flex items-center gap-2">
+                        <Link href="/admin/dashboard" className={cn("text-sm font-medium", pathname.startsWith('/admin/dashboard') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Dashboard</Link>
+                        <Link href="/admin/analytics" className={cn("text-sm font-medium", pathname.startsWith('/admin/analytics') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Analytics</Link>
+                    </nav>
                 </div>
                  <div className="flex items-center gap-2">
                     <Button asChild variant="outline">
-                        <Link href="/"><LogOut className="mr-2" />Exit Admin View</Link>
+                        <Link href="/"><LogOut className="mr-2 h-4 w-4" />Exit Admin View</Link>
                     </Button>
                 </div>
             </div>
@@ -44,7 +47,7 @@ export default function AdminLayout({
         <main className="container mx-auto p-4 sm:p-6 lg:p-8">
              <h1 className="font-headline text-4xl font-bold mb-2 text-primary flex items-center">
                 <Shield className="w-10 h-10 mr-3" />
-                Admin Dashboard
+                Admin Panel
             </h1>
             <p className="text-muted-foreground mb-6">Welcome, Admin. Manage users, content, and system settings.</p>
             {children}
