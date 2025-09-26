@@ -35,6 +35,7 @@ export default function AdminLayout({
                     <nav className="hidden sm:flex items-center gap-2">
                         <Link href="/admin/dashboard" className={cn("text-sm font-medium", pathname.startsWith('/admin/dashboard') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Dashboard</Link>
                         <Link href="/admin/analytics" className={cn("text-sm font-medium", pathname.startsWith('/admin/analytics') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Analytics</Link>
+                        <Link href="/admin/security" className={cn("text-sm font-medium", pathname.startsWith('/admin/security') ? "text-primary" : "text-muted-foreground hover:text-primary")}>Security</Link>
                     </nav>
                 </div>
                  <div className="flex items-center gap-2">
