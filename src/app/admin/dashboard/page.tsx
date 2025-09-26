@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -43,9 +43,24 @@ import {
   Trash2,
   Ban,
   CheckCircle,
+  BarChart2,
+  Video,
 } from 'lucide-react';
-import type { UserRole } from '@/types';
+import type { UserRole, Match, TacticalPattern } from '@/types';
 import { useToast } from '@/hooks/use-toast';
+import { mockMatches } from '@/lib/mock-data'; // Assuming mockMatches are in mock-data
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+
+import PitchDisplay from '@/components/tactics/pitch-display';
+import PlayerWeightsChart from '@/components/tactics/player-weights-chart';
+import ScoringEfficiency from '@/components/tactics/scoring-efficiency';
+import SpatialDistribution from '@/components/tactics/spatial-distribution';
+import PlayerAnalyticsTable from '@/components/tactics/player-analytics-table';
+import PlayerTrackerCard from '@/components/tactics/player-tracker-card';
+import MatchVisualization from '@/components/tactics/match-visualization';
+import PlayerComparisonChart from '@/components/tactics/player-comparison-chart';
+
 
 type User = {
   id: string;
@@ -84,6 +99,216 @@ const statusStyles: { [key in User['status']]: string } = {
     Pending: 'bg-yellow-100 text-yellow-800 border-yellow-200',
 };
 
+// Performance Analytics Component
+const PerformanceAnalytics = () => {
+    const [selectedMatch, setSelectedMatch] = useState<Match>(mockMatches[0]);
+    const [activeTeamKey, setActiveTeamKey] = useState<'home' | 'away'>('home');
+    const [selectedPattern, setSelectedPattern] = useState<TacticalPattern | null>(null);
+
+    const activeTeamTactics = activeTeamKey === 'home' ? selectedMatch.homeTeamTactics : selectedMatch.awayTeamTactics;
+
+    useEffect(() => {
+        setSelectedPattern(activeTeamTactics.patterns[0] || null);
+    }, [activeTeamTactics]);
+
+    const handleSelectMatch = (match: Match) => {
+        setSelectedMatch(match);
+        setActiveTeamKey('home');
+    };
+
+    const handleSelectPattern = (pattern: { id: string }) => {
+        setSelectedPattern(activeTeamTactics.patterns.find(p => p.id === pattern.id) || null);
+    }
+
+    return (
+        <div className="flex flex-col md:flex-row gap-8 mt-4">
+            <Card className="w-full md:w-1/4 lg:w-1/5">
+                <CardHeader>
+                    <CardTitle className="font-headline text-xl">Match List</CardTitle>
+                    <CardDescription>Select a match to analyze.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-1">
+                        {mockMatches.map(match => (
+                            <li key={match.id}>
+                                <Button
+                                    variant="ghost"
+                                    className={cn(
+                                        "w-full justify-start h-auto flex-col items-start p-2 text-left",
+                                        selectedMatch.id === match.id && "bg-accent text-accent-foreground"
+                                    )}
+                                    onClick={() => handleSelectMatch(match)}
+                                >
+                                    <span className="font-semibold">{match.title}</span>
+                                    <span className="text-xs text-muted-foreground">{match.league}</span>
+                                </Button>
+                            </li>
+                        ))}
+                    </ul>
+                </CardContent>
+            </Card>
+
+            <div className="flex-1">
+                <Card className="mb-6">
+                    <CardHeader>
+                        <CardTitle className="font-headline text-2xl">{selectedMatch.title}</CardTitle>
+                        <CardDescription>{selectedMatch.league} - {format(selectedMatch.date, 'PPP')}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex gap-2">
+                            <Button
+                                className="w-full"
+                                variant={activeTeamKey === 'home' ? 'default' : 'outline'}
+                                onClick={() => setActiveTeamKey('home')}
+                            >
+                                {selectedMatch.homeTeamTactics.name} (Home)
+                            </Button>
+                            <Button
+                                className="w-full"
+                                variant={activeTeamKey === 'away' ? 'default' : 'outline'}
+                                onClick={() => setActiveTeamKey('away')}
+                            >
+                                {selectedMatch.awayTeamTactics.name} (Away)
+                            </Button>
+                        </div>
+                    </CardContent>
+                </Card>
+
+                <Tabs defaultValue="patterns" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2 md:grid-cols-5">
+                        <TabsTrigger value="patterns" disabled={!selectedPattern}>Tactical Patterns</TabsTrigger>
+                        <TabsTrigger value="analytics">Player Analytics</TabsTrigger>
+                        <TabsTrigger value="comparison">Comparison</TabsTrigger>
+                        <TabsTrigger value="monitoring">Live Monitoring</TabsTrigger>
+                        <TabsTrigger value="visualization" disabled={!selectedPattern?.matchReplay}>Match Viz</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="patterns" className="mt-4">
+                        {selectedPattern ? (
+                            <div className="space-y-6">
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle className="font-headline text-xl">{selectedPattern.name}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                        <div className="lg:col-span-2">
+                                            <PitchDisplay pattern={selectedPattern.pitchData} />
+                                        </div>
+                                        <div>
+                                            <SpatialDistribution
+                                                heatmaps={selectedPattern.spatialDistributionHeatmaps}
+                                                onSelectPattern={handleSelectPattern}
+                                                selectedPatternId={selectedPattern.id}
+                                            />
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <Card>
+                                        <CardHeader>
+                                            <CardTitle className="font-headline text-lg">Player Weights</CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <PlayerWeightsChart data={selectedPattern.playerWeights} />
+                                        </CardContent>
+                                    </Card>
+                                    <Card>
+                                        <CardHeader>
+                                            <CardTitle className="font-headline text-lg">Scoring Efficiency</CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <ScoringEfficiency data={selectedPattern.scoringEfficiency} />
+                                        </CardContent>
+                                    </Card>
+                                </div>
+                            </div>
+                        ) : (
+                            <Card>
+                                <CardContent className="p-10 text-center">
+                                    <p className="text-muted-foreground">No tactical patterns available for {activeTeamTactics.name}.</p>
+                                </CardContent>
+                            </Card>
+                        )}
+                    </TabsContent>
+                     <TabsContent value="analytics" className="mt-4">
+                        {activeTeamTactics.playerAnalytics ? (
+                            <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-xl">Player Physical & Technical Data</CardTitle>
+                                <CardDescription>Detailed analytics for each player during this tactical phase.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <PlayerAnalyticsTable data={activeTeamTactics.playerAnalytics} />
+                            </CardContent>
+                            </Card>
+                        ) : (
+                            <Card>
+                                <CardContent className="p-10 text-center">
+                                    <p className="text-muted-foreground">No player analytics available for {activeTeamTactics.name}.</p>
+                                </CardContent>
+                            </Card>
+                        )}
+                    </TabsContent>
+
+                    <TabsContent value="comparison" className="mt-4">
+                        {selectedMatch.homeTeamTactics.playerAnalytics && selectedMatch.awayTeamTactics.playerAnalytics ? (
+                            <PlayerComparisonChart
+                                homeData={selectedMatch.homeTeamTactics.playerAnalytics}
+                                awayData={selectedMatch.awayTeamTactics.playerAnalytics}
+                                homeTeamName={selectedMatch.homeTeamTactics.name}
+                                awayTeamName={selectedMatch.awayTeamTactics.name}
+                            />
+                        ) : (
+                            <Card>
+                                <CardContent className="p-10 text-center">
+                                    <p className="text-muted-foreground">Not enough player data available for comparison.</p>
+                                </CardContent>
+                            </Card>
+                        )}
+                    </TabsContent>
+
+                    <TabsContent value="monitoring" className="mt-4">
+                        {activeTeamTactics.playerAnalytics.length > 0 ? (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {activeTeamTactics.playerAnalytics.map(player => (
+                                    <PlayerTrackerCard key={player.id} player={player} />
+                                ))}
+                            </div>
+                        ) : (
+                            <Card>
+                                <CardContent className="p-10 text-center">
+                                    <p className="text-muted-foreground">No live monitoring data available for {activeTeamTactics.name}.</p>
+                                </CardContent>
+                            </Card>
+                        )}
+                    </TabsContent>
+                    
+                    <TabsContent value="visualization" className="mt-4">
+                        {selectedPattern?.matchReplay ? (
+                            <Card>
+                            <CardHeader>
+                                <CardTitle className="font-headline text-xl flex items-center">
+                                <Video className="w-6 h-6 mr-2" />
+                                Match Replay
+                                </CardTitle>
+                                <CardDescription>Visualize player movements throughout a match segment.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <MatchVisualization replayData={selectedPattern.matchReplay} />
+                            </CardContent>
+                            </Card>
+                        ) : (
+                            <Card>
+                                <CardContent className="p-10 text-center">
+                                    <p className="text-muted-foreground">No match visualization data available for this pattern.</p>
+                                </CardContent>
+                            </Card>
+                        )}
+                        </TabsContent>
+                </Tabs>
+            </div>
+        </div>
+    );
+}
 
 export default function AdminDashboardPage() {
     const { toast } = useToast();
@@ -141,9 +366,12 @@ export default function AdminDashboardPage() {
       </section>
 
       <Tabs defaultValue="users">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="users">
             <Users className="mr-2" /> User Management
+          </TabsTrigger>
+          <TabsTrigger value="performance">
+            <BarChart2 className="mr-2" /> Performance
           </TabsTrigger>
           <TabsTrigger value="content">
             <FileText className="mr-2" /> Content Moderation
@@ -237,6 +465,9 @@ export default function AdminDashboardPage() {
                     </Table>
                 </CardContent>
             </Card>
+        </TabsContent>
+         <TabsContent value="performance" className="mt-4">
+             <PerformanceAnalytics />
         </TabsContent>
         <TabsContent value="content" className="mt-4">
              <Card>
