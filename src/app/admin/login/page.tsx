@@ -17,10 +17,6 @@ import { Loader2, Shield, Trophy, ArrowLeft, MailCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import Link from 'next/link';
 
-const ADMIN_PASSWORD = "password"; // This should be an environment variable in a real app
-
-type AuthView = "login" | "forgotPassword" | "resetPassword";
-
 export default function AdminLoginPage() {
   const router = useRouter();
   const { toast } = useToast();
@@ -34,6 +30,11 @@ export default function AdminLoginPage() {
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
 
+  // This will hold the current password. It's initialized to a default.
+  const [adminPassword, setAdminPassword] = useState("password");
+
+  type AuthView = "login" | "forgotPassword" | "resetPassword";
+
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
@@ -41,7 +42,8 @@ export default function AdminLoginPage() {
 
     // Simulate network delay
     setTimeout(() => {
-      if (password === ADMIN_PASSWORD) {
+      // Check against the state variable now
+      if (password === adminPassword) {
         toast({
           title: "Login Successful",
           description: "Redirecting to the admin dashboard...",
@@ -78,6 +80,8 @@ export default function AdminLoginPage() {
 
     setTimeout(() => {
       setIsLoading(false);
+      // Update the admin password state with the new password
+      setAdminPassword(newPassword);
       setAuthView('login');
       toast({ title: "Password Reset Successfully!", description: "You can now log in with your new password."});
       // Reset fields
