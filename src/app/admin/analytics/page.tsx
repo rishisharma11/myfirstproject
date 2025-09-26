@@ -6,6 +6,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Users, BarChart2, Activity, UserPlus, TrendingUp } from 'lucide-react';
 import { mockAthletes } from '@/lib/mock-data';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  type ChartConfig
+} from "@/components/ui/chart"
 
 // Mock Data
 const communityData = [
@@ -25,9 +33,17 @@ const athleteSportDistribution = mockAthletes.reduce((acc, athlete) => {
 const sportData = Object.keys(athleteSportDistribution).map(sport => ({
   name: sport,
   value: athleteSportDistribution[sport],
+  fill: `hsl(var(--chart-${Object.keys(athleteSportDistribution).indexOf(sport) + 1}))`
 }));
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#ff4d4d'];
+const sportChartConfig = sportData.reduce((acc, sport, index) => {
+    acc[sport.name] = {
+        label: sport.name,
+        color: `hsl(var(--chart-${index + 1}))`,
+    };
+    return acc;
+}, {} as ChartConfig);
+
 
 const StatCard = ({ title, value, icon: Icon, description }: { title: string, value: string, icon: React.ElementType, description?: string }) => (
   <Card>
@@ -52,17 +68,6 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   }
   return null;
 };
-
-const CustomPieTooltip = ({ active, payload }: any) => {
-  if (active && payload && payload.length) {
-    return (
-      <div className="bg-background/90 p-2 border rounded-md shadow-lg">
-        <p className="font-bold">{`${payload[0].name}: ${payload[0].value}`}</p>
-      </div>
-    );
-  }
-  return null;
-}
 
 export default function AnalyticsPage() {
   return (
@@ -93,33 +98,40 @@ export default function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        <Card>
+         <Card>
           <CardHeader>
             <CardTitle>Athlete Distribution by Sport</CardTitle>
             <CardDescription>The breakdown of athletes across different sports.</CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={sportData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  outerRadius={110}
-                  fill="#8884d8"
-                  dataKey="value"
-                  nameKey="name"
-                  label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                >
-                  {sportData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip content={<CustomPieTooltip />} />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
+            <ChartContainer config={sportChartConfig} className="h-[300px] w-full">
+              <ResponsiveContainer>
+                <PieChart>
+                    <ChartTooltip
+                      cursor={false}
+                      content={<ChartTooltipContent hideLabel />}
+                    />
+                  <Pie
+                    data={sportData}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    outerRadius={110}
+                    innerRadius={80}
+                    dataKey="value"
+                    nameKey="name"
+                  >
+                    {sportData.map((entry) => (
+                        <Cell key={entry.name} fill={entry.fill} />
+                    ))}
+                  </Pie>
+                   <ChartLegend
+                      content={<ChartLegendContent nameKey="name" />}
+                      className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
+                    />
+                </PieChart>
+              </ResponsiveContainer>
+            </ChartContainer>
           </CardContent>
         </Card>
       </div>
