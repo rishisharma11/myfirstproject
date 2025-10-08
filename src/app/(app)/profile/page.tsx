@@ -244,9 +244,9 @@ export default function UserProfilePage() {
             </div>
             <div className="mt-4 md:mt-0 flex flex-col sm:flex-row gap-2">
               <Button asChild variant="outline">
-                <Link href={`/athletes/${athlete.id}/resume`}>
+                <Link href={`/athletes/${athlete.id}/cv`}>
                   <Printer className="mr-2 h-4 w-4" />
-                  Print / Save as PDF
+                  Print / Save as CV
                 </Link>
               </Button>
               <Button onClick={handleGenerateSummary} disabled={isLoadingSummary}>
