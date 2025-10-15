@@ -15,6 +15,7 @@ import { mockUserAsAthlete } from '@/lib/mock-data';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import { SuggestedConnections } from '@/components/home/suggested-connections';
 
 
 // A much larger pool of mock posts for a dynamic, random feed
@@ -268,6 +269,8 @@ export default function DashboardPage() {
                     <Button asChild variant="outline"><Link href="/recruitment">Find Opportunities</Link></Button>
                 </CardContent>
             </Card>
+
+            <SuggestedConnections />
         </div>
     </div>
   );
